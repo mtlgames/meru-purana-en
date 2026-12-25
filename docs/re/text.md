@@ -69,17 +69,17 @@ All pointers are 32-bit little-endian PS1 RAM addresses (`0x80010000`–`0x80145
 
 | Table RAM Range | Stride | Ptr Offset | Slots | Unique Strings | Target Range | Description |
 |---|---:|---:|---:|---:|---|---|
-| `0x801235EC`–`0x80123C83` | 4 | +0 | 344 | 343 | `0x8001127C`–`0x80017E83` | Battle/diplomacy/event lines & character bios (`0x80015C68` verified live) |
-| `0x8012D894`–`0x8012D903` | 4 | +0 | 28 | 28 | `0x80018AB4`–`0x800193AB` | Mode/setup prompts & friendly-fire warnings (`0x80019378` verified live) |
+| `0x801235EC`–`0x80123C83` | 4 / 8 | +0 / +4 | 344 | 343 | `0x8001127C`–`0x80017E83` | 5 sub-tables: battle start (18 ptrs), diplomacy/info (60 pairs), reinforcements (30 ptrs), season events (18 pairs), character bios & tips (218 ptrs; `0x80015C68` verified live) |
+| `0x8012D894`–`0x8012D903` | 4 | +0 | 28 | 28 | `0x80018AB4`–`0x800193AB` | Friendly-fire lines (18) + mode/setup/memcard prompts (10; `0x80019378` verified live) |
 | `0x8012DB78`–`0x8012DDBF` | 4 | +0 | 146 | 146 | `0x80019718`–`0x8001BE7C` | Manual, gameplay tips, hints |
-| `0x80130B44`–`0x801333EF` | 8 | +4 | 1,302 | 1,291 | `0x8001CA6C`–`0x8002F381` (+`.data`) | Scenario dialogue `{ u32 speaker_id, char *text }` |
-| `0x8013346C`–`0x80133B6F` | 8 | +4 | 224 | 223 | `0x8002F4D8`–`0x800322BB` (+`.data`) | Battle/boss dialogue `{ u32 speaker_id, char *text }` |
+| `0x80130B44`–`0x801333EB` | 8 | +4 | 1,301 | 1,290 | `0x8001CA6C`–`0x8002F36F` (+`.data`) | Scenario dialogue `{ u32 speaker_id, char *text }` across 12 scripts (Normal 1–6, Ura 1–6) indexed by `0x801333EC`–`0x8013341B` |
+| `0x8013346C`–`0x80133B6B` | 8 | +4 | 224 | 223 | `0x8002F4D8`–`0x800322BB` (+`.data`) | Battle/boss dialogue `{ u32 speaker_id, char *text }` |
 | `0x80133D6C`–`0x80133DEB` | 4 | +0 | 32 | 32 | `0x80032498`–`0x800330B4` | Season narration intros (`ヴァサンタ（春）`, etc.) |
 | `0x80134044`–`0x801340E7` | 4 | +0 | 41 | 41 | `0x80033490`–`0x80033DDD` | System/management menu help descriptions |
-| `0x80134C58`–`0x8013AE97` | 8 | +4 | 3,142 | 3,098 | `0x800342A4`–`0x80061BF1` (+`.data`) | Character-pair event conversations `{ u32 speaker_id, char *text }`; indexed by 20-byte conversation headers in `0x8013AE98`–`0x8013DF00` |
+| `0x80134C58`–`0x8013AE97` | 8 | +4 | 3,142 | 3,098 | `0x800342A4`–`0x80061BF1` (+`.data`) | Character-pair event conversations `{ u32 speaker_id, char *text }` (2 zero slots at `0x80138128`–`0x80138137` skipped); indexed by 527 × 20-byte headers in `0x8013AE98`–`0x8013D7C3` |
 | `0x80145B40`–`0x80145B57` | 4 | +0 | 6 | 6 | `0x80019550`–`0x800196BC` | Battle rules tutorial |
 | `0x80145C08`–`0x80145C1F` | 4 | +0 | 6 | 6 | `0x80033118`–`0x8003336D` | Chapter title cards (`始まりの章` .. `メール・プラーナ 最終夜`) |
-| **Total** | | | **5,271** | **5,214** | | |
+| **Total** | | | **5,270** | **5,213** | | |
 
 ---
 
@@ -93,16 +93,19 @@ Strings NOT reached via the pointer tables above (reached by base `lui`/`addiu` 
 | `0x80019018`–`0x80019073` | Single string ref'd from `0x800D2EEC` | 1 | `案内役のメーシャです。いまディスクを読んでるからちょっと待っててね。` (verified live) |
 | `0x80019148`–`0x800193AB` | Code-ref'd strings (e.g. `0x80019270`, `0x800192C0`, `0x8001931C`, `0x80019378`) | ~12 | Setup/memory-card/mode prompts (verified live) |
 | `0x8001BED4`–`0x8001C93F` | **Stride 92 (`0x5C`)**: `[u8 clut_idx, char text[90], u8 0]` (base `0x8001BED4` from `0x800DC24C`) | 29 | Color-prefixed story/opening/ending cutscene dialogue (`0x800DC828`); **keep byte 0 intact!** |
-| `0x80033DEE`–`0x800340DB` | **Stride 94 (`0x5E`)**: 90-byte SJIS + NUL + pad | 8 | Event-library condition templates (`Ｎｏ　　０...が...に出会うとおこるのよ。`) + book color legend (`0x80034080`) |
-| `0x800341E0`–`0x800341FF` | Fixed strings | 3 | `セーブ`, `ロード`, `なし　　　　　　` |
+| `0x8002F370`–`0x8002F380` | Single string (`16` B + NUL, ref at `0x800E9B44`) | 1 | `キャスト　　　　` (ending cast roll header via System B `0x800A1D1C`) |
+| `0x80033DEC`–`0x800340DB` | **Stride 94 (`0x5E`)**: `[u16 prefix, char text[90], u8 0, u8 0]` | 8 | Event-library condition templates (`Ｎｏ　　０...が...に出会うとおこるのよ。`) + book color legend (`0x80034080`) |
+| `0x800341E0`–`0x80034200` | Fixed strings (`6` B + `6` B + `16` B, NUL-term) | 3 | `セーブ`, `ロード`, `なし　　　　　　` |
 | `0x8011FD64`–`0x80123243` | **Stride 94**: 144 records (initial `SERIF` RAM buffer in `.data`) | 144 | Nearly identical to `SERIF0.MDF` (18-byte diff in rec 75); overwritten on CD load by `0x800A5E24`, still patch to match `SERIF0.MDF` |
+| `0x80123244`–`0x801235EB` | 2 × stride 91 (`0x80123244`, ref `0x80065428`) + 8 × stride 94 SERIF-hdr (`0x801232FC`, ref `0x80064D70`) | 10 | Alliance, espionage, treasure-trade, and prisoner-exchange advice lines |
 | `0x80126C80`–`0x80127777` | **Stride 26**: `[char name[16], u8 0, u8 stats[9]]` | 108 | **All 108 character names** (`アディティ` .. `メーシャ`), padded with `　` (`81 40`). Bytes 17–25 are live stats (Str, Int, Charm, Age, etc.) — **never overwrite bytes 17–25!** |
 | `0x80127AB8`–`0x80127C1F` | **Stride 18**: `[char name[16], u8 0, u8 id_or_flag]` | 20 | **All 20 item names** (`紫炎玉の指輪` .. `むすめ`); byte 17 is a live struct byte — **never overwrite byte 17!** |
-| `0x801283B8`–`0x801285FF` | Mixed strings | ~10 | Blank padding string + `ＳＰＥＣＩＡＬＦＩＮＩＳＨ！　　ＰＴＳ　　` etc. |
+| `0x801283B8`–`0x801285FF` | Blank clear (`90` B) + 4 × `29` B + 5 × `43` B | 10 | 45-space clear buffer (`0x801283B8`, `data`) + 9 fullwidth English battle combo/bonus banners (`ＵＳＥ　ＣＯＭＭＡＮＤ` .. `ＳＰＥＣＩＡＬＦＩＮＩＳＨ！　ＰＴＳ`) |
 | `0x8012D904`–`0x8012DB77` | Fixed-stride arrays (`15` B, `19` B, `11` B, `25` B) | 38 | Mode menu (`コンティニュー`, `スタート`, `ノーシナリオ`), controller labels (`：ＣＰＵ`..`：コントローラ２Ｄ`) + **drop-shadow/highlight overlay twin** (`0x8012DA05`–`0x8012DAD7` drawn at `x+1, y+1`!), `シナリオ１..６` + overlay twin, `グラーマは消滅しました` (`0x8012DB5C`) |
 | `0x801340E8`–`0x80134971` | **Stride 91 (`0x5B`)**: 90-byte SJIS + NUL | 24 | 20 item descriptions (`紫炎玉の指輪...` .. `むすめ...`) + 4 save-slot info templates (`ノーシナリオ`, `普通のシナリオ`, `裏シナリオ`, `ここにはデータがありません。`) |
-| `0x80134B28`–`0x80134C57` | `64` B + `65` B × 3 | 4 | `？？...？` placeholder + 3 PS1 Memory Card save title templates (`メールプラーナ ノーシナリオ / 普通のシナリオ / 裏シナリオ`) — note PS1 BIOS memcard manager displays Shift-JIS! |
-| `0x80145B88`–`0x80145C7F` | Short strings in `.data` | 14 | Shared short dialogue lines (`………`, `！！`, `……`, `？？`, `わぁ…`, `前に。`, `山羊。`, `あ！`, `ホモ？`, etc.) |
+| `0x80134B28`–`0x80134C57` | `64` B + `65` B × 3 | 4 | `？？...？` placeholder (`data`) + 3 PS1 Memory Card save title templates (`メールプラーナ ノーシナリオ / 普通のシナリオ / 裏シナリオ`) — note PS1 BIOS memcard manager displays Shift-JIS! |
+| `0x80145984`–`0x801459DC` | Single string (`88` B + NUL, ref at `0x8011BA30`, speaker `0x6B` = Mesha) | 1 | `♪♪♪　サウンドをお楽しみください　♪♪♪` (Sound Test / CD player message) |
+| `0x80145B88`–`0x80145C7F` | Short strings in `.data` (all 14 pointed to by `t04`/`t05`/`t08`) | 14 | Shared short dialogue lines (`………`, `！！`, `……`, `？？`, `わぁ…`, `前に。`, `山羊。`, `あ！`, `ホモ？`, etc.) |
 
 ---
 
@@ -112,22 +115,23 @@ All UI labels encoded directly as `(u, v)` coordinates into `MAIN/FONT.TIM` (`12
 
 | RAM Range | Format | Sample Decoded Strings |
 |---|---|---|
-| `0x80010A68`–`0x80010AE0` | `u8 (u,v)` | `誰が行きますか？`, `グラーマカラーを決めてください`, `誰がでますか？` |
-| `0x80010AB4`–`0x80010B78` | `u16 (u,v)` | `相手は？`, `送り込め`, `はい`, `いいえ` |
-| `0x80010F60`–`0x80011194` | `u16 (u,v)` + `u8 (u,v)` | `目当て`, `評価`, `家畜　　匹`, `同盟をむすぶ`, `はい`, `いいえ`, `捕らえる`, `ゆずりますか？`, `ＯＫしますか？`, `力で勝負！`, `ＮＥＸＴ`, `家畜を　匹手に入れました/失いました`, `名声１ＵＰ！`, `サーチモード`, `どうしますか？`, `おてあわせ`, `さよなら` |
+| `0x80010A68`–`0x80010AC7` | `u8 (u,v)` | `誰が行きますか？` (+ overlay), `グラーマニーを　決めてください　` (Gramani = clan leader), `誰がでますか？　` (+ overlay) |
+| `0x80010AC8`–`0x80010AF3` | `u16 (u,v)` | `相手は？`, `送り込める作戦` (orig `る` has 1-px typo `u=229, v=61`) |
+| `0x80010B60`–`0x80010B77` | `u16 (u,v)` | `はい　`, `いいえ` |
+| `0x80010F60`–`0x80011193` | `u16 (u,v)` + `u8 (u,v)` | `目当て`, `評価`, `家畜　　匹`, `同盟をむすぶ`, `はい`, `いいえ`, `捕らえる`, `ゆずりますか？`, `ＯＫしますか？` (+ overlay twins), `力で勝負！`, `ＮＥＸＴ：` (orig `Ｔ` has 1-px typo `u=229`), `家畜を　匹　　手に入れました/失いました`, `名声１ＵＰ！` (+ overlay), `サーチモード`, `どうしますか？`, `おてあわせ`, `捕らえる`, `さよなら` |
 | `0x80018660`–`0x80018677` | `u16 (u,v)` | `戦力比`, `スコア` |
 | `0x80018A3C`–`0x80018AB3` | `u16 (u,v)` | `バトルアニメ`, `カーソル速度`, `マニュアル`, `ＯＮ・ＯＦＦ`, `速・中・遅` |
 | `0x800193D4`–`0x8001940F` | `u16 (u,v)` | `何人？`, `１人`, `２人`, `３人`, `４人` |
 | `0x80019430`–`0x8001954F` | `u16 (u,v)` | Manual tabs: `ルール`, `コマンド`, `ヒント`, `操作`, `ターン`, `コマンド選択`, `リンク`, `コマンダー`, `スピード`, `ガード`, `援軍攻撃`, `スコア`, `レベルアップ` |
 | `0x80034140`–`0x800341DF` | `u8 (u,v)` + `u16 (u,v)` | Pause/system menu: `ターン終了`, `メンバー`, `アイテム`, `その他`, `メモリー`, `ゲーム終了`, `カーソル速度`, `戦闘アニメ`, `操作切り替え`, `マニュアル`, `ライブラリ`; `仲間にする`, `はずす` |
 | `0x80034204`–`0x80034263` | `u16 (u,v)` | `カーソル速度`, `バトルアニメ`, `速・中・遅`, `ＯＮ・ＯＦＦ` |
-| `0x80062890`–`0x800628AF` | `u8 (u,v)` | `グラーマカラーを決めてください` |
+| `0x80062890`–`0x800628AF` | `u8 (u,v)` | `グラーマニーを　決めてください　` |
 | `0x8011D800`–`0x8011DA21` | `[u16 len, u16(u,v)*10]` (stride 42) | 13 popup prompts (`助けを呼びますか？` .. `失敗しました`) |
 | `0x8011DC44`–`0x8011DCA3` | `u16 (u,v)` | `が来ました`, `が攻めてきました`, `を連れています！` |
 | `0x8011E2EC`–`0x8011E493` | `u8 (u,v)` | ~25 turn-log/action result lines (`は失敗しました`, `は成功しました`, `に邪魔されました`, `は敗北しました`, `の勝利です`, `を手に入れました`, `を失いました`, `におそわれました`, `の信頼を下げた`, `を捕らえました`, `は捕まりました`, `は武力/知力/魅力レベル上昇`, `に使いが来ました`, `がきました`, `を発見`, `は去りました`, `が登場`, `のグラーマから`, `相手の作戦をとりました`, `何もみつかりませんでした`, `捕まりそうになりました`) |
 | `0x8011E49C`–`0x8011E63B` | `u16 (u,v)` | Event/battle result lines (`盗族がでました`, `家畜を　匹`, `手に入れました`, `失いました`, `を捕らえました`, `の信頼を下げた`, `相手の作戦をとりました`, `の勝利です`, `の敗北です`, `を仲間にしました`, `は去りました`) |
 | `0x801263CC`–`0x8012651F` | `[u8 len, u8(u,v)*8]` (stride 17) | 20 item names (`紫炎玉の指輪` .. `むすめ`) |
-| `0x801280FC`–`0x801283B7` | `u16 (u,v)` | Battle result screen (`の勝利です！`, `名声　ＵＰ！`, `家畜　　匹入手！`, `捕虜`, `を入手しました`, `武力/知力/魅力１ＵＰ！`, `ＲＥＳＵＬＴ；`, `グラーマが　　なくなりました`) + overlay twins |
+| `0x801280F8`–`0x801283B7` | `u16 (u,v)` | Battle result screen (`の勝利です！`, `名声　ＵＰ！`, `家畜　　匹入手！`, `捕虜`, `を入手しました`, `武力/知力/魅力１ＵＰ！`, `ＲＥＳＵＬＴ…` [orig `Ｒ` has 1-px typo `u=205`; col 7 row 0 is `…`], `グラーマが　　なくなりました`) + 11 overlay twins |
 | `0x80145A44`–`0x80145A4F` | `u8 (u,v)` | `取り消し` (Cancel) |
 
 ---
@@ -138,5 +142,5 @@ All UI labels encoded directly as `(u, v)` coordinates into `MAIN/FONT.TIM` (`12
 - **Record layout (94 bytes):**
   - `byte[0..2]`: **3 dynamic-name insertion offsets** (in fullwidth character units, i.e., `byte_offset = 3 + col * 2`, where `0xFF` = unused). Verified on `SERIF0.MDF` rec 0: `byte[0] = 0x16 (22)` points directly to the start of the 8-fullwidth-space placeholder (`　　　　　　　　`) in `オオカミ狩りも飽きたな。冬に死んだ分の家畜は　　　　　　　　に貢いでもらうか。力づくで。　`.
   - `byte[3..92]`: **90 bytes** of Shift-JIS text (45 fullwidth chars = 3 lines × 15 cols, padded with `81 40`). Zero non-Shift-JIS control bytes inside the 90-byte body across all 1,008 records.
-  - `byte[93]`: `0x00` NUL terminator (note: `SERIF2.MDF` has 2 extra NULs inside 1 record — inspect during Phase 4 extraction).
+  - `byte[93]`: `0x00` NUL terminator (note: `SERIF2.MDF` rec 11 has 2 trailing `0x00` bytes at body offsets `88..89`, preserved via `{end}{end}` in `tbl_jp` for byte-exact roundtrip).
 - Loaded into RAM `0x8011FD64` by `0x800A5E24` (hardcoded `0x34E0`-byte copy). In Phase 5, verify how the dynamic-name inserter uses `byte[0..2]` so 1-byte English offsets align cleanly!
