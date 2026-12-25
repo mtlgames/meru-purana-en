@@ -5,5 +5,5 @@ per file; a font with no known licence doesn't go into a release.
 
 | File | Source (URL, version) | Licence | Redistributable in a patch | Used for | Changes made |
 |---|---|---|---|---|---|
-| <fonts/vwf_8px.png> | <drawn for this project> | <MIT, same as repo> | yes | <dialogue VWF> | <-> |
-| <fonts/Title.ttf> | <url, v1.2> | <OFL 1.1> | <yes, as rendered glyphs> | <typeset.py title cards> | <-> |
+| `tools/fonts.py` (`_VWF_SPEC`) | Drawn for this project | MIT, same as repo | yes | System A dialogue VWF (`14px` tall, `3–8px` advance, 95 ASCII glyphs) | - |
+| `tools/fonts.py` (`FONT_6X12`, `_MICRO_3X6`) | Drawn for this project | MIT, same as repo | yes | System B/C `6×12` shaded half-width font & System D direct-blit labels in `MAIN/FONT.TIM` | - |

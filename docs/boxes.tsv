@@ -1,0 +1,72 @@
+# Meru Purana (SLPS-00359) measured text box budgets (Phase 5 width gate)
+# Format: group<TAB>wrap<TAB>line_max<TAB>shot<TAB>note
+#
+# System A groups (wrap=px): proportional 14px VWF rendered into 4bpp VRAM (240x48 or 96x32).
+#   Exact pixel & row limits enforced by tools/export_boxes.py and tools/width_gate.py.
+#   Measured on work/qa/shots/boxes/torture.png (239px fits with ~6px right margin inside 240px sprite).
+# System B groups (wrap=none): 6x12 half-width sprites (0x800A1D1C, max 21 SPRTs). 1 cell = 6px = 1 EN char.
+# System C groups (wrap=none): 12x12 digraph tiles (two 6x12 chars per cell) in MAIN/FONT.TIM. 1 cell = 6px.
+
+# --- System A: BIOS Kanji VWF Hook (0x800A16D4) ---
+dialogue_15x3	px	240	work/qa/shots/boxes/torture.png	240px x 3 rows VWF (0x800C7530); torture line verified 239px with 6px margin; Event Library No/c1/c2 verified in event_library.png
+dialogue_16x3	px	240	work/qa/shots/boxes/pair_event.png	240px x 3 rows VWF (0x800F4204); scenario/battle/pair-event box (sprite w=0xF0)
+dialogue_cutscene	px	240	work/qa/shots/boxes/scenario_1_prologue.png	240px x 3 rows VWF (0x800DC828, sprite w=0xF0); preserve byte 0 CLUT index, <=89B ASCII
+chapter_card	px	240	work/qa/shots/boxes/scenario_1_card.png	240px x 3 rows VWF centered narration/title card on black letterbox
+item_desc	px	240	work/qa/shots/boxes/item_menu.png	240px x 3 rows VWF in item detail box, <=89B ASCII
+save_slot_tpl	px	240	work/qa/shots/boxes/sub_save_filled.png	240px x 3 rows VWF; filled slot preserves runtime SJIS offsets (18,44,74) via 0x1F pad
+serif_15x3	px	240	work/qa/shots/boxes/map_search.png	240px x 3 rows VWF; <=90B SERIF body with 0x1F-aligned {name0..2} (16B each)
+banner_6x2	px	96	work/qa/shots/boxes/game_over.png	96px x 2 rows VWF (0x800D972C); Row 1 MUST start with 4 spaces (16px) to clear round Grama emblem!
+memcard_title	none	64	work/qa/shots/boxes/sub_save_slots.png	PS1 BIOS Memory Card Manager title (32 fullwidth SJIS chars = 64 cells; encoded as FW SJIS)
+
+# --- System B: MAIN/FONT.TIM 6x12 Half-Width Sprite Strings (0x800A1D1C) ---
+title_mode_14b	none	14	work/qa/shots/boxes/title_mode.png	14 chars (84px) in title mode menu box (Continue / Start / No Scenario)
+party_hdr_8b	none	8	work/qa/shots/boxes/title_party.png	8 chars (48px) next to D-pad/LR icons (Grama / Member / Color)
+ctrl_label_18b	none	18	work/qa/shots/boxes/title_controller.png	18 chars (108px) in controller assign row
+ctrl_label_18b_ovl	none	18	work/qa/shots/boxes/title_controller.png	Drop-shadow overlay twin for ctrl_label_18b; keep blank spaces in EN
+scen_label_10b	none	10	work/qa/shots/boxes/title_scenario.png	10 chars (60px) in scenario select menu (Scenario 1..6)
+scen_label_10b_ovl	none	10	work/qa/shots/boxes/title_scenario.png	Drop-shadow overlay twin for scen_label_10b; keep blank spaces in EN
+char_name_16b	none	16	work/qa/shots/boxes/member_list.png	16 chars (96px); 0x1F-padded for SERIF/Library 16B copy; fits member_list, title_controller, battle HUD
+item_name_16b	none	16	work/qa/shots/boxes/item_menu.png	16 chars (96px); 0x1F-padded; matches uv_item_8
+mem_btn_6b	none	6	work/qa/shots/boxes/save_load_menu.png	6 chars (36px) in Memory menu (Save / Load)
+none_16b	none	16	work/qa/shots/boxes/sub_save_slots.png	16 chars (96px) empty save/item slot label (None / Empty)
+cast_hdr_16b	none	16	work/qa/shots/boxes/ending_credits.png	16 chars (96px) ending cast roll header (Cast)
+battle_combo_28b	none	28	work/qa/shots/boxes/battle_cmd.png	Battle effect banner (System B max 21 non-space EN chars; 28B field)
+battle_combo_42b	none	42	work/qa/shots/boxes/battle_results.png	Battle bonus PTS banner (System B max 21 non-space EN chars; 42B field)
+
+# --- System C: MAIN/FONT.TIM 12x12 Digraph UV Tables (2 chars per 12x12 cell) ---
+uv_players_3	none	6	work/qa/shots/boxes/title_players.png	3 cells = 6 chars (36px); options 1P..4P MUST keep 2 leading spaces (12px) to clear cursor!
+uv_yesno_3	none	6	work/qa/shots/boxes/title_confirm.png	3 cells = 6 chars (36px); cursor sits outside left edge (Yes / No)
+uv_popup_10	none	20	work/qa/shots/boxes/title_confirm.png	10 cells = 20 chars (120px); box auto-resizes to disp_len*12+8; overlay at 0x8011DA24 blanked
+uv_pause_5	none	10	work/qa/shots/boxes/pause_menu.png	5 cells = 10 chars (60px) in main pause menu
+uv_other_6	none	12	work/qa/shots/boxes/options_menu.png	6 cells = 12 chars (72px) in Other submenu
+uv_options_6	none	12	work/qa/shots/boxes/sub_options_toggles.png	6 cells = 12 chars (72px); cursor diamond highlights cell 0/2/4 (Fast/Med/Slow) and 0-1/3-5 (ON/OFF)!
+uv_member_5	none	10	work/qa/shots/boxes/member_list.png	5 cells = 10 chars (60px) member recruit/dismiss menu
+uv_item_8	none	16	work/qa/shots/boxes/item_menu.png	8 cells = 16 chars (96px) UV item name (matches item_name_16b); disp_len updated on insert
+uv_manual_tab_4	none	8	work/qa/shots/boxes/sub_manual_tabs.png	4 cells = 8 chars (48px) manual category tabs (Rules / Commands / Hints)
+uv_manual_item_6	none	12	work/qa/shots/boxes/sub_manual_items.png	6 cells = 12 chars (72px) manual topic list
+uv_battle_hud_3	none	6	work/qa/shots/boxes/action_attack.png	3 cells = 6 chars (36px) battle/map force HUD (Ratio / Score)
+uv_battle_opt_6	none	12	work/qa/shots/boxes/sub_options_toggles.png	6 cells = 12 chars (72px) battle pause options (same cursor layout as uv_options_6)
+uv_prompt_8	none	16	work/qa/shots/boxes/action_attack.png	8 cells = 16 chars (96px) dispatch prompt header (Who goes? / Who fights?)
+uv_prompt_8_ovl	none	16	work/qa/shots/boxes/action_attack.png	Drop-shadow overlay twin for uv_prompt_8; keep blank spaces in EN
+uv_prompt_16	none	32	work/qa/shots/boxes/action_attack.png	16 cells = 32 chars (192px) Gramani selection prompt
+uv_cancel_4	none	8	work/qa/shots/boxes/action_attack.png	4 cells = 8 chars (48px) Cancel button
+uv_label_4	none	8	work/qa/shots/boxes/action_attack.png	4 cells = 8 chars (48px) target selection header (Target?)
+uv_label_7	none	14	work/qa/shots/boxes/action_attack.png	7 cells = 14 chars (84px) deployable strategy header
+uv_search_hdr_6	none	12	work/qa/shots/boxes/map_search.png	6 cells = 12 chars (72px) Search Mode banner
+uv_search_prompt_7	none	14	work/qa/shots/boxes/map_search.png	7 cells = 14 chars (84px) Search Mode action prompt
+uv_search_opt_5	none	10	work/qa/shots/boxes/map_search.png	5 cells = 10 chars (60px) Search Mode choices (Spar / Capture / Leave)
+uv_result_8	none	16	work/qa/shots/boxes/battle_results.png	8 cells = 16 chars (96px) battle result lines; keep blank cells for runtime numbers (Fame/Cattle)
+uv_result_8_ovl	none	16	work/qa/shots/boxes/battle_results.png	Drop-shadow overlay twin for uv_result_8; keep blank spaces in EN
+uv_trade_hdr	none	6	work/qa/shots/boxes/map_search.png	3 cells = 6 chars (36px) trade column headers (Want / Value)
+uv_trade_cattle	none	10	work/qa/shots/boxes/map_search.png	5 cells = 10 chars (60px) cattle counter; keep cells 2..3 (chars 4..7) blank for runtime number
+uv_diplomacy_6	none	12	work/qa/shots/boxes/map_search.png	6 cells = 12 chars (72px) diplomacy option (Form Ally)
+uv_choice_4	none	8	work/qa/shots/boxes/title_confirm.png	4 cells = 8 chars (48px) diplomacy/trade choices (Yes / No / Capture)
+uv_trade_prompt_7	none	14	work/qa/shots/boxes/title_confirm.png	7 cells = 14 chars (84px) trade confirmation prompt
+uv_trade_prompt_7_ovl	none	14	work/qa/shots/boxes/title_confirm.png	Drop-shadow overlay twin for uv_trade_prompt_7; keep blank spaces in EN
+uv_next_6	none	12	work/qa/shots/boxes/battle_results.png	6 cells = 12 chars (72px) NEXT: label
+uv_cattle_line_7	none	14	work/qa/shots/boxes/battle_results.png	7 cells = 14 chars (84px) cattle gained/lost lines; keep cell 3 (chars 6..7) blank for count
+uv_fame_up_6	none	12	work/qa/shots/boxes/battle_results.png	6 cells = 12 chars (72px) Fame +1 UP banner
+uv_fame_up_6_ovl	none	12	work/qa/shots/boxes/battle_results.png	Drop-shadow overlay twin for uv_fame_up_6; keep blank spaces in EN
+uv_arrival_8	none	16	work/qa/shots/boxes/battle_results.png	8 cells = 16 chars (96px) arrival/attack notice suffix
+uv_turnlog_8	none	16	work/qa/shots/boxes/battle_results.png	8 cells = 16 chars (96px) turn action log lines
+uv_eventlog_8	none	16	work/qa/shots/boxes/battle_results.png	8 cells = 16 chars (96px) event/battle result log lines; keep cell 3 blank for cattle count

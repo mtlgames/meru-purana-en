@@ -1,6 +1,6 @@
 """Build Meru Purana (PS1) disc image: unpack Track 01 + layout, apply patches, repack Track 01 + CUE.
 
-    python -X utf8 tools/build.py [--lang en] [--out build] [--identity]
+    python -X utf8 tools/build.py [--lang en] [--out build] [--identity | --marker] [--qa ID=TEXT]
 
 Checks the original Track 01 dump against rom.sha1 first.
 Unpacks rom/Meru Purana (Japan).cue via dumpsxiso (relative tree paths), applies any patch hooks
@@ -210,13 +210,46 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--lang", default=DEFAULT_LANG, help="target language code (default: en)")
     ap.add_argument("--out", type=Path, default=DEFAULT_OUT, help="output directory (default: build/)")
     ap.add_argument("--identity", action="store_true", help="unpack and repack with no edits")
+    ap.add_argument("--marker", action="store_true", help="build Phase 5 [id] marker image")
+    ap.add_argument("--qa", action="append", default=[], metavar="ID=TEXT", help="override single entry text")
     ap.add_argument("--keep-work", type=Path, default=None, help="keep unpacked tree/layout here for debugging")
     args = ap.parse_args(argv)
+
+    qa: dict[str, str] = {}
+    for item in args.qa:
+        k, sep, v = item.partition("=")
+        if not sep:
+            sys.exit(f"bad --qa {item!r}, expected ID=TEXT")
+        qa[k] = v
+
+    patch_fn = None
+    if not args.identity:
+        import insert as text_insert  # noqa: E402
+
+        writes_path = Path(args.out).resolve() / "writes.txt"
+        slots_path = Path(args.out).resolve() / "slots.txt"
+
+        def _patch(tree_dir: Path) -> None:
+            stats = text_insert.insert_tree(
+                tree_dir,
+                marker=args.marker,
+                qa_overrides=qa,
+                writes_path=writes_path,
+                slots_path=slots_path,
+            )
+            print(
+                f"inserted {stats['entries']} entries "
+                f"(rdata {stats['rdata_used']:,}/{stats['rdata_total']:,} B, "
+                f"digraphs {stats['digraphs']}/{stats['digraph_max']})"
+            )
+
+        patch_fn = _patch
 
     out_bin, out_cue = build(
         lang=args.lang,
         out_dir=args.out,
         identity=args.identity,
+        patch_tree=patch_fn,
         keep_work=args.keep_work,
     )
     with out_bin.open("rb") as f:

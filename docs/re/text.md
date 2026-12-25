@@ -17,15 +17,17 @@ Meru Purana uses **four distinct mechanisms** to draw text. All four sit in `0x8
   - `+0x0C` (`s16`): `vram_y` (typically `208` = `0xD0`, in VRAM pixels).
 - **How it draws:** For each `row` (`0..rows-1`) and `col` (`0..cols-1`), stops if `*ptr == 0`, calls `0x800A18A4(ptr, stack_buf)` which invokes `Krom2RawAdd` (`0x800FFF44`, BIOS `B0:51`) to fetch the 15×15 1bpp BIOS glyph, expands it to a 16×16 4bpp tile (4 halfwords × 16 rows = 128 bytes) with vertical gradient indices, and calls `LoadImage` (`0x8010084C`) to upload to `(vram_x + col*4, vram_y + row*16)`. Advances `ptr += 2`.
 - **Only 4 callers in the entire EXE:**
-  - `0x800C7530` (main dialogue/message window)
-  - `0x800D972C` (`グラーマは消滅しました` banner, `0x8012DB5C`, 6×2)
+  - `0x800C7530` (main dialogue/message window; display routine `0x800C75A0` counts 2-byte chars via `addiu $v1, $v1, 2` to cap sprite widths at `0xF0` = 240 px — patched in Phase 5 `asm/engine.asm` to skip `strlen/2` and always display full `0xF0` row sprites!)
+  - `0x800D972C` (`グラーマは消滅しました` banner, `0x8012DB5C`, 6×2 = 96×32 px; Row 1 must start with 4 spaces = 16 px indent to clear the round Grama emblem)
   - `0x800DC828` (color-prefixed narration at `0x8001BED4`; reads 1-byte CLUT index at `*s1` and passes `s1 + 1` as text!)
-  - `0x800F4204` (typewriter dialogue window, 16×3; note `0x800F4224` advances typewriter reveal in 2-byte steps `addiu $v1, $v1, 2` — must be updated in Phase 5 for 1-byte English!)
-- **English engine plan (for Phase 5):** Hooking `0x800A16D4` lets us render crisp 1-byte ASCII/VWF English directly into the exact same 4bpp VRAM canvas (e.g. 240–256 px wide × 48 px tall = 32–42 proportional English chars per line!).
+  - `0x800F4204` (scenario/battle/pair-event dialogue window, `cols=16`, `rows=3`; display routine `0x800F4224` also counted 2-byte chars and capped sprite width at `0xF0` = 240 px — patched in Phase 5 `asm/engine.asm` to skip `strlen/2` and always display `0xF0`!)
+- **Phase 5 English VWF engine (implemented & verified):** `asm/engine.asm` hooks `0x800A16D4` -> `0x800A18A4..0x800A1C97` (leaving CLUT uploader `0x800A182C..0x800A18A3` intact), rendering 1-byte 14px VWF ASCII (`0x20..0x7E`, `\n`, `0x1F` zero-width pad for 16-byte dynamic name copies, plus runtime Shift-JIS `0x8140` / `0x824F..0x829A` support for Event Library and Save-slot numbers/letters) into a stack 4bpp row buffer uploaded via 1 `LoadImage` per row. Font data (1,632 B) lives at `0x80061400..0x80061A5F`.
 
 ### System B: `MAIN/FONT.TIM` Shift-JIS Sprite String Renderer (`0x800A1D1C`) + Number Renderer (`0x800A208C`)
 - **Verified** by disassembly (`0x800A1C98`–`0x800A235C`) and live breakpoint hits at frames 1568, 2195, 2381 (`work/recon/boot_probe/log.txt`).
-- **29 callers** across menus/UI (`0x80094E44`..`0x8011AEA8`).
+- **29 callers** across menus/UI (`0x80094E44`..`0x8011AEA8`); every caller initializes **21 (`0x15`) `SPRT` slots** via `0x800A1C98`.
+- **Phase 5 English hook (implemented & verified):** `asm/engine.asm` replaces `0x800A1D1C` with a dual-mode `6×12` half-width ASCII (`w=6, h=12`, 32×3 atlas at `x=0..191, y=36..71` in `MAIN/FONT.TIM`, `cols*2` half-width limit, hard-capped at 21 sprites, `0x1F` invisible pad) + Shift-JIS fallback renderer.
+- **Note on drop-shadow overlay twins (verified in Phase 5):** All `_ovl` tables (`ctrl_label_18b_ovl`, `scen_label_10b_ovl`, `uv_prompt_8_ovl`, `uv_trade_prompt_7_ovl`, `uv_fame_up_6_ovl`, `uv_result_8_ovl`, plus `0x8011DA24..0x8011DC45` = 13 × 42 B popup twins and 3 hardcoded `u=0x60, v=0` sprites at `0x80097A70`, `0x800A05C4`, `0x800D7840`) existed solely to draw black `(x+1, y+1)` shadows for unshaded Row 0–2 punctuation/ASCII (`？`, `！`, `0-9`, `A-Z`). Phase 5 disables the 3 hardcoded `？` sprites in `asm/engine.asm` and blanks `0x8011DA24` in `tools/insert.py`.
 - **Used for:** Title mode menu (`コンティニュー`, `スタート`, `ノーシナリオ`), controller labels (`：コントローラ１`), scenario labels (`シナリオ１..６`), party headers (`グラーマ`, `メンバー`, `カラー`), character names (`0x80126C80`, 108 names), etc.
 - **Struct passed in `$a1`** (`$a0` = `SPRT` primitive array):
   - `+0x00` (`u32`): `const char *text`
