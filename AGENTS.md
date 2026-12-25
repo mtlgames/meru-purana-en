@@ -3,10 +3,10 @@
 Skill: translate-retro-game; `python tools/skill.py` prints its folder. Read its SKILL.md before ROM, text or QA work. `python -X utf8 tools/run_skill.py <script>.py ...` runs any of its scripts from any shell; never paste a `plugins/cache/<hash>` path.
 
 ## Commands (run from repo root)
-- Build:    `python -X utf8 tools/build.py`  -> build/meru-purana_en.bin + .cue (checks the dump against `rom.sha1` first; written in phase 3)
+- Build:    `python -X utf8 tools/build.py`  -> build/meru-purana_en.bin + .cue (checks the dump against `rom.sha1` first)
 - Check:    `python -X utf8 tools/check.py`  (tests + lint; the pre-commit hook runs this)
 - Smoke:    `python -X utf8 tools/run_skill.py emu.py build/meru-purana_en.cue --out work/qa/smoke --route tools/routes/boot.txt --smoke`
-- Warp:     `python -X utf8 tools/run_skill.py emu.py "rom/Meru Purana (Japan).cue" --out work/qa/warp --script tools/debug/warp.lua --var "SCENE='NAME'" --frames 3600 --sheet` (37 scenes in `tools/debug/scenes.tsv`; never ask the user to play to a scene)
+- Warp:     `python -X utf8 tools/run_skill.py emu.py build/meru-purana_en.cue --out work/qa/warp --script tools/debug/warp.lua --var "SCENE='NAME'" --frames 3600 --sheet` (37 scenes in `tools/debug/scenes.tsv`; never ask the user to play to a scene)
 - Debug:    `python -X utf8 tools/debug/check_debug.py` (regens 37 scenes, verifies edited saves via `tools/debug/save.py`, checks `tools/debug/string_viewer.lua`)
 - Release:  `python -X utf8 tools/release.py --version X.Y` (patch + verify; written in phase 9; never publish without the user)
 - Clean:    `python -X utf8 tools/clean.py` (published projects: lists rebuildable/downloadable files; `--yes` deletes)
