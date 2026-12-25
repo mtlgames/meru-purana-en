@@ -2,7 +2,7 @@
 
 Updated at the end of every session. Keep it to what the next session needs; history is in git.
 
-- **Phase:** 9. Release done. `python -X utf8 tools/release.py --version 1.0 --force` exits 0, producing `release/MeruPurana_EN_v1.0.zip` (`261,563` B, SHA-1 `c2236e9647d33131e705806ad7508ac27fe8c005`) from `build/meru-purana_en.bin` (`6,108,144` B, CRC32 `C28A6DD8`, SHA-1 `019083e775bce7d137f4c375a121ae9169f68fae`).
+- **Phase:** 9. v1.0 published 2026-12-25: https://github.com/mtlgames/meru-purana-en/releases/tag/v1.0. `python -X utf8 tools/release.py --version 1.0 --force` exits 0, producing `release/MeruPurana_EN_v1.0.zip` (`261,563` B, SHA-1 `4e661d29382c962fa2072963e80626a6662c1c96`) from `build/meru-purana_en.bin` (`6,108,144` B, CRC32 `C28A6DD8`, SHA-1 `019083e775bce7d137f4c375a121ae9169f68fae`).
 - **Done:**
   - Phase 0, setup: PCSX-Redux QA fork + SCPH-5500 BIOS, mkpsxiso, armips, xdelta3, hooks, `rom.sha1`.
   - Phase 1, research and recon: full verified RE notes in `docs/re/README.md` (`disc-and-memory.md`, `text.md`, `graphics.md`).
@@ -48,7 +48,7 @@ Updated at the end of every session. Keep it to what the next session needs; his
     - Turn-by-turn playtesting (`docs/playtester-brief.md`, `docs/bugs.md`) across Normal Scenarios 1–6 (including cold-boot Title -> Setup -> Winter Prologue -> Opening -> Scenario 1 Card), Extra Scenarios 1 & 6, No Scenario, Pause/Options/Items/Library/Save round-trip (verifying written English PS1 BIOS title `Meru Purana No Scenario AGHIJKLM`), live battles, Pair Events, Conquest, Game Over, and Ending/Credits. Caught and fixed the battle combo digit-overlap bug on all 5 `battle_combo_42b` entries (`combo_80128528`..`combo_801285d4`, re-verified live as `2 HIT / COMBO! / 2 PTS` and `2 TRICK / LINKED! / 2 PTS`).
     - Release-candidate 2-pass visual QA (`vqa.py --passes 2` with `claude:claude-opus-5-6:high`) caught missing row-9 bottom bowl strokes on `FONT_6X12` descenders (`g`, `p`, `q`, `y`) and left-shifted `i`/`l` (`tools/fonts.py`), plus `pair_event` early-mash timing (`tools/tour.py`). Fixed all, rebuilt (`019083e775bce7d137f4c375a121ae9169f68fae`), re-toured, and passed 109/109 visual-QA sheets (`0` issues, `0` stale, `0 scenes to re-tour`) and 28/28 story chapters (`0` issues, `0` stale, `docs/polish.md` fully ticked).
     - Wrote `tools/release.py`, `tools/release_checks.py` (`--jp-left`, `--debug-off`), `docs/release/README.md`, updated `README.md` with full Redump Track 01 + patched v1.0 hashes and 4 screenshots in `docs/screenshots/`, and confirmed git history contains 0 ROM/save/savestate/disc files.
-- **Next:** Ready for owner playtest and publishing (`release/MeruPurana_EN_v1.0.zip` is built and verified locally; never run `gh release create` or change repo visibility without the owner's say-so).
+- **Next:** player bug reports (GitHub issues). The owner played v1.0 on 2026-12-25 (`humanqa.py`, no reports filed) and approved publishing; their save is `work/saves/human_20261225.mcd`. `tools/clean.py` ran after the release: refetch the tools (AGENTS.md, Fresh clone) and rebuild before working here.
+- **Human QA:** `humanqa.py serve --orca --rom build/meru-purana_en.cue`. Adding `--play-arg=--hook=tools/debug/cover_hook.lua` names the text lines in reports, but it needs the emulator's debugger: about 21 fps with 8 other emulators running, so boot stays black for 45 s or more.
 - **Open bugs:** none.
-- **Waiting on the user:**
-  - Not blocking: open `tools/pcsx/pcsx-redux.exe` once and check that it takes keyboard input. An unattended agent can't prove it; pad input is proven headless.
+- **Waiting on the user:** nothing.

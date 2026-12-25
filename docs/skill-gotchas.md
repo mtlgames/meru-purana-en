@@ -13,3 +13,5 @@ One line each: the skill file it belongs in, then the fact.
 - `emulator-qa.md` §emu.py: `SHOT_EVERY` is a reserved driver global in `emu.py`, so custom Lua scripts must name their own cadence variable differently (e.g. `VIEW_SHOT_EVERY`).
 - `emulator-qa.md` §Visual QA: for 320×240 games with 6×12 half-width pixel fonts, building contact sheets at `zoom=2, cols=1` (640 px wide -> 1280 px paired EN|JP in `vqa.py`) keeps paired images under Claude's downscale threshold and eliminates `"unreadable at sheet scale"` verdicts.
 - `emulator-qa.md` §Visual QA: `qa_gate.py scope` prints its summary (`"0 scenes to re-tour"`) to `stderr`, not `stdout`, so wrappers checking its output must inspect `stdout + stderr`.
+- `human-qa.md` §The Orca tab: the build list shows same-named cues from `build/` and `build/partial/`, so a session can start on an old partial build; delete partial builds before a session.
+- `human-qa.md` §Start a session: on PS1, a `--hook` session (debugger) on a busy PC ran at about 21 fps, so a long black boot looks like a failed start; tell the user, or start without the hook.

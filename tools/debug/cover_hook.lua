@@ -20,6 +20,8 @@ local function log_addr(a)
   if not seen[a] then
     seen[a] = true
     L.log(string.format("TEXT %08X f%d", a, L.frame))
+  elseif L.text then
+    L.text(a)  -- humanqa: name it on every read, log it once
   end
 end
 
@@ -178,7 +180,7 @@ if UV_META_FILE and UV_META_FILE ~= "" then
 
     for idx = 1, #uv_entries do
       local e = uv_entries[idx]
-      if not seen[e.addr] and group_allowed(e.box) then
+      if (L.text or not seen[e.addr]) and group_allowed(e.box) then
         local uvs = read_entry_uvs(e)
         if #uvs > 0 then
           local first = uvs[1]
