@@ -247,7 +247,7 @@ def main(argv: list[str] | None = None) -> int:
             print(
                 f"inserted {stats['entries']} entries "
                 f"(rdata {stats['rdata_used']:,}/{stats['rdata_total']:,} B, "
-                f"digraphs {stats['digraphs']}/{stats['digraph_max']})"
+                f"digraphs {stats['digraphs']} [{stats['digraph_slots_used']}/{stats['digraph_slots_total']} 6px slots])"
             )
             print(f"redrew {len(gfx.patch_tree(tree_dir))} graphics files")
 

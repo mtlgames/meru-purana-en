@@ -166,7 +166,12 @@ def width_problems(entry, en):
     if not entry or entry["system"] == "A":
         return wrap.problems(entry, en) if entry else []
     cap = int(limit_label(entry))
-    return [f"{len(en)} characters, limit {cap}"] if len(en) > cap else []
+    out = [f"{len(en)} characters, limit {cap}"] if len(en) > cap else []
+    if entry["system"] == "B":
+        nonsp = sum(1 for c in en if c not in " \n")
+        if nonsp > 21:
+            out.append(f"{nonsp} non-space characters, System B sprite cap 21")
+    return out
 
 
 def story(synopsis):

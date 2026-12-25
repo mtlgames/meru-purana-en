@@ -22,6 +22,7 @@ TEXT_TSV = ROOT / "work" / "qa" / "boxes_text.tsv"
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--marker", action="store_true", help="check marker text (Phase 5); omit to check script en")
+    ap.add_argument("--no-tests", action="store_true", help="skip pytest tests/test_engine.py")
     args = ap.parse_args(argv)
 
     # 1. Export TEXT.tsv and verify System A VWF pixel & row budgets
@@ -44,6 +45,9 @@ def main(argv: list[str] | None = None) -> int:
     )
     if r.returncode:
         return r.returncode
+
+    if args.no_tests:
+        return 0
 
     # 3. Verify engine unit tests (ASM ranges, branch targets, romdiff, protected bytes, jp_left)
     r2 = subprocess.run(

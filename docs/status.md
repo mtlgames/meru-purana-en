@@ -2,7 +2,7 @@
 
 Updated at the end of every session. Keep it to what the next session needs; history is in git.
 
-- **Phase:** 7. Insert, fit, check, not started. Phase 6 is done: the whole script and all surveyed graphics are in English, reviewed per batch and per chapter, and the full image builds and runs all 37 debug scenes.
+- **Phase:** 8. QA in the emulator, not started. Phase 7 is done: all 6,061 English entries and all 9 surveyed graphics build cleanly into `build/meru-purana_en.bin`, `tools/check.py` is green, and `emu.py --smoke` passes.
 - **Done:**
   - Phase 0, setup: PCSX-Redux QA fork + SCPH-5500 BIOS, mkpsxiso, armips, xdelta3, hooks, `rom.sha1`.
   - Phase 1, research and recon: full verified RE notes in `docs/re/README.md` (`disc-and-memory.md`, `text.md`, `graphics.md`).
@@ -33,7 +33,11 @@ Updated at the end of every session. Keep it to what the next session needs; his
     - `tools/wrap.py` lays out lines at build time, so `en` in `script/*.json` holds paragraphs without line breaks. Text changes go through `python -X utf8 tools/batches.py fix FILE`, never by hand.
     - `tools/gfx.py` + `gfx/credits.tsv` + `fonts/`: the graphics redraws, run by the build. `tools/fonts.py` packs the UI label letter pairs so neighbours share cells; it raises an error if they stop fitting. The Grama emblem letters A-Z (rows 1-2) must stay free of them.
     - Battle menu labels hold six letters, so 必殺 is DEADLY and 退却 is FLEE there and in the text.
-- **Next:** Phase 7 — Insert, fit, check. Set a real one-command check in `docs/status.json` first (candidate: `tools/check.py` plus the full build, `width_gate.py`, `romdiff.py --writes` and `jp_left.py` on the non-marker image; the tests cover only the marker build today). Then Phase 8. Look at these in the emulator first:
+  - Phase 7, insert, fit, check: `python -X utf8 tools/check.py` exits 0 (`batches.py lint` 6,061 entries / 0 problems, `width_gate.py` `boxes: 0 problems` + 0 VWF errors, `pytest` 18/18 passed). `build/meru-purana_en.bin` (`6,108,144` B, SHA-1 `ff176f0e7f48d13097be1098cbbe8afee3a7f6a2`) passes cold-boot `emu.py --smoke` (rdata `206,852/318,835` B, System C digraphs `285` using `364/496` 6px slots, 8 redrawn TIMs + `MAIN/FONT.TIM`).
+    - Fixed two runtime layout bugs found during audit: PS1 BIOS memory card titles (`mc_80134b94/bd5/c16`) now keep `[        ]` at chars 21..30 and stay clear of `0x800FE5E0`'s runtime chapter digit (char 18) and 8 Grama letters (chars 22..29); `save_slot_tpl` keeps a trailing space after `Gramas:` before runtime Grama letters.
+    - Hardened `tools/insert.py` & `tools/batches.py`: original 4-byte instruction assertions at all 11 fixed ASM hook sites, per-table written-entry completeness assertion, and System B 21-SPRT non-space cap check.
+    - Upgraded `tests/test_engine.py` & `tests/test_gfx.py` to test the full non-marker English build from pristine `rom/` (no stale `build/` or `work/` reads): `romdiff.py --writes`, protected EXE/FONT.TIM regions, 0 MIPS `lui`+imm xrefs into relocated strings, DTE-decoded ASCII verification for all 5,270 pointer slots, `jp_left.py` (`--orig --slots` on `SLPS_003.59`, raw `--sjis --kanji-runs --min 2` on all decoded EXE text and all 7 `SERIF0..6.MDF`), `wrap.NAME_PX` coverage, `docs/polish.md` fully ticked, `gfx.py` rect bounds, and full repacked Track 01 leaf-diff (only the 17 intended files change).
+- **Next:** Phase 8 — QA in the emulator. Run cold-boot scene tour through changed scenes (`tools/debug/scenes.tsv`), visual QA via `vqa.py`/`qa_gate.py`, zoomed cold-boot checks for all 9 graphics-text rows in `docs/re/graphics.md`, `inkbox.py`, stress saves, and `textcover.py`. Look at these in the emulator first:
   - The redraws in `MAIN/ICON.TIM` (ROAD SHOW, MERU PURANA) have not been seen in game; their sprite rects are assumed.
   - The controller screen reads "AAditi": the Grama emblem sits tight against the name, as in the original.
   - The lines translators marked uncertain were judged by the reviewers from text only.

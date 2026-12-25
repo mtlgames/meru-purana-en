@@ -52,6 +52,23 @@ _FW_SPECIAL: dict[str, bytes] = {
 }
 
 
+# Original 4-byte instructions at every fixed ASM hook site (verified on SLPS_003.59).
+# Asserted before armips runs so a wrong disc revision fails at build time rather than in game.
+ASM_HOOK_ORIG: dict[int, bytes] = {
+    0x800A16D4: bytes.fromhex("30ffbd27"),
+    0x800A18A4: bytes.fromhex("e8ffbd27"),
+    0x800A1D1C: bytes.fromhex("21580000"),
+    0x800C75D8: bytes.fromhex("00006290"),
+    0x800C76AC: bytes.fromhex("03004014"),
+    0x800C772C: bytes.fromhex("03004014"),
+    0x800F4240: bytes.fromhex("00006290"),
+    0x800F4288: bytes.fromhex("03004014"),
+    0x80097A70: bytes.fromhex("60000234"),
+    0x800A05C4: bytes.fromhex("60000234"),
+    0x800D7840: bytes.fromhex("60000234"),
+}
+
+
 def ram_to_off(addr: int) -> int:
     return addr - RAM_BASE + HDR_SIZE
 
@@ -88,6 +105,22 @@ def encode_fw_sjis(text: str, max_bytes: int) -> bytes:
     while len(out) < max_bytes:
         out.extend(b"\x81\x40")
     return bytes(out[:max_bytes])
+
+
+def _encode_memcard_title(text: str, eid: str, max_bytes: int) -> bytes:
+    """Format a 64-byte (32 fullwidth-char) PS1 BIOS memory card title around runtime writes.
+
+    0x800FE5E0 writes into each 65-byte template at runtime:
+      - bytes 0x24..0x25 (char 18): fullwidth chapter digit '1'..'6' (Normal & Extra only)
+      - bytes 0x2C..0x3B (chars 22..29): 8 fullwidth Grama letters or spaces
+    Places '[        ]' at chars 21..30 (matching original) and asserts prefix never overlaps them.
+    """
+    prefix_limit = 21 if eid == "mc_80134b94" else 17  # leave space at char 17 before chapter digit at 18
+    if len(text) > prefix_limit:
+        raise ValueError(f"{eid}: memcard_title {len(text)} chars > {prefix_limit}: {text!r}")
+    padded = text.ljust(21) + "[" + " " * 8 + "] "
+    assert len(padded) == 32
+    return encode_fw_sjis(padded, max_bytes)
 
 
 def encode_ascii(text: str) -> bytes:
@@ -423,6 +456,8 @@ def _encode_save_slot_tpl(text: str, eid: str) -> bytes:
     l1 = encode_ascii(lines[0]) if len(lines) > 0 else b"Scenario "
     l2 = encode_ascii(lines[1]) if len(lines) > 1 else b"Players: "
     l3 = encode_ascii(lines[2]) if len(lines) > 2 else b"Gramas: "
+    if l3.endswith(b":"):
+        l3 = l3 + b" "  # keep space before runtime Grama letters at offset 74
     if len(l1) > 18 or len(l2) > 23 or len(l3) > 27:
         raise ValueError(f"{eid}: save_slot_tpl line too long ({len(l1)}, {len(l2)}, {len(l3)})")
     body = bytearray()
@@ -463,6 +498,7 @@ def insert_tree(
 
     # Resolve target text per entry
     resolved: dict[str, str] = {}
+    written_ids: set[str] = set()
     c_counter = 0
     for e in all_entries:
         if e.get("status") == "data":
@@ -542,6 +578,7 @@ def insert_tree(
         new_addr = alloc_string(blob)
         wlog.put_ram(slot_addr, struct.pack("<I", new_addr), f"ptr:{eid}")
         slot_lines.append(f"{slot_off:X} {ram_to_off(new_addr):X}")
+        written_ids.add(eid)
 
     # Commit all reclaimed .rdata intervals (vacated bytes stay cleanly zeroed!)
     for idx, (lo, hi, buf) in enumerate(interval_bufs):
@@ -612,7 +649,7 @@ def insert_tree(
             prefix, body = _encode_lib_tpl(text, eid, e["prefix_u16"])
             wlog.put_ram(rec_addr, struct.pack("<H", prefix) + body + b"\x00\x00", f"lib:{eid}")
         elif kind == "fixed" and box == "memcard_title":
-            fw = encode_fw_sjis(text, raw_len)
+            fw = encode_fw_sjis(text, raw_len) if marker else _encode_memcard_title(text, eid, raw_len)
             wlog.put_ram(addr, fw, f"mc:{eid}")
         elif kind == "fixed" and box == "save_slot_tpl":
             body = _encode_save_slot_tpl(text, eid)
@@ -624,6 +661,7 @@ def insert_tree(
             wlog.put_ram(addr, blob + b"\x00" * (raw_len + 1 - len(blob)), f"fixed:{eid}")
         else:
             raise ValueError(f"unhandled System A kind {kind!r} on {eid}")
+        written_ids.add(eid)
 
     # ------------------------------------------------------------------
     # 3. System A SERIF (SERIF0..6.MDF + RAM 0x8011FD64 + 8 advice recs)
@@ -654,6 +692,7 @@ def insert_tree(
         else:
             rec_addr = int(e["rec_addr"], 16)
             wlog.put_ram(rec_addr, rec_bytes, f"adv:{eid}")
+        written_ids.add(eid)
 
     wlog.put_ram(0x8011FD64, bytes(ram_serif), "serif_ram_8011fd64")
     for sname, sbuf in serif_files.items():
@@ -672,6 +711,9 @@ def insert_tree(
         blob = encode_ascii(resolved[eid])
         if len(blob) > raw_len:
             raise ValueError(f"{eid}: System B {len(blob)} B > {raw_len} B: {resolved[eid]!r}")
+        nonsp = sum(1 for b in blob if b not in (0x20, 0x0A))
+        if nonsp > 21:
+            raise ValueError(f"{eid}: System B {nonsp} non-space chars > 21 SPRT cap: {resolved[eid]!r}")
         if kind in ("char_name", "item_name"):
             # Pad with 0x1F invisible pad so 16-byte SERIF/EventLibrary copies never NUL-terminate!
             # Never touch byte +16 (NUL) or +17..+25 (stats/flags)!
@@ -680,6 +722,7 @@ def insert_tree(
         else:
             padded = blob + b"\x00" * (raw_len - len(blob))
             wlog.put_ram(addr, padded, f"sysb:{eid}")
+        written_ids.add(eid)
 
     # ------------------------------------------------------------------
     # 5. System C (11_ui_uv_labels.json) -> dynamic digraphs in MAIN/FONT.TIM
@@ -705,6 +748,7 @@ def insert_tree(
 
     orig_font = font_path.read_bytes()
     patched_font, dg_map = fonts.patch_font_tim(orig_font, all_digraphs)
+    _, dg_glyphs, dg_free = fonts.pack_digraphs([d for d in dict.fromkeys(all_digraphs) if d != "  "])
     font_path.write_bytes(patched_font)
 
     for e in sys_c_entries:
@@ -740,6 +784,19 @@ def insert_tree(
             wlog.put_ram(ovl_addr, struct.pack("<H", disp_cells) + b"\x00" * 40, f"uv16l_ovl:{eid}")
         else:
             raise ValueError(f"unhandled System C kind {kind!r} on {eid}")
+        written_ids.add(eid)
+
+    if written_ids != set(resolved):
+        missing = sorted(set(resolved) - written_ids)
+        raise AssertionError(f"insert skipped {len(missing)} entries: {missing[:10]}")
+
+    # Assert original instruction bytes at every fixed ASM hook site before assembling
+    for hook_ram, want_orig in ASM_HOOK_ORIG.items():
+        got_orig = orig_exe[ram_to_off(hook_ram) : ram_to_off(hook_ram) + len(want_orig)]
+        if got_orig != want_orig:
+            raise AssertionError(
+                f"hook site 0x{hook_ram:08X} holds {got_orig.hex()}, expected {want_orig.hex()} (wrong revision?)"
+            )
 
     # Write intermediate EXE before assembling ASM hooks
     exe_path.write_bytes(exe_buf)
@@ -790,6 +847,9 @@ def insert_tree(
         "rdata_total": total_pool,
         "digraphs": len(dg_map) - 1,
         "digraph_max": len(fonts.FREE_DIGRAPH_CELLS),
+        "digraph_slots_used": len(dg_glyphs),
+        "digraph_slots_total": len(dg_glyphs) + dg_free,
+        "digraph_slots_free": dg_free,
     }
 
 
@@ -819,7 +879,7 @@ def main(argv: list[str] | None = None) -> int:
     print(
         f"inserted {stats['entries']} entries "
         f"(rdata {stats['rdata_used']:,}/{stats['rdata_total']:,} B, "
-        f"digraphs {stats['digraphs']}/{stats['digraph_max']})"
+        f"digraphs {stats['digraphs']} [{stats['digraph_slots_used']}/{stats['digraph_slots_total']} 6px slots])"
     )
     return 0
 

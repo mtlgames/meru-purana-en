@@ -1177,7 +1177,7 @@
   "speaker": "",
   "max": 64,
   "jp": "　メールプラーナ　ノーシナリオ　　　　　　［？？？？？？？？］　",
-  "en": "Meru Purana No Scenario",
+  "en": "Meru Purana Free",
   "status": "done",
   "notes": "PS1 Memory Card BIOS title template: No Scenario (BIOS renders Shift-JIS!)"
  },
@@ -1192,7 +1192,7 @@
   "speaker": "",
   "max": 64,
   "jp": "　メールプラーナ　普通のシナリオ　第？章　［？？？？？？？？］　",
-  "en": "Meru Purana Normal",
+  "en": "Meru Purana Story",
   "status": "done",
   "notes": "PS1 Memory Card BIOS title template: Normal Scenario (BIOS renders Shift-JIS!)"
  },

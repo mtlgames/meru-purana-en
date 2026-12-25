@@ -1,14 +1,18 @@
-"""Engine spike & marker insertion tests (Phase 5).
+"""Engine spike, marker insertion, and full English insertion tests (Phases 5 & 7).
 
 Tests build into tmp_path from pristine rom/ (never reading stale build/ artifacts):
   1. armips -erroronwarning on all-00 and all-FF images touches ONLY declared hook/font ranges.
   2. No branch or jump in original SLPS_003.59 lands strictly inside any overwritten code span.
-  3. Marker insertion passes romdiff.py --writes, preserves all non-text struct bytes & FONT.TIM
-     protected regions (corner graphic, digits 0-9, icons), leaves 0 SJIS runs behind --slots,
-     and passes VWF pixel/row width lint.
+  3. No MIPS lui+addiu/ori/mem xref in .text points directly into any relocated pointer string.
+  4. Marker insertion passes romdiff.py --writes, protected bytes/FONT.TIM, jp_left, and VWF lint.
+  5. Full English insertion passes romdiff.py --writes, protected bytes/FONT.TIM, DTE-decoded ASCII
+     slot validation, jp_left (SLPS_003.59 --orig --slots, all 7 SERIF*.MDF, all decoded text),
+     wrap.NAME_PX coverage, VWF lint, and docs/polish.md ticked.
 """
 from __future__ import annotations
 
+import bisect
+import re
 import shutil
 import struct
 import subprocess
@@ -23,8 +27,10 @@ import build as disc_build  # noqa: E402
 import dte  # noqa: E402
 import export_boxes  # noqa: E402
 import fonts  # noqa: E402
+import gfx  # noqa: E402
 import insert as text_insert  # noqa: E402
 import romdiff  # noqa: E402
+import wrap  # noqa: E402
 from skill import SCRIPTS  # noqa: E402
 
 RAM_BASE = 0x80010000
@@ -218,3 +224,210 @@ def test_marker_insert_romdiff_protected_bytes_and_jp_left(orig_tree: Path, tmp_
     cnt, vwf_errs = export_boxes.export_tsv(tsv, marker=True)
     assert cnt == 6061
     assert not vwf_errs, "Marker VWF overflows:\n" + "\n".join(vwf_errs[:10])
+
+
+def test_no_mips_xref_into_relocated_ptr_strings(orig_tree: Path) -> None:
+    """No MIPS lui + addiu/ori/load/store pair in .text may directly reference any relocated ptr string."""
+    orig_exe = (orig_tree / "SLPS_003.59").read_bytes()
+    banks = text_insert.load_all_scripts()
+    ptr_entries = [
+        e for _, es in banks for e in es
+        if e["system"] == "A" and e["kind"] == "ptr" and e.get("status") != "data"
+    ]
+    reloc_spans = sorted(
+        (int(e["addr"], 16), int(e["addr"], 16) + e["raw_len"] + 1, e["id"])
+        for e in ptr_entries
+    )
+    starts = [s[0] for s in reloc_spans]
+
+    text_lo, text_hi = _ram_to_off(0x80062910), _ram_to_off(0x8011D660)
+    insns = [struct.unpack_from("<I", orig_exe, o)[0] for o in range(text_lo, text_hi, 4)]
+    hits: list[str] = []
+    for i, w in enumerate(insns):
+        if (w >> 26) != 0x0F:  # lui rt, imm
+            continue
+        rt = (w >> 16) & 31
+        hi = (w & 0xFFFF) << 16
+        if not (0x80000000 <= hi <= 0x80150000):
+            continue
+        for j in range(i + 1, min(len(insns), i + 16)):
+            w2 = insns[j]
+            op2 = w2 >> 26
+            rs2 = (w2 >> 21) & 31
+            rt2 = (w2 >> 16) & 31
+            if op2 in (0x09, 0x0D, 0x20, 0x21, 0x23, 0x24, 0x25, 0x28, 0x29, 0x2B) and rs2 == rt:
+                imm = w2 & 0xFFFF
+                if op2 != 0x0D and imm >= 0x8000:
+                    imm -= 0x10000
+                addr = (hi + imm) & 0xFFFFFFFF if op2 != 0x0D else (hi | imm)
+                k = bisect.bisect_right(starts, addr) - 1
+                if k >= 0 and addr < reloc_spans[k][1]:
+                    hits.append(f"0x{0x80062910 + i * 4:08X} -> 0x{addr:08X} ({reloc_spans[k][2]})")
+            rd2 = (w2 >> 11) & 31
+            if op2 == 0 and rd2 == rt:
+                break
+            if op2 in (0x08, 0x09, 0x0A, 0x0B, 0x0C, 0x0D, 0x0E, 0x0F, 0x20, 0x21, 0x22, 0x23, 0x24, 0x25, 0x26) and rt2 == rt:
+                break
+            if op2 in (0x02, 0x03):
+                break
+    assert not hits, "Direct MIPS code references into relocated .rdata strings:\n" + "\n".join(hits[:20])
+
+
+def _assert_protected_exe_and_font(orig_tree: Path, work_tree: Path) -> None:
+    """Assert non-text EXE struct bytes, CLUT uploader, and MAIN/FONT.TIM protected zones are intact."""
+    orig_exe = (orig_tree / "SLPS_003.59").read_bytes()
+    new_exe = (work_tree / "SLPS_003.59").read_bytes()
+    assert len(new_exe) == len(orig_exe)
+    for i in range(108):
+        off = _ram_to_off(0x80126C80 + i * 26)
+        assert new_exe[off + 16 : off + 26] == orig_exe[off + 16 : off + 26], f"char {i} stats altered!"
+    for i in range(20):
+        off = _ram_to_off(0x80127AB8 + i * 18)
+        assert new_exe[off + 16 : off + 18] == orig_exe[off + 16 : off + 18], f"item {i} flag altered!"
+    for i in range(29):
+        off = _ram_to_off(0x8001BED4 + i * 92)
+        assert new_exe[off] == orig_exe[off], f"cutscene {i} clut altered!"
+    assert new_exe[_ram_to_off(0x800A182C) : _ram_to_off(0x800A18A4)] == orig_exe[
+        _ram_to_off(0x800A182C) : _ram_to_off(0x800A18A4)
+    ]
+
+    orig_tim = (orig_tree / "MAIN" / "FONT.TIM").read_bytes()
+    new_tim = (work_tree / "MAIN" / "FONT.TIM").read_bytes()
+    assert len(new_tim) == len(orig_tim)
+    clut_bnum = struct.unpack_from("<I", orig_tim, 8)[0]
+    img_off = 8 + clut_bnum
+    assert new_tim[: img_off + 12] == orig_tim[: img_off + 12]
+    orig_px = orig_tim[img_off + 12 :]
+    new_px = new_tim[img_off + 12 :]
+    for label, x0, y0, x1, y1 in [
+        ("blank_0_0", 0, 0, 12, 12),
+        ("digits_0_9", 120, 0, 240, 12),
+        ("icons_3", 60, 24, 96, 36),
+        ("corner_gfx", 0, 184, 160, 248),
+    ]:
+        for y in range(y0, y1):
+            row = y * 128
+            assert new_px[row + x0 // 2 : row + x1 // 2] == orig_px[row + x0 // 2 : row + x1 // 2], (
+                f"MAIN/FONT.TIM protected region {label} altered at y={y}"
+            )
+
+
+def test_english_insert_romdiff_protected_bytes_and_jp_left(orig_tree: Path, tmp_path: Path) -> None:
+    """Full non-marker English insertion + graphics patch passes romdiff, protected bytes, and jp_left."""
+    work_tree = tmp_path / "tree"
+    shutil.copytree(orig_tree, work_tree)
+    writes_path = tmp_path / "writes.txt"
+    slots_path = tmp_path / "slots.txt"
+
+    stats = text_insert.insert_tree(
+        work_tree,
+        marker=False,
+        writes_path=writes_path,
+        slots_path=slots_path,
+    )
+    assert stats["entries"] == 6061
+    assert stats["rdata_used"] <= stats["rdata_total"]
+    assert stats["digraph_slots_free"] >= 0
+    assert len(gfx.patch_tree(work_tree)) == len(gfx.SHA1)
+
+    orig_exe = (orig_tree / "SLPS_003.59").read_bytes()
+    new_exe = (work_tree / "SLPS_003.59").read_bytes()
+
+    # 1. romdiff.py --writes check on full non-marker English EXE
+    writes = romdiff.load_writes(str(writes_path))
+    errs, ok = romdiff.check(orig_exe, new_exe, [], writes)
+    assert not errs, "romdiff errors:\n" + "\n".join(errs[:20])
+    assert ok > 0
+
+    # 2. Protected struct bytes & MAIN/FONT.TIM protected regions
+    _assert_protected_exe_and_font(orig_tree, work_tree)
+
+    # 3. Every repointed pointer slot lands on a valid NUL-terminated DTE-encoded ASCII string
+    banks = text_insert.load_all_scripts()
+    all_entries = [e for _, es in banks for e in es if e.get("status") != "data"]
+    ptr_entries = [e for e in all_entries if e["system"] == "A" and e["kind"] == "ptr"]
+    intervals = text_insert._build_rdata_free_intervals(orig_exe, ptr_entries)
+    decoded_chunks: list[bytes] = []
+    for e in ptr_entries:
+        slot_off = _ram_to_off(int(e["slot"], 16))
+        target_ram = struct.unpack_from("<I", new_exe, slot_off)[0]
+        assert any(lo <= target_ram < hi for lo, hi in intervals), (
+            f"{e['id']}: repointed ptr 0x{target_ram:08X} outside reclaimed .rdata pools"
+        )
+        t_off = _ram_to_off(target_ram)
+        nul = new_exe.index(0, t_off)
+        raw = new_exe[t_off:nul]
+        plain = raw if wrap.slots(e) else dte.decode(raw)
+        bad_bytes = [b for b in plain if b not in (0x0A, 0x1F) and not (0x20 <= b <= 0x7E)]
+        assert not bad_bytes, f"{e['id']}: non-ASCII bytes after DTE decode: {bad_bytes[:8]}"
+        decoded_chunks.append(plain)
+
+    # Also verify non-ptr System A & System B regions in SLPS_003.59 hold no Shift-JIS
+    for e in all_entries:
+        if e["system"] == "A" and e["kind"] in ("direct", "fixed", "cutscene_clut", "lib_tpl"):
+            if e["box"] == "memcard_title":
+                # PS1 BIOS memory card titles are 64-byte fullwidth Shift-JIS ASCII (never kanji/kana)
+                off = _ram_to_off(int(e["addr"], 16))
+                mc_raw = new_exe[off : off + e["raw_len"]]
+                mc_txt = mc_raw.decode("shift_jis")
+                assert len(mc_txt) == 32 and mc_txt[21] == "［" and mc_txt[30] == "］", f"{e['id']}: {mc_txt!r}"
+                assert not re.search(r"[\u3040-\u30ff\u4e00-\u9fff]", mc_txt), f"{e['id']} has JP: {mc_txt!r}"
+            else:
+                off = _ram_to_off(int(e["addr"], 16))
+                decoded_chunks.append(new_exe[off : off + e["raw_len"]])
+        elif e["system"] == "B":
+            off = _ram_to_off(int(e["addr"], 16))
+            decoded_chunks.append(new_exe[off : off + e["raw_len"]])
+
+    # 4. jp_left.py on SLPS_003.59 (--orig --slots), on all decoded EXE text, and on all 7 SERIF*.MDF
+    jp_left = str(Path(SCRIPTS) / "jp_left.py")
+    r_slots = subprocess.run(
+        [
+            sys.executable, "-X", "utf8", jp_left,
+            str(work_tree / "SLPS_003.59"),
+            "--orig", str(orig_tree / "SLPS_003.59"),
+            "--sjis", "--slots", str(slots_path), "--kanji-runs", "--min", "2",
+        ],
+        capture_output=True,
+        text=True,
+    )
+    assert r_slots.returncode == 0, f"jp_left --orig --slots failed:\n{r_slots.stdout}\n{r_slots.stderr}"
+
+    decoded_bin = tmp_path / "decoded_text.bin"
+    decoded_bin.write_bytes(b"\x00".join(decoded_chunks))
+    r_dec = subprocess.run(
+        [sys.executable, "-X", "utf8", jp_left, str(decoded_bin), "--sjis", "--kanji-runs", "--min", "2"],
+        capture_output=True,
+        text=True,
+    )
+    assert r_dec.returncode == 0, f"jp_left on decoded EXE text failed:\n{r_dec.stdout}\n{r_dec.stderr}"
+
+    for i in range(7):
+        r_serif = subprocess.run(
+            [
+                sys.executable, "-X", "utf8", jp_left,
+                str(work_tree / "SERIF" / f"SERIF{i}.MDF"),
+                "--sjis", "--kanji-runs", "--min", "2",
+            ],
+            capture_output=True,
+            text=True,
+        )
+        assert r_serif.returncode == 0, f"jp_left on SERIF{i}.MDF failed:\n{r_serif.stdout}\n{r_serif.stderr}"
+
+    # 5. wrap.NAME_PX covers the widest English character/item name, and English VWF lint passes
+    widest_px = max(
+        fonts.vwf_line_px(e["en"]) for e in all_entries if e["kind"] in ("char_name", "item_name")
+    )
+    assert widest_px <= wrap.NAME_PX, f"widest name {widest_px}px > wrap.NAME_PX ({wrap.NAME_PX}px)"
+
+    tsv = tmp_path / "boxes_text_en.tsv"
+    cnt, vwf_errs = export_boxes.export_tsv(tsv, marker=False)
+    assert cnt == 6061
+    assert not vwf_errs, "English VWF overflows:\n" + "\n".join(vwf_errs[:10])
+
+
+def test_polish_md_fully_ticked() -> None:
+    """docs/polish.md must have zero unticked items before Phase 8 QA."""
+    polish = (ROOT / "docs" / "polish.md").read_text(encoding="utf-8")
+    unticked = [line for line in polish.splitlines() if re.match(r"^\s*-\s*\[\s*\]", line)]
+    assert not unticked, f"unticked items in docs/polish.md:\n" + "\n".join(unticked)
