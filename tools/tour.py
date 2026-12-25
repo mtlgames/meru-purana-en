@@ -162,8 +162,9 @@ SCENES: list[SceneSpec] = [
         shots="2120,2320,2520", mash=110, box_crop="0,150,320,84",
     ),
     SceneSpec(
-        "pair_event", "pair_event", 3550,
-        shots="3150,3280,3410", mash=85, box_crop="0,12,320,76",
+        "pair_event", "pair_event", 3600,
+        shots="3240,3340,3440,3540", post_dir="circle", post_start=3260, post_count=3, post_gap=95,
+        box_crop="0,12,320,76",
     ),
     SceneSpec(
         "map_search", "map_search", 2420,

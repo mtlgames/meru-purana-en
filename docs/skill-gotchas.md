@@ -12,3 +12,4 @@ One line each: the skill file it belongs in, then the fact.
 - `emulator-qa.md` §emu.py: passing `--route-str` alongside a Lua script (`warp.lua`) overrides pad 1 and suppresses `L.press` inputs queued by the script; use post-warp `L.press` inside the Lua script instead of combining `--route-str` with `warp.lua`.
 - `emulator-qa.md` §emu.py: `SHOT_EVERY` is a reserved driver global in `emu.py`, so custom Lua scripts must name their own cadence variable differently (e.g. `VIEW_SHOT_EVERY`).
 - `emulator-qa.md` §Visual QA: for 320×240 games with 6×12 half-width pixel fonts, building contact sheets at `zoom=2, cols=1` (640 px wide -> 1280 px paired EN|JP in `vqa.py`) keeps paired images under Claude's downscale threshold and eliminates `"unreadable at sheet scale"` verdicts.
+- `emulator-qa.md` §Visual QA: `qa_gate.py scope` prints its summary (`"0 scenes to re-tour"`) to `stderr`, not `stdout`, so wrappers checking its output must inspect `stdout + stderr`.

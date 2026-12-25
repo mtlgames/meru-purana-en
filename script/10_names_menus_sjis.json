@@ -2223,7 +2223,7 @@
   "speaker": "",
   "max": 42,
   "jp": "　ＨＩＴ　　　ＣＯＭＢＯ！　　　ＰＴＳ　　",
-  "en": " HIT          COMBO!            PTS",
+  "en": "   HIT        COMBO!             PTS",
   "status": "done",
   "notes": "Battle bonus PTS banner [0] (fullwidth English; dynamic numbers in blanks)"
  },
@@ -2238,7 +2238,7 @@
   "speaker": "",
   "max": 42,
   "jp": "　ＴＲＩＣＫ　ＬＩＮＫＥＤ！　　ＰＴＳ　　",
-  "en": " TRICK        LINKED!           PTS",
+  "en": "   TRICK      LINKED!            PTS",
   "status": "done",
   "notes": "Battle bonus PTS banner [1] (fullwidth English; dynamic numbers in blanks)"
  },
@@ -2253,7 +2253,7 @@
   "speaker": "",
   "max": 42,
   "jp": "ＣＯＵＮＴＥＲＡＴＴＡＣＫ！　　ＰＴＳ　　",
-  "en": "COUNTER       ATTACK!           PTS",
+  "en": "COUNTER       ATTACK!            PTS",
   "status": "done",
   "notes": "Battle bonus PTS banner [2] (fullwidth English; dynamic numbers in blanks)"
  },
@@ -2268,7 +2268,7 @@
   "speaker": "",
   "max": 42,
   "jp": "ＣＯＵＮＴＥＲＦＩＮＩＳＨ！　　ＰＴＳ　　",
-  "en": "COUNTER       FINISH!           PTS",
+  "en": "COUNTER       FINISH!            PTS",
   "status": "done",
   "notes": "Battle bonus PTS banner [3] (fullwidth English; dynamic numbers in blanks)"
  },
@@ -2283,7 +2283,7 @@
   "speaker": "",
   "max": 42,
   "jp": "ＳＰＥＣＩＡＬＦＩＮＩＳＨ！　　ＰＴＳ　　",
-  "en": "SPECIAL       FINISH!           PTS",
+  "en": "SPECIAL       FINISH!            PTS",
   "status": "done",
   "notes": "Battle bonus PTS banner [4] (fullwidth English; dynamic numbers in blanks)"
  },
