@@ -2,7 +2,7 @@
 
 Updated at the end of every session. Keep it to what the next session needs; history is in git.
 
-- **Phase:** 6. Translate, not started. Phase 5 engine spike, marker build, 37-scene cold-boot tour, ASCII torture test, and width gate (`tools/width_gate.py --marker`, `docs/boxes.tsv`) pass.
+- **Phase:** 7. Insert, fit, check, not started. Phase 6 is done: the whole script and all surveyed graphics are in English, reviewed per batch and per chapter, and the full image builds and runs all 37 debug scenes.
 - **Done:**
   - Phase 0, setup: PCSX-Redux QA fork + SCPH-5500 BIOS, mkpsxiso, armips, xdelta3, hooks, `rom.sha1`.
   - Phase 1, research and recon: full verified RE notes in `docs/re/README.md` (`disc-and-memory.md`, `text.md`, `graphics.md`).
@@ -28,7 +28,15 @@ Updated at the end of every session. Keep it to what the next session needs; his
     - `tools/insert.py` + `tools/build.py` (`--marker`, `--qa ID=TEXT`) + `tools/romdiff.py`: inserts all 6,061 non-data entries (`rdata` 295,120 / 318,835 B; System C digraphs 122 / 274 in marker build), blanks `0x8011DA24` popup drop-shadow twins, zeroes vacated original `.rdata`/`.data` Japanese strings (`jp_left.py` = 0 Japanese runs behind `--slots` and across `.rdata`/`.data`!), and passes `romdiff.py --writes` with 0 unexpected bytes.
     - `docs/boxes.tsv` + `tools/export_boxes.py` + `tools/width_gate.py`: all 55 text groups measured with proof shots in `work/qa/shots/boxes/` (`torture.png` verified 239 px inside 240 px box). Key Phase 6 layout notes: `banner_6x2` Row 1 needs 4 leading spaces (16 px) for Grama emblem; `uv_players_3` options `1P..4P` need 2 leading spaces (12 px) for cursor; `uv_options_6`/`uv_battle_opt_6` cursor diamond highlights cells `0/2/4` (`Fast/Med/Slow`) and `0-1/3-5` (`ON/OFF`); all `_ovl` twin groups stay blank spaces in English.
     - `tests/test_engine.py`: verifies `armips` ranges on all-00 and all-FF images, verifies zero branch targets land inside overwritten code spans, and verifies marker insertion (`romdiff.py`, protected stats/flags/CLUTs/`MAIN/FONT.TIM`, `jp_left.py --slots`, VWF pixel/row lint).
-- **Next:** Phase 6 — Translate (`script/*.json` in batches with `tools/batches.py`, glossary + reviewer pass + story pass, plus redrawing the 8 Phase-1 surveyed Japanese `.TIM` graphics files beside script batches).
+  - Phase 6, translate: all 6,061 entries are English (40 batches, each reviewed by the review agent; fixes applied), 28/28 story chapters `ok`/`fixed`, 8 graphics files redrawn. `tools/build.py` makes a full English image (`rdata` 207 / 319 KB) and `tools/width_gate.py` passes.
+    - `tools/dte.py` + `tbl/dte.txt`: one byte for common letter pairs, because plain English would overflow the text pool (`docs/re/text.md`). Retrain with `python -X utf8 tools/dte.py` after large text changes.
+    - `tools/wrap.py` lays out lines at build time, so `en` in `script/*.json` holds paragraphs without line breaks. Text changes go through `python -X utf8 tools/batches.py fix FILE`, never by hand.
+    - `tools/gfx.py` + `gfx/credits.tsv` + `fonts/`: the graphics redraws, run by the build. `tools/fonts.py` packs the UI label letter pairs so neighbours share cells; it raises an error if they stop fitting. The Grama emblem letters A-Z (rows 1-2) must stay free of them.
+    - Battle menu labels hold six letters, so 必殺 is DEADLY and 退却 is FLEE there and in the text.
+- **Next:** Phase 7 — Insert, fit, check. Set a real one-command check in `docs/status.json` first (candidate: `tools/check.py` plus the full build, `width_gate.py`, `romdiff.py --writes` and `jp_left.py` on the non-marker image; the tests cover only the marker build today). Then Phase 8. Look at these in the emulator first:
+  - The redraws in `MAIN/ICON.TIM` (ROAD SHOW, MERU PURANA) have not been seen in game; their sprite rects are assumed.
+  - The controller screen reads "AAditi": the Grama emblem sits tight against the name, as in the original.
+  - The lines translators marked uncertain were judged by the reviewers from text only.
 - **Open bugs:** none.
 - **Waiting on the user:**
   - Not blocking: open `tools/pcsx/pcsx-redux.exe` once and check that it takes keyboard input. An unattended agent can't prove it; pad input is proven headless.

@@ -24,7 +24,8 @@ Binding for every translator and reviewer. Agents propose additions in reports; 
   bandits, まもりて guardian, 仲間にする recruit, はずす dismiss, ノーシナリオ No Scenario, 普通のシナリオ Normal Scenario,
   裏シナリオ Extra Scenario, リンク Link, コマンダー Commander, ガード Guard, スピード Speed, 戦力比 Ratio, スコア Score,
   レベルアップ level up, ライブラリ Library, 終了 End Turn. Buttons: Circle, X, Square, Triangle, L1, R1.
-- Battle commands: 攻撃 Attack, 必殺 Special, 挑発 Taunt, 誘導 Lure, 低下 Weaken, 応援 Cheer, 追加 Add, 退却 Retreat.
+- Battle commands: 攻撃 Attack, 必殺 Deadly, 挑発 Taunt, 誘導 Lure, 低下 Weaken, 応援 Cheer, 追加 Add, 退却 Flee (the
+  24 px menu labels hold six letters; the text uses the same words).
 
 ## Characters
 | JP | EN | max | notes | Avoid |

@@ -1029,7 +1029,7 @@
   "speaker": "",
   "max": 90,
   "jp": "宝物をゆずり合うのはお互いの利益のため。　　　　　　　　　　を分けてもらいに行きましょう。",
-  "en": "Sharing treasures profits both sides. Let's go ask them for {name2}.",
+  "en": "Sharing treasures profits both sides. Let's go and ask for {name2}.",
   "status": "done",
   "notes": "SERIF banter (hdr=FFFF14, dynamic name cols=[20])",
   "hdr": "FFFF14"
@@ -1923,7 +1923,7 @@
   "speaker": "",
   "max": 90,
   "jp": "セーナーニは家畜の世話より戦が仕事。冬ごもり明けは、まず狩りに行くのが決まり事ね。　　　　",
-  "en": "A Senani's job is war, not herding. After wintering, the rule is to hunt first.",
+  "en": "A Senani leads in war, not herding. After wintering, the rule is to hunt first.",
   "status": "done",
   "notes": "SERIF banter (hdr=FFFFFF)",
   "hdr": "FFFFFF"
@@ -2043,7 +2043,7 @@
   "speaker": "",
   "max": 90,
   "jp": "涼季の寒さで全滅したグラーマもいるそうな。私がプローヒタの意地で生き残りを助けてきます！　",
-  "en": "The cold wiped out whole Gramas. On my honor as Purohita, I'll save who's left!",
+  "en": "The cold wiped out whole Gramas. On my honor as a Purohita, I'll save who's left!",
   "status": "done",
   "notes": "SERIF banter (hdr=FFFFFF)",
   "hdr": "FFFFFF"
@@ -3053,7 +3053,7 @@
   "speaker": "",
   "max": 90,
   "jp": "魅力の高い者、　　　　　　　　のようなのがいないと慢性的な戦力ダウンになります。　　　　　",
-  "en": "Without high Charisma like {name1}'s around, we'll be forever losing strength.",
+  "en": "Without high-Charisma folk like {name1}, we'll be forever losing strength.",
   "status": "done",
   "notes": "SERIF banter (hdr=FF07FF, dynamic name cols=[7])",
   "hdr": "FF07FF"
@@ -3103,7 +3103,7 @@
   "speaker": "",
   "max": 90,
   "jp": "魅力に偏った者もサミティで積極的に使えます。　　　　　　　　を貰って、引き抜き用員に…　　",
-  "en": "Charisma-only types are useful at the Samiti too. Take {name1} as a poacher...",
+  "en": "Charisma-only types are useful at the Samiti too. Take {name1} to poach folk...",
   "status": "done",
   "notes": "SERIF banter (hdr=FF16FF, dynamic name cols=[22])",
   "hdr": "FF16FF"
@@ -3328,7 +3328,7 @@
   "speaker": "",
   "max": 90,
   "jp": "魅力の高い者と交渉を重ねると、こちらの能力も相手に近づいていきます。とりあえず交渉を。　　",
-  "en": "Keep bargaining with high-Charisma people and your ability nears theirs. So, negotiate.",
+  "en": "Keep bargaining with high-Charisma people and your ability nears theirs. So, bargain.",
   "status": "done",
   "notes": "SERIF banter (hdr=FFFFFF)",
   "hdr": "FFFFFF"
@@ -3821,7 +3821,7 @@
   "speaker": "",
   "max": 90,
   "jp": "夏のあいだは家畜泥棒と出会うのがせいぜい。戦の訓練とおもって行くのがよいか。　　　　　　　",
-  "en": "In summer you'll meet cattle thieves at best. Shall we go and call it war practice?",
+  "en": "In summer you'll meet cattle thieves at best. Shall we go, and call it war practice?",
   "status": "done",
   "notes": "SERIF banter (hdr=FFFFFF)",
   "hdr": "FFFFFF"
@@ -3859,7 +3859,7 @@
   "speaker": "",
   "max": 90,
   "jp": "探索一つが色々な訓練を兼ねています。人を見つけるのに魅力、　宝物は知力。狩りは武力です。　",
-  "en": "One search trains much: Charisma finds people, Intellect treasure, Strength game.",
+  "en": "Searches train you: Charisma to find people, Intellect for treasure, Strength to hunt.",
   "status": "done",
   "notes": "SERIF banter (hdr=FFFFFF)",
   "hdr": "FFFFFF"
@@ -4514,7 +4514,7 @@
   "speaker": "",
   "max": 90,
   "jp": "ヒマだから草原の野ネズミでも　射ってくるかな。　　　　　　　後のことはしらん。　　　　　　",
-  "en": "I'm bored, so I may go shoot field mice on the steppe. What comes after, who cares.",
+  "en": "I'm bored, so I may go shoot field mice on the steppe. After that, who cares.",
   "status": "done",
   "notes": "SERIF banter (hdr=FFFFFF)",
   "hdr": "FFFFFF"
@@ -4590,7 +4590,7 @@
   "speaker": "",
   "max": 90,
   "jp": "宝物を探し出したら他のグラーマに譲るのも手です。相手の魅力が高ければ交渉の訓練になります。",
-  "en": "You can pass treasures to other Gramas. If their Charisma's high, it's good practice.",
+  "en": "Treasures can go to other Gramas. If their Charisma's high, it's bargaining practice.",
   "status": "done",
   "notes": "SERIF banter (hdr=FFFFFF)",
   "hdr": "FFFFFF"
@@ -4628,7 +4628,7 @@
   "speaker": "",
   "max": 90,
   "jp": "狩りも人集めもままならないし、夜盗にぶつかる率も高くなっているようです。体力に気をつけて。",
-  "en": "Hunting and recruiting are both hard, and night raiders likelier. Mind your stamina.",
+  "en": "Hunting and recruiting are both hard, and night raiders more common. Mind your health.",
   "status": "done",
   "notes": "SERIF banter (hdr=FFFFFF)",
   "hdr": "FFFFFF"
@@ -4761,7 +4761,7 @@
   "speaker": "",
   "max": 90,
   "jp": "春からの放浪組が膨れてきたようです。よい人物がいたら捕まえてやりましょう。　　　　　　　　",
-  "en": "Wanderers have been growing since spring. If there's a good one, let's catch them.",
+  "en": "Wanderers have multiplied since spring. If there's a good one, let's catch them.",
   "status": "done",
   "notes": "SERIF banter (hdr=FFFFFF)",
   "hdr": "FFFFFF"
@@ -4837,7 +4837,7 @@
   "speaker": "",
   "max": 90,
   "jp": "やはり秋空は爽やかでいいな。　天上の父ディヤウスが戦をせよと言っているようだ。　　　　　　",
-  "en": "Autumn skies are so fresh. It's as if Dyaus, father in heaven, is telling us to war.",
+  "en": "Autumn skies are so fresh. It's as if Dyaus, father in heaven, is telling us to fight.",
   "status": "done",
   "notes": "SERIF banter (hdr=FFFFFF)",
   "hdr": "FFFFFF"
@@ -5160,7 +5160,7 @@
   "speaker": "",
   "max": 90,
   "jp": "弱っている家畜は潰して干し肉に生きのいい家畜はどこかから調達して冬支度をしないと。　　　　",
-  "en": "Weak livestock for dried meat, lively ones from somewhere else. We must ready for winter.",
+  "en": "Slaughter weak livestock for dried meat, get lively ones elsewhere, and ready for winter.",
   "status": "done",
   "notes": "SERIF banter (hdr=FFFFFF)",
   "hdr": "FFFFFF"
@@ -5331,7 +5331,7 @@
   "speaker": "",
   "max": 90,
   "jp": "今まで敵として戦った者の中で有能な者を思い出してください。探し出して仲間に入れましょう。　",
-  "en": "Recall the able ones among your past enemies. Let's track them down and recruit them.",
+  "en": "Recall the able ones among our past enemies. Let's track them down and recruit them.",
   "status": "done",
   "notes": "SERIF banter (hdr=FFFFFF)",
   "hdr": "FFFFFF"
@@ -5939,7 +5939,7 @@
   "speaker": "",
   "max": 90,
   "jp": "ここの住人は物持ちがいいようです。　古代の宝物などがごろごろしているかも知れません。　　　",
-  "en": "The people here seem well off. Ancient treasures may be lying about all over.",
+  "en": "The people here seem to keep things for ages. Ancient treasures may be lying about.",
   "status": "done",
   "notes": "SERIF banter (hdr=FFFFFF)",
   "hdr": "FFFFFF"
@@ -6281,7 +6281,7 @@
   "speaker": "",
   "max": 90,
   "jp": "覇王も１勢力。他のグラーマを軽く見ないように　　　　　　　　から順に叩いていくのがよい。　",
-  "en": "The overlord's one power. Don't slight other Gramas. Beat each, {name0} first.",
+  "en": "The overlord is just one Grama. Don't slight the rest. Beat each, {name0} first.",
   "status": "done",
   "notes": "SERIF banter (hdr=16FFFF, dynamic name cols=[22])",
   "hdr": "16FFFF"
@@ -6585,7 +6585,7 @@
   "speaker": "",
   "max": 90,
   "jp": "そうだ、オオカミなら我々と同じに飢えているだろう。　仲間同士上手くつきあわないと。　　　　",
-  "en": "Of course, the wolves must be as hungry as we are. We fellows had better get along.",
+  "en": "Of course, the wolves must be as hungry as we are. Us kindred spirits should get along.",
   "status": "done",
   "notes": "SERIF banter (hdr=FFFFFF)",
   "hdr": "FFFFFF"
@@ -6642,7 +6642,7 @@
   "speaker": "",
   "max": 90,
   "jp": "今まで与した者の中で手強かった者は誰でしょう？　そのものを探し出せれば…　　　　　　　　　",
-  "en": "Who was the toughest of those we've dealt with so far? If we could track them down...",
+  "en": "Who was the toughest of those we've faced so far? If we could track them down...",
   "status": "done",
   "notes": "SERIF banter (hdr=FFFFFF)",
   "hdr": "FFFFFF"
@@ -7374,7 +7374,7 @@
   "speaker": "",
   "max": 90,
   "jp": "戦力になるなら出来るだけ捕虜をとっておきましょう。　　　　　敵にあげるわけには…　　　　　",
-  "en": "If they'd add strength, take all the prisoners we can. We can't let the enemy have...",
+  "en": "If they add strength, take every prisoner we can. We can't just give them to the enemy...",
   "status": "done",
   "notes": "SERIF banter (hdr=FFFFFF)",
   "hdr": "FFFFFF"
@@ -7554,7 +7554,7 @@
   "speaker": "",
   "max": 90,
   "jp": "誰でも人の子には違いない。　　二心を持たずに接すれば、邪険にされたりはしないだろう。　　　",
-  "en": "We're all somebody's child. Be sincere with people and they won't treat you coldly.",
+  "en": "Everyone's human. Be sincere with people and they won't treat you coldly.",
   "status": "done",
   "notes": "SERIF banter (hdr=FFFFFF)",
   "hdr": "FFFFFF"

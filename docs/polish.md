@@ -1,4 +1,6 @@
 # Polish pass
 
-- [ ] t08_80135bac - suggested, failed the check: Shut your trap! You were only ever a Twin Hawk because of Gran, I tell you!
-- [ ] t08_80139714 - t08_80139714 - たまには means "once in a while", not "just this once" - Oh, why not? Once in a while.
+Most Minors came with a replacement line and were applied with their review, so few land here.
+
+- [x] t08_80135bac - "Twin Hawks" jarred when said to Radan alone
+- [x] t08_80139714 - たまには means "once in a while", not "just this once"

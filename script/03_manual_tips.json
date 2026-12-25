@@ -411,7 +411,7 @@
   "speaker": "メーシャ",
   "max": 90,
   "jp": "同じ相手を狙っていても、　　　攻撃＞必殺などは出来ません。",
-  "en": "Even with the same target, you can't do things like Attack > Special.",
+  "en": "Even with the same target, you can't do things like Attack > Deadly.",
   "status": "done",
   "notes": "Manual / gameplay tips [25]"
  },
@@ -1083,7 +1083,7 @@
   "speaker": "メーシャ",
   "max": 90,
   "jp": "怒ってるびっくりマークは　　　「必殺」コマンド。",
-  "en": "The angry exclamation mark is the \"Special\" command.",
+  "en": "The angry exclamation mark is the \"Deadly\" command.",
   "status": "done",
   "notes": "Manual / gameplay tips [67]"
  },
@@ -1243,7 +1243,7 @@
   "speaker": "メーシャ",
   "max": 90,
   "jp": "これの使い道は、　　　　　　　「主に相手のガードを崩すこと」",
-  "en": "What it's for is \"mainly breaking the opponent's Guard\".",
+  "en": "Its main use is \"breaking the opponent's Guard\".",
   "status": "done",
   "notes": "Manual / gameplay tips [77]"
  },
@@ -1339,7 +1339,7 @@
   "speaker": "メーシャ",
   "max": 90,
   "jp": "このコマンドは、前のコマンドもそうだけど、　　　　　　　　　単体ではあまり意味がないの。",
-  "en": "This command, like the one before, doesn't mean much all by itself.",
+  "en": "This command, like the one before, isn't much use all by itself.",
   "status": "done",
   "notes": "Manual / gameplay tips [83]"
  },
@@ -1403,7 +1403,7 @@
   "speaker": "メーシャ",
   "max": 90,
   "jp": "あっちは味方同士で削り合ってしまったわね。",
-  "en": "And now they've gone and worn each other down.",
+  "en": "And now they've gone and worn down their own side!",
   "status": "done",
   "notes": "Manual / gameplay tips [87]"
  },
@@ -1659,7 +1659,7 @@
   "speaker": "メーシャ",
   "max": 90,
   "jp": "Ｒマークの「退却」コマンド。　もうダメって時は逃げるのが吉。",
-  "en": "The R mark is the \"Retreat\" command. When it's just hopeless, running away is the smart move.",
+  "en": "The R mark is the \"Flee\" command. When it's just hopeless, running away is the smart move.",
   "status": "done",
   "notes": "Manual / gameplay tips [103]"
  },
@@ -1819,7 +1819,7 @@
   "speaker": "メーシャ",
   "max": 90,
   "jp": "動く順番はずばり、つけた番号の順番なのだ。　　　　　　　　　防御は１番と同じ扱いになるぞ。",
-  "en": "They move, quite simply, in the order of the numbers you gave them. Guarding is treated the same as number 1.",
+  "en": "They move, quite simply, in the order of the numbers you gave them. Defending is treated the same as number 1.",
   "status": "done",
   "notes": "Manual / gameplay tips [113]"
  },
@@ -1899,7 +1899,7 @@
   "speaker": "メーシャ",
   "max": 90,
   "jp": "だから、能力の低い者を見捨てるでない。　　　　　　　　　　　相手との能力差を見て、",
-  "en": "So forsake not your weaklings! Look at the gap between your stats and your opponent's...",
+  "en": "So never abandon your weaklings! Look at the gap between your stats and your opponent's...",
   "status": "done",
   "notes": "Manual / gameplay tips [118]"
  },
@@ -1947,7 +1947,7 @@
   "speaker": "メーシャ",
   "max": 90,
   "jp": "攻撃は、走りポーズの時に行うのが良い。　だが先にガードされてしまってはおもしろくないな。",
-  "en": "Best to attack while they're in a running pose. No fun if they get their guard up first, though, is it?",
+  "en": "Best to attack while they're in a running pose. No fun if they get their Guard up first, though, is it?",
   "status": "done",
   "notes": "Manual / gameplay tips [121]"
  },
@@ -1963,7 +1963,7 @@
   "speaker": "メーシャ",
   "max": 90,
   "jp": "ガードは、行動を起こした瞬間に解け、次のターンの行動まで維持されるという特性がある。",
-  "en": "A guard drops the instant that person acts. Until they act on the next turn, it stays up. Such is its nature.",
+  "en": "A Guard drops the instant that person acts. Until they act on the next turn, it stays up. Such is its nature.",
   "status": "done",
   "notes": "Manual / gameplay tips [122]"
  },
@@ -1995,7 +1995,7 @@
   "speaker": "メーシャ",
   "max": 90,
   "jp": "ガードする前に叩くのがじょうとう手段。　　　　　　　　　　　だがガードを崩す方法もある。",
-  "en": "Striking before they guard is the classic way. But there are ways to break a guard, too.",
+  "en": "Striking before they guard is the classic way. But there are ways to break a Guard, too.",
   "status": "done",
   "notes": "Manual / gameplay tips [124]"
  },
@@ -2027,7 +2027,7 @@
   "speaker": "メーシャ",
   "max": 90,
   "jp": "その場で防御も解けてしまう。　これをリンクと絡めるとおもしろい効果が期待できるな。",
-  "en": "...so their guard drops on the spot, too. Weave it in with a link and you can expect some amusing results.",
+  "en": "...so their Guard drops on the spot, too. Weave it in with a link and you can expect some amusing results.",
   "status": "done",
   "notes": "Manual / gameplay tips [126]"
  },
@@ -2043,7 +2043,7 @@
   "speaker": "メーシャ",
   "max": 90,
   "jp": "援軍を攻撃すると、怒って帰ってしまうから、　　　　　　　　　これだけは気をつけるがよい。",
-  "en": "Attack reinforcements and they'll get angry and go home. Of all things, take heed of that.",
+  "en": "Attack reinforcements and they'll get angry and go home. If nothing else, be careful of that.",
   "status": "done",
   "notes": "Manual / gameplay tips [127]"
  },
@@ -2091,7 +2091,7 @@
   "speaker": "メーシャ",
   "max": 90,
   "jp": "ひっくり返してしまうのじゃ。　これで「攻撃」と「必殺」が援軍にコマンドされてしまうと、",
-  "en": "Turns it right around, it does! So if that points an \"Attack\" or a \"Special\" at your reinforcements...",
+  "en": "...clean around, it does! So if that points an \"Attack\" or a \"Deadly\" at your reinforcements...",
   "status": "done",
   "notes": "Manual / gameplay tips [130]"
  },
@@ -2251,7 +2251,7 @@
   "speaker": "メーシャ",
   "max": 90,
   "jp": "ただし、その者と同じ数値までは上がらないようになっておる。",
-  "en": "It won't climb all the way up to that enemy's own number, however. That's how it's made.",
+  "en": "It won't climb all the way up to that enemy's own number, however. Such is the rule.",
   "status": "done",
   "notes": "Manual / gameplay tips [140]"
  },

@@ -2177,7 +2177,7 @@
   "speaker": "ルル",
   "max": 90,
   "jp": "パルカが出るようよ。　　　　　みんな急いで片づけてね♪",
-  "en": "Palka's setting out, it seems. Do hurry and pack up, everyone, darlings.",
+  "en": "Palka's setting out, it seems. Be darlings and pack up quickly, everyone!",
   "status": "done",
   "notes": "Seasonal event dialogue pair [15]",
   "subtable": "season_event",
@@ -2195,7 +2195,7 @@
   "speaker": "サンダラ",
   "max": 90,
   "jp": "…そういうのはお前の仕事じゃないんかい？　　　　　　　　　　一番荷が多いくせに。",
-  "en": "...Hey, isn't that sort of thing your job? You've got the most baggage of anybody.",
+  "en": "...Hey, hey, isn't that sort of thing your job? You've got the most baggage of all.",
   "status": "done",
   "notes": "Seasonal event dialogue pair [16]",
   "subtable": "season_event",
@@ -2231,7 +2231,7 @@
   "speaker": "",
   "max": 90,
   "jp": "日羊星　ヴェーダ聖典最古の女神掠奪婚で一人娘を持つ。その後、夫が戦死したのを期に逃走した。",
-  "en": "Sun Ram Star. Oldest Vedic goddess. Had a girl by raid-marriage; fled once widowed by war.",
+  "en": "Sun Ram Star. Oldest Vedic goddess. Abducted bride, one girl. Fled when war widowed her.",
   "status": "done",
   "notes": "Character bio / event / battle tip [0]",
   "subtable": "char_bio_misc"
@@ -2401,7 +2401,7 @@
   "speaker": "",
   "max": 90,
   "jp": "土羊星　日牛星ラダンの妻。　　有能で魅力的な戦略家でもあり、ラダンよりもしっかりしている。",
-  "en": "Earth Ram Star. Wife of Radan, Sun Bull Star. Able, charming strategist, and steadier.",
+  "en": "Earth Ram Star. Wife of Radan, Sun Bull Star. Able, charming strategist, steadier than he.",
   "status": "done",
   "notes": "Character bio / event / battle tip [10]",
   "subtable": "char_bio_misc"
@@ -2486,7 +2486,7 @@
   "speaker": "",
   "max": 90,
   "jp": "月牛星　伝承をクエストする老人若い頃に見た、混沌の闇を光の翼で飛ぶ伝道者を探している。",
-  "en": "Moon Bull Star. Old lore seeker, hunting a herald he once saw fly chaos on Wings of Light.",
+  "en": "Moon Bull Star. Old lore seeker, after a herald he once saw cross chaos on Wings of Light.",
   "status": "done",
   "notes": "Character bio / event / battle tip [15]",
   "subtable": "char_bio_misc"
@@ -2690,7 +2690,7 @@
   "speaker": "",
   "max": 90,
   "jp": "土牛星　元アディティの夫の部下だったが、戦の中をアディティを連れて逃げ、その配下になる。",
-  "en": "Earth Bull Star. Aditi's husband's man. Fled a battle with her and entered her service.",
+  "en": "Earth Bull Star. Once Aditi's husband's man. Got her out of a battle, then served her.",
   "status": "done",
   "notes": "Character bio / event / battle tip [27]",
   "subtable": "char_bio_misc"
@@ -2724,7 +2724,7 @@
   "speaker": "",
   "max": 90,
   "jp": "羅喉弓　アンジュの従兄弟。戦を好み、戦力の増強に熱心である。伝承の装器を探している。",
-  "en": "Rahu Archer Star. Anju's cousin. Loves war and building up his forces. Seeks arms of lore.",
+  "en": "Rahu Archer Star. Anju's cousin. Loves war, builds up forces. Seeks the legendary weapon.",
   "status": "done",
   "notes": "Character bio / event / battle tip [29]",
   "subtable": "char_bio_misc"
@@ -2894,7 +2894,7 @@
   "speaker": "",
   "max": 90,
   "jp": "木秤星　ルドラを持つ者。父ラウラヴァの意志を継ぎ、草原の支配に乗り出す。でも軽薄男。",
-  "en": "Wood Scales Star. Bears Rudra. Out to rule the steppe, as father Raurava willed. Shallow.",
+  "en": "Wood Scales Star. Bears Rudra. Takes up father Raurava's bid for the steppe. But a flake.",
   "status": "done",
   "notes": "Character bio / event / battle tip [39]",
   "subtable": "char_bio_misc"
@@ -3098,7 +3098,7 @@
   "speaker": "",
   "max": 90,
   "jp": "計図磨喝　放浪の戦士。世界最強を目指し、かつて一度だけ完敗させられた男を捜している。",
-  "en": "Ketu Makara Star. Wandering warrior out to be the best. Seeks the only man to crush him.",
+  "en": "Ketu Makara Star. Wandering warrior out to be the best. Seeks the one man who crushed him.",
   "status": "done",
   "notes": "Character bio / event / battle tip [51]",
   "subtable": "char_bio_misc"
@@ -5461,7 +5461,7 @@
   "speaker": "",
   "max": 90,
   "jp": "ここではイベント探しをするといいよ。　自分で４つを操作して、出会ったり捕まえたり。",
-  "en": "Try hunting for events here. Run all four yourself, and have people meet or get caught.",
+  "en": "Try hunting for events here. Run all 4 Gramas yourself: have people meet or get caught.",
   "status": "done",
   "notes": "Character bio / event / battle tip [190]",
   "subtable": "char_bio_misc"
@@ -5512,7 +5512,7 @@
   "speaker": "",
   "max": 90,
   "jp": "戦闘アニメは、ふだんはオフ。　リンクして「必殺」が出せる時にだけオンにするのが楽。",
-  "en": "Keep Battle Scene off. It's easiest to turn it on only when a link lets you use \"Special\".",
+  "en": "Keep Battle Scene off. It's easiest to turn it on only when a link lets you use \"Deadly\".",
   "status": "done",
   "notes": "Character bio / event / battle tip [193]",
   "subtable": "char_bio_misc"

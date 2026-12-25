@@ -198,7 +198,7 @@
   "speaker": "フォース",
   "max": 96,
   "jp": "今我々のやっていることを世界規模で行っている。　　　　　　　お前の子孫がだ。",
-  "en": "What we are doing now, they do on the scale of the world. Your descendants do.",
+  "en": "What we are doing now, they do on a world scale. And they are your descendants.",
   "status": "done",
   "notes": "Battle / boss dialogue [11]",
   "speaker_id": 30
@@ -283,7 +283,7 @@
   "speaker": "アディティ",
   "max": 96,
   "jp": "そしてこういう風に滅んで山になるかしら？",
-  "en": "And then they fall to ruin like this and turn into a mountain, don't you think?",
+  "en": "And then do they fall to ruin like this and turn into a mountain, I wonder?",
   "status": "done",
   "notes": "Battle / boss dialogue [16]",
   "speaker_id": 0
@@ -2442,7 +2442,7 @@
   "speaker": "ラングル",
   "max": 96,
   "jp": "オレは血まみれになりながら、　草原の覇権を勝ち取ろう。",
-  "en": "I'll win mastery of the steppe, drenched in blood if I must be.",
+  "en": "I'll win mastery of the steppe, drenched in blood every step of the way.",
   "status": "done",
   "notes": "Battle / boss dialogue [143]",
   "speaker_id": 25
@@ -2561,7 +2561,7 @@
   "speaker": "ラングル",
   "max": 96,
   "jp": "共に生きていく仲間に自慢できるような王になろう。",
-  "en": "...a king the comrades who live at my side can boast about.",
+  "en": "...a king my comrades can boast about, as we live on together.",
   "status": "done",
   "notes": "Battle / boss dialogue [150]",
   "speaker_id": 25
@@ -3564,7 +3564,7 @@
   "speaker": "ルル",
   "max": 96,
   "jp": "空を飛んで、あの雲に乗るの。　おじさんも私と飛ぼう？　　　　きっと気持ちいいわ…",
-  "en": "I'll fly through the sky and ride on that cloud. Won't you fly with me, mister? I'm sure it'll feel so good...",
+  "en": "I'll fly through the sky and ride on that cloud. Won't you fly with me, darling? I'm sure it'll feel so good...",
   "status": "done",
   "notes": "Battle / boss dialogue [209]",
   "speaker_id": 19
@@ -3717,7 +3717,7 @@
   "speaker": "ルル",
   "max": 96,
   "jp": "みんな好きよ。　　　　　　　　いいおじさまだわ。",
-  "en": "I love you all. You're such nice older gentlemen.",
+  "en": "I adore you all. Such charming older gentlemen.",
   "status": "done",
   "notes": "Battle / boss dialogue [218]",
   "speaker_id": 19
