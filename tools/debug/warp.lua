@@ -442,6 +442,275 @@ local SCENES = {
       end
     end,
   },
+
+  -- Additional UI / box-gate proof scenes (Phase 7: all 34 System C UV label groups)
+  sub_options_toggles = {
+    start = function() exit_title(2) end,
+    tick = function(st)
+      if not st.done and map_ready() then
+        L.press("cross", 6); L.press("-", 60)
+        L.press("down", 6); L.press("-", 20)
+        L.press("down", 6); L.press("-", 20)
+        L.press("down", 6); L.press("-", 20)
+        L.press("circle", 6); L.press("-", 60) -- Other
+        L.press("circle", 6)                   -- Cursor Speed / Battle Scene toggles
+        st.done = true
+      end
+    end,
+  },
+  sub_manual_tabs = {
+    start = function() exit_title(2) end,
+    tick = function(st)
+      if not st.done and map_ready() then
+        L.press("cross", 6); L.press("-", 60)
+        L.press("down", 6); L.press("-", 20)
+        L.press("down", 6); L.press("-", 20)
+        L.press("down", 6); L.press("-", 20)
+        L.press("circle", 6); L.press("-", 60) -- Other
+        L.press("down", 6); L.press("-", 20)
+        L.press("down", 6); L.press("-", 20)
+        L.press("down", 6); L.press("-", 20)
+        L.press("circle", 6)                   -- Manual category tabs
+        st.done = true
+      end
+    end,
+  },
+  sub_manual_items = {
+    start = function() exit_title(2) end,
+    tick = function(st)
+      if not st.done and map_ready() then
+        L.press("cross", 6); L.press("-", 60)
+        L.press("down", 6); L.press("-", 20)
+        L.press("down", 6); L.press("-", 20)
+        L.press("down", 6); L.press("-", 20)
+        L.press("circle", 6); L.press("-", 60) -- Other
+        L.press("down", 6); L.press("-", 20)
+        L.press("down", 6); L.press("-", 20)
+        L.press("down", 6); L.press("-", 20)
+        L.press("circle", 6); L.press("-", 80) -- Manual
+        L.press("circle", 6)                   -- Rule topic list
+        st.done = true
+      end
+    end,
+  },
+  member_action = {
+    start = function() exit_title(2) end,
+    tick = function(st)
+      if not st.done and map_ready() then
+        poke(0x8014DDF0 + 0x1B, 5)             -- add prisoner Pururavas so Recruit/Dismiss opens
+        L.press("cross", 6); L.press("-", 60)
+        L.press("down", 6); L.press("-", 20)
+        L.press("circle", 6); L.press("-", 60) -- Members
+        L.press("down", 6); L.press("-", 15)
+        L.press("down", 6); L.press("-", 15)
+        L.press("down", 6); L.press("-", 15)
+        L.press("circle", 6)                   -- Select prisoner -> Recruit / Dismiss menu (uv_member_5)
+        st.done = true
+      end
+    end,
+  },
+  trade_item = {
+    start = function() exit_title(2) end,
+    tick = function(st, n)
+      if not st.s and map_ready() then
+        L.press("right", 6); L.press("-", 20)
+        L.press("right", 6); L.press("-", 20)
+        L.press("circle", 6); L.press("-", 60) -- Target?
+        L.press("circle", 6)                   -- Open Diplomacy/Trade window
+        st.s = 1
+      elseif st.s == 1 and n >= 2300 then
+        local s1 = 0x801FB170
+        if r16(s1 + 0x47FC) ~= 0 then
+          w16(s1 + 0x47FC + 8, 1)              -- mode 1 = Treasure Trade (draws uv_item_8 via 0x800A24FC)
+          w16(s1 + 0x47FC + 12, 0)             -- item 0 = Flame Gem Ring
+          w16(s1 + 0x47FC + 2, 1)              -- rebuild sprites
+        end
+      end
+    end,
+  },
+  target_select = {
+    start = function() exit_title(2) end,
+    tick = function(st)
+      if not st.done and map_ready() then
+        L.press("right", 6); L.press("-", 20)
+        L.press("right", 6); L.press("-", 20)
+        L.press("circle", 6)                   -- Target? (uv_label_4)
+        st.done = true
+      end
+    end,
+  },
+  diplomacy_trade = {
+    start = function() exit_title(2) end,
+    tick = function(st)
+      if not st.done and map_ready() then
+        L.press("right", 6); L.press("-", 20)
+        L.press("right", 6); L.press("-", 20)
+        L.press("circle", 6); L.press("-", 60) -- Target?
+        L.press("circle", 6)                   -- Want / Value / Herd / Join forces
+        st.done = true
+      end
+    end,
+  },
+  scheme_select = {
+    start = function() exit_title(2) end,
+    tick = function(st)
+      if not st.done and map_ready() then
+        L.press("right", 6); L.press("-", 20)
+        L.press("right", 6); L.press("-", 20)
+        L.press("right", 6); L.press("-", 20)
+        L.press("circle", 6); L.press("-", 60) -- Target?
+        L.press("circle", 6)                   -- Strategies: (uv_label_7)
+        st.done = true
+      end
+    end,
+  },
+  gramani_select = {
+    start = function() exit_title(2) end,
+    tick = function(st, n)
+      if not st.s and map_ready() then
+        queue_map_attack()
+        st.s = 1
+      elseif st.s == 1 and n > 2350 then
+        local sp, bst_a = find_battle()
+        if sp and r16(bst_a) == 2 then
+          L.press("down", 6); L.press("-", 20); L.press("circle", 6)
+          st.s = 2
+        end
+      elseif st.s == 2 then
+        local sp, bst_a = find_battle()
+        if sp then
+          local bst = r16(bst_a)
+          if bst ~= 17 and bst ~= 18 and bst ~= 19 and bst ~= 21 then
+            w16(sp + 0x4FD14, 2)               -- Team 0 KO -> defeat
+            poke(0x8014DDF2, 0xFF)             -- Leader lost, Pauli & Gald remain -> Choose your new Gramani!
+            w16(bst_a, 12)
+          else
+            w16(bst_a, 21)
+            st.s = 3
+          end
+        end
+      end
+    end,
+  },
+  turn_log = {
+    start = function() exit_title(2) end,
+    tick = function(st, n)
+      if not st.s and map_ready() and n >= 2160 then
+        for i = 2, 7 do w16(0x80127D4C + i*2, 0xFFFF) end
+        w16(0x80127D3A, 2)
+        L.press("cross", 6); L.press("-", 40)
+        L.press("circle", 6); L.press("-", 40)
+        L.press("circle", 6)                   -- End Turn -> replacement Grama "appeared!" (uv_turnlog_8)
+        st.s = 1
+      elseif st.s == 1 and n >= 2300 then
+        if r16(0x801FB170 + 0x47A4) ~= 0 then
+          st.hit = (st.hit or 0) + 1
+          if st.hit == 42 then UV_LOG_NOW = true end
+          if st.hit >= 45 then L.stop() end
+        else
+          st.hit = 0
+        end
+      end
+    end,
+  },
+  event_log = {
+    start = function() exit_title(2) end,
+    tick = function(st)
+      if not st.done and map_ready() then
+        L.press("cross", 6); L.press("-", 40)
+        L.press("circle", 6); L.press("-", 40)
+        L.press("circle", 6)                   -- End Turn -> CPU turn event log (uv_eventlog_8)
+        st.done = true
+      end
+    end,
+  },
+  turn_arrival = {
+    start = function() exit_title(2) end,
+    tick = function(st)
+      if not st.done and map_ready() then
+        for i = 0, 7 do w16(0x80127D3C + i*2, 1) end -- all Gramas Pad 1 controlled
+        L.press("cross", 6); L.press("-", 40)
+        L.press("circle", 6); L.press("-", 40)
+        L.press("circle", 6)                   -- End Turn -> rival arrival notice (uv_arrival_8)
+        st.done = true
+      end
+    end,
+  },
+  trade_confirm = {
+    start = function() exit_title(2) end,
+    tick = function(st)
+      if map_ready() then
+        local s1 = 0x801FB170
+        w16(s1 + 0x39C0, 0); w16(s1 + 0x39C2, 0)
+        if not st.done then
+          w16(s1 + 0x4860, 1); w16(s1 + 0x4862, 1)
+          w16(s1 + 0x4864, 0x0C); w16(s1 + 0x4866, 0x30)
+          w16(s1 + 0x4868, 0); w16(s1 + 0x486A, 0); w16(s1 + 0x486C, 0); w16(s1 + 0x486E, 0)
+          st.done = true
+        end
+      end
+    end,
+  },
+  search_encounter = {
+    start = function() exit_title(2) end,
+    tick = function(st)
+      if map_ready() then
+        local s1 = 0x801FB170
+        w16(s1 + 0x39C0, 0); w16(s1 + 0x39C2, 0)
+        if not st.done then
+          w16(s1 + 0x4B46, 1); w16(s1 + 0x4B48, 1)
+          w16(s1 + 0x4B4A, 0x0C); w16(s1 + 0x4B4C, 0x30)
+          w16(s1 + 0x4B4E, 0); w16(s1 + 0x4B50, 0); w16(s1 + 0x4B52, 0)
+          st.done = true
+        end
+      end
+    end,
+  },
+  cattle_result = {
+    start = function() exit_title(2) end,
+    tick = function(st)
+      if map_ready() then
+        local s1 = 0x801FB170
+        w16(s1 + 0x39C0, 0); w16(s1 + 0x39C2, 0)
+        if not st.done then
+          w16(s1 + 0x48BE, 1); w16(s1 + 0x48C0, 1)
+          w16(s1 + 0x48C2, 0x6C); w16(s1 + 0x48C4, 0x28)
+          w16(s1 + 0x48C6, 0); w16(s1 + 0x48C8, 15); w16(s1 + 0x48CA, 0)
+          st.done = true
+        end
+      end
+    end,
+  },
+  fame_up = {
+    start = function() exit_title(2) end,
+    tick = function(st)
+      if map_ready() then
+        local s1 = 0x801FB170
+        w16(s1 + 0x39C0, 0); w16(s1 + 0x39C2, 0)
+        if not st.done then
+          w16(s1 + 0x48FC, 1); w16(s1 + 0x48FE, 1)
+          w16(s1 + 0x4900, 0x6C); w16(s1 + 0x4902, 0x28); w16(s1 + 0x4904, 0)
+          st.done = true
+        end
+      end
+    end,
+  },
+  next_challenge = {
+    start = function() exit_title(2) end,
+    tick = function(st)
+      if map_ready() then
+        local s1 = 0x801FB170
+        w16(s1 + 0x39C0, 0); w16(s1 + 0x39C2, 0)
+        if not st.done then
+          w16(s1 + 0x4870, 1); w16(s1 + 0x4872, 1)
+          w16(s1 + 0x4874, 0x6C); w16(s1 + 0x4876, 0x28)
+          w16(s1 + 0x4878, 0); w16(s1 + 0x487A, 1)
+          w16(s1 + 0x487C, 0); w16(s1 + 0x487E, 8); w16(s1 + 0x4880, 6)
+          st.done = true
+        end
+      end
+    end,
+  },
 }
 
 -- PROJECT 4: Opt-in cheats, applied every frame

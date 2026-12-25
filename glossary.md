@@ -20,12 +20,32 @@ Binding for every translator and reviewer. Agents propose additions in reports; 
   words for a person, 魅力 is still "charm".
 - 家畜 is livestock (the game's currency); "herd" where it reads better. 宝物 treasure. 捕虜 prisoner. 草原 the steppe.
   牛 is cattle/a cow, 羊 sheep, 山羊 goat, 天幕 tent. 雨季 rainy season, 涼季 cool season, 寒季 cold season.
-- System words: 作戦 strategy (the cards you play), 計略 scheme, 「探す」 "Search", 援軍 reinforcements, 名声 fame, 盗賊/盗族
-  bandits, まもりて guardian, 仲間にする recruit, はずす dismiss, ノーシナリオ No Scenario, 普通のシナリオ Normal Scenario,
-  裏シナリオ Extra Scenario, リンク Link, コマンダー Commander, ガード Guard, スピード Speed, 戦力比 Ratio, スコア Score,
-  レベルアップ level up, ライブラリ Library, 終了 End Turn. Buttons: Circle, X, Square, Triangle, L1, R1.
+- System words (contextual or split across two lines; enforced terms live in `## System terms` below): 作戦 strategy (the
+  cards you play), 計略 scheme, 「探す」 "Search", 援軍 reinforcements, まもりて guardian. Buttons: Circle, X, Square,
+  Triangle, L1, R1.
 - Battle commands: 攻撃 Attack, 必殺 Deadly, 挑発 Taunt, 誘導 Lure, 低下 Weaken, 応援 Cheer, 追加 Add, 退却 Flee (the
   24 px menu labels hold six letters; the text uses the same words).
+
+## System terms
+| JP | EN | max | notes | Avoid |
+|---|---|---|---|---|
+| ノーシナリオ | No Scenario | | mode name (title, save slots, memcard) | Free |
+| 普通のシナリオ | Normal Scenario | | mode name (save slots, memcard) | Story |
+| 裏シナリオ | Extra Scenario | | unlockable mode name (save slots, memcard) | |
+| 名声 | Fame | | | |
+| 盗賊 / 盗族 | bandit | | | |
+| 仲間にする | recruit | | | |
+| はずす | dismiss | | | |
+| リンク | Link | | battle command link | |
+| コマンダー | Commander | | battle unit role | |
+| ガード | Guard | | battle stat / command | |
+| スピード | Speed | | battle stat | |
+| 戦力比 | Ratio | | force ratio gauge | |
+| スコア | Score | | battle score | |
+| レベルアップ | level up / leveling up | | | |
+| ライブラリ | Library | | Event Library menu | |
+| ターン終了 | End Turn | | pause menu | |
+| サーチモード | Search Mode | | map search banner | |
 
 ## Characters
 | JP | EN | max | notes | Avoid |

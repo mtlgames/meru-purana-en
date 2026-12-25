@@ -343,6 +343,47 @@ sysa_vwf_render:
     move    $v0, $zero
 
 ; ============================================================================
+; 4c. PS1 Memory Card BIOS title runtime writes (0x800FE5E0 save builder):
+;     Nothing reads the SC title header back on load (0x800FEAC4 reads +0x200).
+;     - Normal / Extra Scenario: write fullwidth chapter digit '1'..'6' at char 31
+;       (bytes 0x3E..0x3F) and skip the 8-Grama suffix so the 32-char title holds
+;       "Meru Purana Normal Scenario Ch.?" / "Meru Purana Extra Scenario  Ch.?".
+;     - No Scenario (mode 0): write the 8 active Grama letters at chars 24..31
+;       (bytes 0x30..0x3F) after "Meru Purana No Scenario " (24 + 8 = 32 chars).
+; ============================================================================
+.org 0x800FE61C
+    sb      $v0, 0x3E($a1)          ; fullwidth 0x82 lead byte at char 31
+    lui     $v0, 0x8012
+    lh      $a0, 0x7D24($v0)        ; scenario index 0..11 (replaces lhu+sll+sra)
+    ori     $v1, $v1, 0xAAAB        ; fills load delay for $a0
+    mult    $a0, $v1
+    sra     $v0, $a0, 0x1F
+    mfhi    $v1
+    subu    $v1, $v1, $v0
+    sll     $v0, $v1, 1
+    addu    $v0, $v0, $v1
+    sll     $v0, $v0, 1
+    subu    $a0, $a0, $v0
+    addiu   $a0, $a0, 0x50          ; fullwidth '1'..'6' low byte
+    j       0x800FE6BC              ; Normal/Extra: skip 8-Grama write loop
+    sb      $a0, 0x3F($a1)          ; delay slot: char 31 low byte
+    nop
+
+.if . != 0x800FE65C
+  .error "memcard chapter patch size mismatch"
+.endif
+
+.org 0x800FE688
+    sb      $t1, 0x30($v1)          ; No Scenario Grama letter high byte (0x82)
+
+.org 0x800FE69C
+    sb      $v0, 0x31($v1)          ; No Scenario Grama letter low byte ('A'..'Z')
+
+.org 0x800FE6A0
+    sb      $t0, 0x30($v1)          ; No Scenario empty Grama high byte (0x81)
+    sb      $a3, 0x31($v1)          ; No Scenario empty Grama low byte (0x40)
+
+; ============================================================================
 ; 5. System B Dual-Mode 6x12 ASCII + SJIS Sprite Renderer (0x800A1D1C..0x800A208B)
 ;    Leaf function: $a0 = SPRT[21], $a1 = TextDesc*
 ;      +0x00 ptr, +0x04 x, +0x06 y, +0x08 cols, +0x0A rows,

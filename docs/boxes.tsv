@@ -39,34 +39,34 @@ uv_yesno_3	none	6	work/qa/shots/boxes/title_confirm.png	3 cells = 6 chars (36px)
 uv_popup_10	none	20	work/qa/shots/boxes/title_confirm.png	10 cells = 20 chars (120px); box auto-resizes to disp_len*12+8; overlay at 0x8011DA24 blanked
 uv_pause_5	none	10	work/qa/shots/boxes/pause_menu.png	5 cells = 10 chars (60px) in main pause menu
 uv_other_6	none	12	work/qa/shots/boxes/options_menu.png	6 cells = 12 chars (72px) in Other submenu
-uv_options_6	none	12	work/qa/shots/boxes/sub_options_toggles.png	6 cells = 12 chars (72px); cursor diamond highlights cell 0/2/4 (Fast/Med/Slow) and 0-1/3-5 (ON/OFF)!
-uv_member_5	none	10	work/qa/shots/boxes/member_list.png	5 cells = 10 chars (60px) member recruit/dismiss menu
-uv_item_8	none	16	work/qa/shots/boxes/item_menu.png	8 cells = 16 chars (96px) UV item name (matches item_name_16b); disp_len updated on insert
+uv_options_6	none	12	work/qa/shots/boxes/sub_options_toggles.png	6 cells = 12 chars (72px); cursor diamond highlights cell 0/2/4 (Hi/Mid/Low) and 0-1/3-5 (On/Off)!
+uv_member_5	none	10	work/qa/shots/boxes/member_action.png	5 cells = 10 chars (60px) prisoner Recruit / Dismiss menu
+uv_item_8	none	16	work/qa/shots/boxes/trade_item.png	8 cells = 16 chars (96px) UV item name in trade/log (0x800A24FC; matches item_name_16b); disp_len updated on insert
 uv_manual_tab_4	none	8	work/qa/shots/boxes/sub_manual_tabs.png	4 cells = 8 chars (48px) manual category tabs (Rules / Commands / Hints)
 uv_manual_item_6	none	12	work/qa/shots/boxes/sub_manual_items.png	6 cells = 12 chars (72px) manual topic list
 uv_battle_hud_3	none	6	work/qa/shots/boxes/action_attack.png	3 cells = 6 chars (36px) battle/map force HUD (Ratio / Score)
-uv_battle_opt_6	none	12	work/qa/shots/boxes/sub_options_toggles.png	6 cells = 12 chars (72px) battle pause options (same cursor layout as uv_options_6)
-uv_prompt_8	none	16	work/qa/shots/boxes/action_attack.png	8 cells = 16 chars (96px) dispatch prompt header (Who goes? / Who fights?)
+uv_battle_opt_6	none	12	work/qa/shots/boxes/next_challenge.png	6 cells = 12 chars (72px) battle pause options & Use force! challenge header (cell 0 reserved for stat badge)
+uv_prompt_8	none	16	work/qa/shots/boxes/action_attack.png	8 cells = 16 chars (96px) dispatch prompt header (Who will go? / Who will fight?)
 uv_prompt_8_ovl	none	16	work/qa/shots/boxes/action_attack.png	Drop-shadow overlay twin for uv_prompt_8; keep blank spaces in EN
-uv_prompt_16	none	32	work/qa/shots/boxes/action_attack.png	16 cells = 32 chars (192px) Gramani selection prompt
+uv_prompt_16	none	32	work/qa/shots/boxes/gramani_select.png	16 cells = 2 rows x 8 cells (16 chars/row, self-wraps at char 16): Gramani selection prompt
 uv_cancel_4	none	8	work/qa/shots/boxes/action_attack.png	4 cells = 8 chars (48px) Cancel button
-uv_label_4	none	8	work/qa/shots/boxes/action_attack.png	4 cells = 8 chars (48px) target selection header (Target?)
-uv_label_7	none	14	work/qa/shots/boxes/action_attack.png	7 cells = 14 chars (84px) deployable strategy header
+uv_label_4	none	8	work/qa/shots/boxes/target_select.png	4 cells = 8 chars (48px) target selection header (Target?)
+uv_label_7	none	14	work/qa/shots/boxes/scheme_select.png	7 cells = 14 chars (84px) deployable strategy header (Strategies:)
 uv_search_hdr_6	none	12	work/qa/shots/boxes/map_search.png	6 cells = 12 chars (72px) Search Mode banner
-uv_search_prompt_7	none	14	work/qa/shots/boxes/map_search.png	7 cells = 14 chars (84px) Search Mode action prompt
-uv_search_opt_5	none	10	work/qa/shots/boxes/map_search.png	5 cells = 10 chars (60px) Search Mode choices (Spar / Capture / Leave)
-uv_result_8	none	16	work/qa/shots/boxes/battle_results.png	8 cells = 16 chars (96px) battle result lines; keep blank cells for runtime numbers (Fame/Cattle)
+uv_search_prompt_7	none	14	work/qa/shots/boxes/search_encounter.png	7 cells = 14 chars (84px) Search Mode action prompt (Your move?)
+uv_search_opt_5	none	10	work/qa/shots/boxes/search_encounter.png	5 cells = 10 chars (60px) Search Mode choices (Spar / Capture / Leave)
+uv_result_8	none	16	work/qa/shots/boxes/battle_results.png	8 cells = 16 chars (96px) battle result lines; keep blank cells for runtime numbers (Fame/Herd)
 uv_result_8_ovl	none	16	work/qa/shots/boxes/battle_results.png	Drop-shadow overlay twin for uv_result_8; keep blank spaces in EN
-uv_trade_hdr	none	6	work/qa/shots/boxes/map_search.png	3 cells = 6 chars (36px) trade column headers (Want / Value)
-uv_trade_cattle	none	10	work/qa/shots/boxes/map_search.png	5 cells = 10 chars (60px) cattle counter; keep cells 2..3 (chars 4..7) blank for runtime number
-uv_diplomacy_6	none	12	work/qa/shots/boxes/map_search.png	6 cells = 12 chars (72px) diplomacy option (Form Ally)
-uv_choice_4	none	8	work/qa/shots/boxes/title_confirm.png	4 cells = 8 chars (48px) diplomacy/trade choices (Yes / No / Capture)
-uv_trade_prompt_7	none	14	work/qa/shots/boxes/title_confirm.png	7 cells = 14 chars (84px) trade confirmation prompt
-uv_trade_prompt_7_ovl	none	14	work/qa/shots/boxes/title_confirm.png	Drop-shadow overlay twin for uv_trade_prompt_7; keep blank spaces in EN
-uv_next_6	none	12	work/qa/shots/boxes/battle_results.png	6 cells = 12 chars (72px) NEXT: label
-uv_cattle_line_7	none	14	work/qa/shots/boxes/battle_results.png	7 cells = 14 chars (84px) cattle gained/lost lines; keep cell 3 (chars 6..7) blank for count
-uv_fame_up_6	none	12	work/qa/shots/boxes/battle_results.png	6 cells = 12 chars (72px) Fame +1 UP banner
-uv_fame_up_6_ovl	none	12	work/qa/shots/boxes/battle_results.png	Drop-shadow overlay twin for uv_fame_up_6; keep blank spaces in EN
-uv_arrival_8	none	16	work/qa/shots/boxes/battle_results.png	8 cells = 16 chars (96px) arrival/attack notice suffix
-uv_turnlog_8	none	16	work/qa/shots/boxes/battle_results.png	8 cells = 16 chars (96px) turn action log lines
-uv_eventlog_8	none	16	work/qa/shots/boxes/battle_results.png	8 cells = 16 chars (96px) event/battle result log lines; keep cell 3 blank for cattle count
+uv_trade_hdr	none	6	work/qa/shots/boxes/diplomacy_trade.png	3 cells = 6 chars (36px) trade column headers (Want / Value)
+uv_trade_cattle	none	10	work/qa/shots/boxes/diplomacy_trade.png	5 cells = 10 chars (60px) livestock counter; keep cells 2..3 (chars 4..7) blank for runtime number
+uv_diplomacy_6	none	12	work/qa/shots/boxes/diplomacy_trade.png	6 cells = 12 chars (72px) diplomacy option (Join forces)
+uv_choice_4	none	8	work/qa/shots/boxes/trade_confirm.png	4 cells = 8 chars (48px) diplomacy/trade choices (Yes / No / Capture)
+uv_trade_prompt_7	none	14	work/qa/shots/boxes/trade_confirm.png	7 cells = 14 chars (84px) trade confirmation prompt (Hand it over? / Agree?)
+uv_trade_prompt_7_ovl	none	14	work/qa/shots/boxes/trade_confirm.png	Drop-shadow overlay twin for uv_trade_prompt_7; keep blank spaces in EN
+uv_next_6	none	12	work/qa/shots/boxes/next_challenge.png	6 cells = 12 chars (72px) NEXT: label in multi-round contest
+uv_cattle_line_7	none	14	work/qa/shots/boxes/cattle_result.png	7 cells = 14 chars (84px) livestock gained/lost lines; keep cells 2..3 (chars 4..7) blank for 2-digit count
+uv_fame_up_6	none	12	work/qa/shots/boxes/fame_up.png	6 cells = 12 chars (72px) Fame +1 UP! banner
+uv_fame_up_6_ovl	none	12	work/qa/shots/boxes/fame_up.png	Drop-shadow overlay twin for uv_fame_up_6; keep blank spaces in EN
+uv_arrival_8	none	16	work/qa/shots/boxes/turn_arrival.png	8 cells = 16 chars (96px) arrival/attack notice suffix
+uv_turnlog_8	none	16	work/qa/shots/boxes/turn_log.png	8 cells = 16 chars (96px) turn action log lines; stole-strategy line 2 leaves cells 3..7 blank for icon
+uv_eventlog_8	none	16	work/qa/shots/boxes/event_log.png	8 cells = 16 chars (96px) event/battle result log lines; keep cells 2..3 blank for count and line 2 cells 3..7 blank for icon

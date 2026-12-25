@@ -26,6 +26,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 import build as disc_build  # noqa: E402
 import dte  # noqa: E402
 import export_boxes  # noqa: E402
+import extract as text_extract  # noqa: E402
 import fonts  # noqa: E402
 import gfx  # noqa: E402
 import insert as text_insert  # noqa: E402
@@ -51,11 +52,195 @@ ASM_ALLOWED_RAM: list[tuple[int, int]] = [
     (0x80097A70, 0x80097A74),  # Disable hardcoded '？' drop-shadow (target prompt)
     (0x800A05C4, 0x800A05C8),  # Disable hardcoded '？' drop-shadow (search prompt)
     (0x800D7840, 0x800D7844),  # Disable hardcoded '？' drop-shadow (players prompt)
+    (0x800FE61C, 0x800FE65C),  # Memcard title chapter digit at char 31 (Normal/Extra)
+    (0x800FE688, 0x800FE68C),  # Memcard title Grama high byte at 0x30 (No Scenario)
+    (0x800FE69C, 0x800FE6A0),  # Memcard title Grama low byte at 0x31 (No Scenario)
+    (0x800FE6A0, 0x800FE6A8),  # Memcard title empty Grama space at 0x30..0x31 (No Scenario)
 ]
 
 
 def _ram_to_off(addr: int) -> int:
     return addr - RAM_BASE + HDR_SIZE
+
+
+def _merge_spans(spans: list[tuple[int, int]]) -> list[tuple[int, int]]:
+    merged: list[tuple[int, int]] = []
+    for lo, hi in sorted(spans):
+        if lo >= hi:
+            continue
+        if merged and lo <= merged[-1][1]:
+            merged[-1] = (merged[-1][0], max(merged[-1][1], hi))
+        else:
+            merged.append((lo, hi))
+    return merged
+
+
+def _build_independent_allowed_exe_spans(orig_exe: bytes) -> list[tuple[int, int]]:
+    """Independent allowed file-offset [lo, hi) spans for SLPS_003.59 (never derived from writes.txt).
+
+    Covers ONLY declared ASM hooks/font, the 5,270 pointer slots (never speaker IDs), diplomacy
+    slot-4 name offsets, original pointer-target strings, each fixed text table's text bytes
+    (never char stats, item flags, or cutscene CLUTs), UV tables, and popup overlay twins.
+    """
+    ram_spans: list[tuple[int, int]] = list(ASM_ALLOWED_RAM)
+
+    def u32(ram: int) -> int:
+        return struct.unpack_from("<I", orig_exe, _ram_to_off(ram))[0]
+
+    def cstr_end(ram: int) -> int:
+        off = _ram_to_off(ram)
+        return ram + (orig_exe.index(0, off) - off) + 1
+
+    # 1. Pointer slots (5,270 slots across 10 tables) + diplomacy slot-4 u16 name offsets
+    ptr_slots: list[int] = []
+    # t01: 5 subtables
+    for i in range(18):
+        ptr_slots.append(0x801235EC + i * 4)
+    for i in range(60):
+        rec = 0x80123634 + i * 8
+        if u32(rec) != 0xFFFF:
+            ram_spans.append((rec, rec + 2))  # u16 char offset beside pointer
+        ptr_slots.append(rec + 4)
+    for i in range(30):
+        ptr_slots.append(0x80123814 + i * 4)
+    for i in range(18):
+        ptr_slots.append(0x8012388C + i * 8 + 4)  # +0 is speaker_id (protected)
+    for i in range(218):
+        ptr_slots.append(0x8012391C + i * 4)
+    # t02, t03, t09
+    ptr_slots.extend(0x8012D894 + i * 4 for i in range(28))
+    ptr_slots.extend(0x8012DB78 + i * 4 for i in range(146))
+    ptr_slots.extend(0x80145B40 + i * 4 for i in range(6))
+    # t04: 12 scenario dialogue blocks (stride 8, +4 only; +0 is speaker_id)
+    scen_ptrs = [u32(0x801333EC + i * 4) for i in range(12)] + [0x801333EC]
+    for s in range(12):
+        for rec in range(scen_ptrs[s], scen_ptrs[s + 1], 8):
+            ptr_slots.append(rec + 4)
+    # t05: battle dialogue (stride 8, +4 only)
+    ptr_slots.extend(0x8013346C + i * 8 + 4 for i in range(224))
+    # t06, t10, t07
+    ptr_slots.extend(0x80133D6C + i * 4 for i in range(32))
+    ptr_slots.extend(0x80145C08 + i * 4 for i in range(6))
+    ptr_slots.extend(0x80134044 + i * 4 for i in range(41))
+    # t08: 527 Event Library pair conversations (stride 8, +4 only)
+    for ev in range(527):
+        hdr_off = _ram_to_off(0x8013AE98 + ev * 20)
+        count, lines_ptr = struct.unpack_from("<II", orig_exe, hdr_off + 12)
+        for j in range(count):
+            ptr_slots.append(lines_ptr + j * 8 + 4)
+
+    assert len(ptr_slots) == 5270
+    for slot in ptr_slots:
+        ram_spans.append((slot, slot + 4))
+
+    # 2. Original pointer-target strings in .rdata / .data (merged across <=3 zero alignment pad bytes < 0x80061400)
+    raw_str_spans = sorted({(a, cstr_end(a)) for a in (u32(s) for s in ptr_slots)})
+    rdata_merged: list[tuple[int, int]] = []
+    for lo, hi in raw_str_spans:
+        if hi <= 0x80061400:
+            if rdata_merged and lo <= rdata_merged[-1][1]:
+                rdata_merged[-1] = (rdata_merged[-1][0], max(rdata_merged[-1][1], hi))
+            elif (
+                rdata_merged
+                and lo - rdata_merged[-1][1] <= 3
+                and all(b == 0 for b in orig_exe[_ram_to_off(rdata_merged[-1][1]) : _ram_to_off(lo)])
+            ):
+                rdata_merged[-1] = (rdata_merged[-1][0], hi)
+            else:
+                rdata_merged.append((lo, hi))
+        else:
+            ram_spans.append((lo, hi))
+    ram_spans.extend(rdata_merged)
+
+    # 3. Fixed System A tables (text bytes only; never cutscene CLUT byte +0 or uninitialized 0x80134B28)
+    for direct_addr in (0x80019018, 0x80145984, 0x8012DB5C):
+        ram_spans.append((direct_addr, cstr_end(direct_addr)))
+    for i in range(29):
+        rec = 0x8001BED4 + i * 92
+        ram_spans.append((rec + 1, rec + 92))
+    for i in range(8):
+        rec = 0x80033DEC + i * 94
+        ram_spans.append((rec, rec + 94))
+    for i in range(24):
+        rec = 0x801340E8 + i * 91
+        ram_spans.append((rec, rec + 91))
+    for mc_addr in (0x80134B94, 0x80134BD5, 0x80134C16):
+        ram_spans.append((mc_addr, mc_addr + 64))
+    for i in range(2):
+        rec = 0x80123244 + i * 91
+        ram_spans.append((rec, rec + 91))
+    for i in range(8):
+        rec = 0x801232FC + i * 94
+        ram_spans.append((rec, rec + 94))
+    ram_spans.append((0x8011FD64, 0x8011FD64 + 144 * 94))
+
+    # 4. Fixed System B tables (text bytes only; never char +16..+25 stats or item +16..+17 flag)
+    for i in range(108):
+        rec = 0x80126C80 + i * 26
+        ram_spans.append((rec, rec + 16))
+    for i in range(20):
+        rec = 0x80127AB8 + i * 18
+        ram_spans.append((rec, rec + 16))
+    for i in range(3):
+        rec = 0x80018644 + i * 9
+        ram_spans.append((rec, rec + 8))
+    ram_spans.append((0x8002F370, 0x8002F370 + 16))
+    ram_spans.append((0x800341E0, 0x800341E0 + 6))
+    ram_spans.append((0x800341E7, 0x800341E7 + 6))
+    ram_spans.append((0x800341F0, 0x800341F0 + 16))
+    for i in range(4):
+        rec = 0x801284B4 + i * 29
+        ram_spans.append((rec, rec + 28))
+    for i in range(5):
+        rec = 0x80128528 + i * 43
+        ram_spans.append((rec, rec + 42))
+    for i in range(3):
+        rec = 0x8012D904 + i * 15
+        ram_spans.append((rec, rec + 14))
+    for i in range(22):
+        rec = 0x8012D934 + i * 19
+        ram_spans.append((rec, rec + 18))
+    for i in range(12):
+        rec = 0x8012DAD8 + i * 11
+        ram_spans.append((rec, rec + 10))
+
+    # 5. System C UV tables + popup prompts & popup overlay twins at 0x8011DA24 + UV item names
+    for _bname, fmt, start_ram, recs in text_extract.UV_BLOCKS:
+        step = 2 if fmt == "uv8" else 4
+        total_bytes = sum(ccnt * step for ccnt, _, _ in recs)
+        ram_spans.append((start_ram, start_ram + total_bytes))
+    ram_spans.append((0x8011D800, 0x8011D800 + 13 * 42))
+    ram_spans.append((0x8011DA24, 0x8011DA24 + 13 * 42))
+    ram_spans.append((0x801263CC, 0x801263CC + 20 * 17))
+
+    return _merge_spans([(_ram_to_off(lo), _ram_to_off(hi)) for lo, hi in ram_spans])
+
+
+def _check_writes_in_allowed_spans(
+    orig_exe: bytes,
+    new_exe: bytes,
+    writes: list[tuple[int, bytes, bytes, str]],
+    allowed_spans: list[tuple[int, int]],
+) -> list[str]:
+    """Verify romdiff against BOTH allowed_spans (ignoring writes) AND writes, plus every write's extent."""
+    errs: list[str] = []
+    # A. Every byte diff between orig_exe and new_exe must lie inside independent allowed_spans
+    allowed_ranges = [range(lo, hi) for lo, hi in allowed_spans]
+    span_errs, _ = romdiff.check(orig_exe, new_exe, allowed_ranges, [])
+    errs.extend(span_errs)
+    # B. Every logged write must match orig/new and never overlap
+    write_errs, _ = romdiff.check(orig_exe, new_exe, [], writes)
+    errs.extend(write_errs)
+    # C. Every logged write's full extent [off, end) must lie inside one allowed span
+    starts = [lo for lo, _ in allowed_spans]
+    for off, want_orig, _want_new, by in writes:
+        end = off + len(want_orig)
+        k = bisect.bisect_right(starts, off) - 1
+        if k < 0 or end > allowed_spans[k][1]:
+            ram_lo = RAM_BASE + off - HDR_SIZE
+            ram_hi = RAM_BASE + end - HDR_SIZE
+            errs.append(f"write {by} [0x{ram_lo:08X}..0x{ram_hi:08X}) outside allowed EXE ranges")
+    return errs
 
 
 @pytest.fixture(scope="module")
@@ -161,11 +346,12 @@ def test_marker_insert_romdiff_protected_bytes_and_jp_left(orig_tree: Path, tmp_
     new_exe = (work_tree / "SLPS_003.59").read_bytes()
     assert len(new_exe) == len(orig_exe)
 
-    # 1. romdiff.py --writes check
+    # 1. romdiff.py --writes + independent allowed-span gate
     writes = romdiff.load_writes(str(writes_path))
-    errs, ok = romdiff.check(orig_exe, new_exe, [], writes)
-    assert not errs, "romdiff errors:\n" + "\n".join(errs[:20])
-    assert ok > 0
+    allowed_spans = _build_independent_allowed_exe_spans(orig_exe)
+    errs = _check_writes_in_allowed_spans(orig_exe, new_exe, writes, allowed_spans)
+    assert not errs, "romdiff / allowed-span errors:\n" + "\n".join(errs[:20])
+    assert len(writes) > 0
 
     # 2. Protected struct bytes unchanged
     # 108 character stats (+16 NUL, +17..+25 stats)
@@ -333,11 +519,12 @@ def test_english_insert_romdiff_protected_bytes_and_jp_left(orig_tree: Path, tmp
     orig_exe = (orig_tree / "SLPS_003.59").read_bytes()
     new_exe = (work_tree / "SLPS_003.59").read_bytes()
 
-    # 1. romdiff.py --writes check on full non-marker English EXE
+    # 1. romdiff.py --writes + independent allowed-span gate on full non-marker English EXE
     writes = romdiff.load_writes(str(writes_path))
-    errs, ok = romdiff.check(orig_exe, new_exe, [], writes)
-    assert not errs, "romdiff errors:\n" + "\n".join(errs[:20])
-    assert ok > 0
+    allowed_spans = _build_independent_allowed_exe_spans(orig_exe)
+    errs = _check_writes_in_allowed_spans(orig_exe, new_exe, writes, allowed_spans)
+    assert not errs, "romdiff / allowed-span errors:\n" + "\n".join(errs[:20])
+    assert len(writes) > 0
 
     # 2. Protected struct bytes & MAIN/FONT.TIM protected regions
     _assert_protected_exe_and_font(orig_tree, work_tree)
@@ -370,7 +557,13 @@ def test_english_insert_romdiff_protected_bytes_and_jp_left(orig_tree: Path, tmp
                 off = _ram_to_off(int(e["addr"], 16))
                 mc_raw = new_exe[off : off + e["raw_len"]]
                 mc_txt = mc_raw.decode("shift_jis")
-                assert len(mc_txt) == 32 and mc_txt[21] == "［" and mc_txt[30] == "］", f"{e['id']}: {mc_txt!r}"
+                assert len(mc_txt) == 32, f"{e['id']}: {mc_txt!r}"
+                if e["id"] == "mc_80134b94":
+                    assert mc_txt == "Ｍｅｒｕ　Ｐｕｒａｎａ　Ｎｏ　Ｓｃｅｎａｒｉｏ　　　　　　　　　", f"{e['id']}: {mc_txt!r}"
+                elif e["id"] == "mc_80134bd5":
+                    assert mc_txt == "Ｍｅｒｕ　Ｐｕｒａｎａ　Ｎｏｒｍａｌ　Ｓｃｅｎａｒｉｏ　Ｃｈ．　", f"{e['id']}: {mc_txt!r}"
+                elif e["id"] == "mc_80134c16":
+                    assert mc_txt == "Ｍｅｒｕ　Ｐｕｒａｎａ　Ｅｘｔｒａ　Ｓｃｅｎａｒｉｏ　　Ｃｈ．　", f"{e['id']}: {mc_txt!r}"
                 assert not re.search(r"[\u3040-\u30ff\u4e00-\u9fff]", mc_txt), f"{e['id']} has JP: {mc_txt!r}"
             else:
                 off = _ram_to_off(int(e["addr"], 16))
@@ -424,6 +617,49 @@ def test_english_insert_romdiff_protected_bytes_and_jp_left(orig_tree: Path, tmp
     cnt, vwf_errs = export_boxes.export_tsv(tsv, marker=False)
     assert cnt == 6061
     assert not vwf_errs, "English VWF overflows:\n" + "\n".join(vwf_errs[:10])
+
+
+def test_romdiff_rejects_stray_logged_writes(orig_tree: Path) -> None:
+    """A stray logged write outside independent allowed spans (code, .data, speaker ID) must fail."""
+    orig_exe = (orig_tree / "SLPS_003.59").read_bytes()
+    allowed_spans = _build_independent_allowed_exe_spans(orig_exe)
+
+    for label, stray_ram in (
+        ("text_code", 0x80070000),
+        ("data_non_text", 0x80124040),
+        ("dialogue_speaker_id", 0x80130B44),
+    ):
+        off = _ram_to_off(stray_ram)
+        orig_slice = orig_exe[off : off + 4]
+        bad_slice = bytes(b ^ 0xFF for b in orig_slice)
+        mut = bytearray(orig_exe)
+        mut[off : off + 4] = bad_slice
+        stray_writes = [(off, orig_slice, bad_slice, f"stray:{label}")]
+        errs = _check_writes_in_allowed_spans(orig_exe, bytes(mut), stray_writes, allowed_spans)
+        assert any("outside allowed EXE ranges" in e for e in errs), (
+            f"stray write at 0x{stray_ram:08X} ({label}) was not rejected by allowed-span gate: {errs}"
+        )
+        assert any("differing bytes outside" in e for e in errs), (
+            f"stray write at 0x{stray_ram:08X} ({label}) was not rejected by romdiff span check: {errs}"
+        )
+
+
+def test_width_gate_rejects_unshown_uv_group(tmp_path: Path) -> None:
+    """width_gate.check_uv_shot_logs must reject any uv_* row whose cited shot log lacks that group."""
+    import width_gate  # noqa: E402
+
+    assert width_gate.check_uv_shot_logs() == []
+
+    bad_tsv = tmp_path / "boxes_bad.tsv"
+    bad_tsv.write_text(
+        "uv_diplomacy_6\tnone\t12\twork/qa/shots/boxes/map_search.png\twrong shot\n"
+        "uv_turnlog_8\tnone\t16\twork/qa/shots/boxes/battle_results.png\twrong shot\n",
+        encoding="utf-8",
+    )
+    errs = width_gate.check_uv_shot_logs(bad_tsv, ROOT)
+    assert len(errs) == 2
+    assert any("uv_diplomacy_6" in e for e in errs)
+    assert any("uv_turnlog_8" in e for e in errs)
 
 
 def test_polish_md_fully_ticked() -> None:

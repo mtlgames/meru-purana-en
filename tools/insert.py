@@ -66,6 +66,12 @@ ASM_HOOK_ORIG: dict[int, bytes] = {
     0x80097A70: bytes.fromhex("60000234"),
     0x800A05C4: bytes.fromhex("60000234"),
     0x800D7840: bytes.fromhex("60000234"),
+    0x800FE61C: bytes.fromhex("2400a2a0"),
+    0x800FE624: bytes.fromhex("247d4294"),
+    0x800FE688: bytes.fromhex("2c0069a0"),
+    0x800FE69C: bytes.fromhex("2d0062a0"),
+    0x800FE6A0: bytes.fromhex("2c0068a0"),
+    0x800FE6A4: bytes.fromhex("2d0067a0"),
 }
 
 
@@ -108,17 +114,23 @@ def encode_fw_sjis(text: str, max_bytes: int) -> bytes:
 
 
 def _encode_memcard_title(text: str, eid: str, max_bytes: int) -> bytes:
-    """Format a 64-byte (32 fullwidth-char) PS1 BIOS memory card title around runtime writes.
+    """Format a 64-byte (32 fullwidth-char) PS1 BIOS memory card title around patched 0x800FE5E0 writes.
 
-    0x800FE5E0 writes into each 65-byte template at runtime:
-      - bytes 0x24..0x25 (char 18): fullwidth chapter digit '1'..'6' (Normal & Extra only)
-      - bytes 0x2C..0x3B (chars 22..29): 8 fullwidth Grama letters or spaces
-    Places '[        ]' at chars 21..30 (matching original) and asserts prefix never overlaps them.
+    Patched 0x800FE5E0 writes into each 65-byte template at runtime:
+      - No Scenario (mc_80134b94): bytes 0x30..0x3F (chars 24..31): 8 fullwidth Grama letters or spaces
+      - Normal & Extra (mc_80134bd5/c16): bytes 0x3E..0x3F (char 31): fullwidth chapter digit '1'..'6'
     """
-    prefix_limit = 21 if eid == "mc_80134b94" else 17  # leave space at char 17 before chapter digit at 18
-    if len(text) > prefix_limit:
-        raise ValueError(f"{eid}: memcard_title {len(text)} chars > {prefix_limit}: {text!r}")
-    padded = text.ljust(21) + "[" + " " * 8 + "] "
+    if eid == "mc_80134b94":
+        if len(text) > 23:
+            raise ValueError(f"{eid}: memcard_title {len(text)} chars > 23: {text!r}")
+        padded = text.ljust(24) + " " * 8
+    else:
+        if not text.endswith(" Ch.") or len(text) > 31:
+            raise ValueError(f"{eid}: expected '... Ch.' (<=31 chars), got {text!r}")
+        base = text[:-4]
+        if len(base) > 27:
+            raise ValueError(f"{eid}: memcard_title prefix {len(base)} chars > 27: {text!r}")
+        padded = base.ljust(27) + " Ch. "
     assert len(padded) == 32
     return encode_fw_sjis(padded, max_bytes)
 
