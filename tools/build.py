@@ -230,11 +230,15 @@ def main(argv: list[str] | None = None) -> int:
 
     patch_fn = None
     if not args.identity:
+        import export_boxes  # noqa: E402
         import gfx  # noqa: E402
         import insert as text_insert  # noqa: E402
 
-        writes_path = Path(args.out).resolve() / "writes.txt"
-        slots_path = Path(args.out).resolve() / "slots.txt"
+        out_resolved = Path(args.out).resolve()
+        writes_path = out_resolved / "writes.txt"
+        slots_path = out_resolved / "slots.txt"
+        strings_path = out_resolved / "strings.tsv"
+        text_path = out_resolved / "text.tsv"
 
         def _patch(tree_dir: Path) -> None:
             stats = text_insert.insert_tree(
@@ -243,7 +247,9 @@ def main(argv: list[str] | None = None) -> int:
                 qa_overrides=qa,
                 writes_path=writes_path,
                 slots_path=slots_path,
+                strings_path=strings_path,
             )
+            export_boxes.export_tsv(text_path, marker=args.marker)
             print(
                 f"inserted {stats['entries']} entries "
                 f"(rdata {stats['rdata_used']:,}/{stats['rdata_total']:,} B, "

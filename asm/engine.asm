@@ -343,6 +343,34 @@ sysa_vwf_render:
     move    $v0, $zero
 
 ; ============================================================================
+; 4b2. Add 6px gap between Grama emblem and leader name on title_controller
+;      (0x800D71EC: addiu $v0, $t7, 0x20 -> 0x26; avoids "AAditi", leaves 90px
+;      for max 12-char / 72px names before ": Controller 1" at $t7+0x80).
+; ============================================================================
+.org 0x800D71EC
+    addiu   $v0, $t7, 0x26
+
+; ============================================================================
+; 4b3. Add 5px gap between "Herd" and livestock value on diplomacy_trade / trade_item
+;      (0x8009C87C: $s1+0x40 -> 0x45, shadow 0x8009C8A0: $s1+0x41 -> 0x46).
+; ============================================================================
+.org 0x8009C87C
+    addiu   $v0, $s1, 0x45
+
+.org 0x8009C8A0
+    addiu   $v0, $s1, 0x46
+
+; ============================================================================
+; 4b4. Centre Game Over Grama banner (banner_6x2 + round Grama emblem) under
+;      OVER.TIM picture (0x800D95C8: x=0x70->0x7E, emblem letter 0x800D964C: 0x72->0x80).
+; ============================================================================
+.org 0x800D95C8
+    ori     $s3, $zero, 0x7E
+
+.org 0x800D964C
+    ori     $v0, $zero, 0x80
+
+; ============================================================================
 ; 4c. PS1 Memory Card BIOS title runtime writes (0x800FE5E0 save builder):
 ;     Nothing reads the SC title header back on load (0x800FEAC4 reads +0x200).
 ;     - Normal / Extra Scenario: write fullwidth chapter digit '1'..'6' at char 31

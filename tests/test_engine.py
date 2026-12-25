@@ -52,6 +52,11 @@ ASM_ALLOWED_RAM: list[tuple[int, int]] = [
     (0x80097A70, 0x80097A74),  # Disable hardcoded '？' drop-shadow (target prompt)
     (0x800A05C4, 0x800A05C8),  # Disable hardcoded '？' drop-shadow (search prompt)
     (0x800D7840, 0x800D7844),  # Disable hardcoded '？' drop-shadow (players prompt)
+    (0x800D71EC, 0x800D71F0),  # Add 6px gap after Grama emblem on title_controller
+    (0x8009C87C, 0x8009C880),  # Add 5px gap between "Herd" and livestock value (main)
+    (0x8009C8A0, 0x8009C8A4),  # Add 5px gap between "Herd" and livestock value (shadow)
+    (0x800D95C8, 0x800D95CC),  # Centre Game Over Grama banner & emblem ball (x=0x7E)
+    (0x800D964C, 0x800D9650),  # Centre Game Over Grama emblem letter (x=0x80)
     (0x800FE61C, 0x800FE65C),  # Memcard title chapter digit at char 31 (Normal/Extra)
     (0x800FE688, 0x800FE68C),  # Memcard title Grama high byte at 0x30 (No Scenario)
     (0x800FE69C, 0x800FE6A0),  # Memcard title Grama low byte at 0x31 (No Scenario)

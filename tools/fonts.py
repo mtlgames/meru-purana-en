@@ -239,9 +239,9 @@ _VWF_SPEC: dict[str, tuple[int, list[str]]] = {
         "..",
         "..",
         "..",
+        "##",
+        "##",
         "..",
-        "#.",
-        "#.",
         "..",
         "..",
     ]),
@@ -426,13 +426,13 @@ _VWF_SPEC: dict[str, tuple[int, list[str]]] = {
         "..",
         "..",
         "..",
-        "#.",
-        "#.",
+        "##",
+        "##",
         "..",
         "..",
         "..",
-        "#.",
-        "#.",
+        "##",
+        "##",
         "..",
         "..",
         "..",
@@ -1242,7 +1242,7 @@ _VWF_SPEC: dict[str, tuple[int, list[str]]] = {
         ".......",
         ".......",
         ".......",
-        "##.##..",
+        "###.##.",
         "#..#..#",
         "#..#..#",
         "#..#..#",
@@ -2195,11 +2195,11 @@ _MICRO_3X6: dict[str, list[str]] = {
 }
 
 
-def _draw_micro_label(buf: bytearray, w: int, ox: int, oy: int, rw: int, text: str) -> None:
-    """Draw a centered crisp uppercase label in rw x 12 using 3x6 or 5x10 glyphs."""
+def _draw_micro_label(buf: bytearray, w: int, ox: int, oy: int, rw: int, text: str, *, align: str = "center") -> None:
+    """Draw a crisp uppercase label in rw x 12 using 3x6 or 5x10 glyphs."""
     _clear_rect(buf, w, ox, oy, rw, 12)
     if len(text) * 6 <= rw:
-        x0 = ox + (rw - len(text) * 6) // 2
+        x0 = ox if align == "left" else ox + (rw - len(text) * 6) // 2
         for i, ch in enumerate(text):
             _draw_6x12_glyph(buf, w, x0 + i * 6, oy, ch, shadow=True)
         return
@@ -2261,7 +2261,7 @@ def patch_font_tim(tim_bytes: bytes, digraphs: list[str]) -> tuple[bytes, dict[s
         _draw_6x12_glyph(px, W, u, v, chr(code), shadow=False)
 
     # 3. Redraw System D direct-blit labels in place
-    _draw_micro_label(px, W, 24, 132, 24, "OK")  # 決定 (Confirm)
+    _draw_micro_label(px, W, 24, 132, 24, "OK", align="left")  # 決定 (Confirm, flush-left like JP 決定)
     for i, label in enumerate(SYSTEM_D_BATTLE_COMMANDS):
         _draw_micro_label(px, W, 36 + i * 24, 156, 24, label)
     for i, badge in enumerate(("STR", "INT", "CHR")):  # 武 / 知 / 魅, as the game's own status panel has them

@@ -23,6 +23,8 @@
 --   COLS=15, ROWS=3       override dialogue box cols/rows (optional)
 --   STEP_FRAMES=16        frames between d-pad triggers (default 16)
 --   START_FRAME=2420      frame to begin stepping (auto-set to 10 when STATE_IN is set, else 2420 for item_menu warp)
+--   SERIF_DIR='path'      optional folder with SERIF0..6.MDF for synthetic 0x900kxxxx addresses
+--   VIEW_SHOT_EVERY=1     save 1 screenshot every N strings (0 = no screenshots, fast coverage sweep)
 
 local mem = PCSX.getMemPtr()
 local function r16(a) local o = a % 0x200000; return mem[o] + mem[o+1]*256 end
@@ -63,7 +65,9 @@ elseif STRINGS_FILE and STRINGS_FILE ~= "" then
       local id, hex = line:match("^([^\t]+)\t+([^\t]+)")
       if id and hex then
         local val = tonumber(hex:gsub("^0[xX]", ""), 16)
-        if val and val >= 0x80010000 and val < 0x80150000 then
+        local in_ram = val and val >= 0x80010000 and val < 0x80150000
+        local in_serif = val and val >= 0x90000000 and val < 0x90070000
+        if in_ram or in_serif then
           row = row + 1
           if row >= lo and row <= hi then
             items[#items + 1] = { id = id, addr = val }
@@ -85,9 +89,24 @@ local pending_shot = nil
 local done_at = nil
 local step_frames = STEP_FRAMES or 16
 local start_frame = START_FRAME or (STATE_IN and 10 or 2420)
+local shot_every = VIEW_SHOT_EVERY == nil and 1 or VIEW_SHOT_EVERY
 local dirs = { "right", "right", "down", "left", "left", "up" }
 local dir_idx = 0
 local next_step = start_frame
+
+-- Optional SERIF0..6.MDF cache for synthetic 0x900kxxxx addresses
+local serif_cache = {}
+local function load_serif(k)
+  if serif_cache[k] ~= nil then return serif_cache[k] end
+  if not SERIF_DIR or SERIF_DIR == "" then return nil end
+  local base = (SERIF_DIR:match("^%a:") or SERIF_DIR:match("^/")) and SERIF_DIR or (ROOT .. SERIF_DIR)
+  local f = io.open(base .. "/SERIF" .. tostring(k) .. ".MDF", "rb")
+  if not f then error("string_viewer.lua: cannot open SERIF" .. tostring(k) .. ".MDF in " .. base) end
+  local data = f:read("*a")
+  f:close()
+  serif_cache[k] = data
+  return data
+end
 
 -- Hook 0x800A16D4 (System A BIOS Kanji box renderer: $a0 = struct { char *text, ..., s16 cols, s16 rows, ... })
 -- Note: original JP 0x800A16D4 stops at NUL without clearing trailing VRAM cells (JP strings relied on 81 40 padding).
@@ -102,27 +121,45 @@ L.on_exec(0x800A16D4, function()
   if ROWS then w16(a0 + 0x08, ROWS) end
   local cols, rows = r16(a0 + 0x06), r16(a0 + 0x08)
   local ptr = it.addr
-  local b0 = mem[it.addr % 0x200000]
-  if b0 >= 0x80 then
-    local maxb = cols * rows * 2
-    local s, d = it.addr % 0x200000, SCRATCH % 0x200000
+  if it.addr >= 0x90000000 and it.addr < 0x90070000 then
+    local k = math.floor((it.addr - 0x90000000) / 65536)
+    local off = (it.addr - 0x90000000) % 65536
+    local raw = load_serif(k)
+    local d = SCRATCH % 0x200000
     local i = 0
-    while i < maxb and mem[s + i] ~= 0 do
-      mem[d + i] = mem[s + i]
+    while i < 90 and (off + i + 1) <= #raw do
+      local b = raw:byte(off + i + 1)
+      mem[d + i] = b
+      if b == 0 then break end
       i = i + 1
-    end
-    while i + 1 < maxb do
-      mem[d + i] = 0x81
-      mem[d + i + 1] = 0x40
-      i = i + 2
     end
     mem[d + i] = 0
     ptr = SCRATCH
+  else
+    local b0 = mem[it.addr % 0x200000]
+    if b0 >= 0x80 and not EN_BUILD then
+      local maxb = cols * rows * 2
+      local s, d = it.addr % 0x200000, SCRATCH % 0x200000
+      local i = 0
+      while i < maxb and mem[s + i] ~= 0 do
+        mem[d + i] = mem[s + i]
+        i = i + 1
+      end
+      while i + 1 < maxb do
+        mem[d + i] = 0x81
+        mem[d + i + 1] = 0x40
+        i = i + 2
+      end
+      mem[d + i] = 0
+      ptr = SCRATCH
+    end
   end
   w32(a0 + 0x00, ptr)
   L.log(string.format("TEXT %08X", it.addr))
   L.log(string.format("VIEW %d/%d id=%s addr=%08X frame=%d", cur, #items, it.id, it.addr, L.frame))
-  pending_shot = { frame = L.frame + 3, name = string.format("f%06d.png", cur) }
+  if shot_every > 0 and ((cur - 1) % shot_every == 0 or cur == #items) then
+    pending_shot = { frame = L.frame + 3, name = string.format("f%06d.png", cur) }
+  end
   if cur >= #items then
     done_at = L.frame + 8
   end

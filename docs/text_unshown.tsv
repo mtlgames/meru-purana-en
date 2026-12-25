@@ -1,0 +1,15 @@
+# Unshown strings waived for textcover.py (id<TAB>reason).
+# Only the 12 System C drop-shadow overlay twins (_ovl) that are intentionally blanked
+# to all-zero (0,0) transparent UVs in English (no pixels rendered to GPU DrawOTag).
+uv_80010a78	blanked System C drop-shadow twin of uv_80010a68 (uv_prompt_8_ovl, all-zero UVs in EN)
+uv_80010ab8	blanked System C drop-shadow twin of uv_80010aa8 (uv_prompt_8_ovl, all-zero UVs in EN)
+uv_80010fd8	blanked System C drop-shadow twin of uv_80010fbc (uv_trade_prompt_7_ovl, all-zero UVs in EN)
+uv_80010fe6	blanked System C drop-shadow twin of uv_80010fca (uv_trade_prompt_7_ovl, all-zero UVs in EN)
+uv_800110ac	blanked System C drop-shadow twin of uv_800110a0 (uv_fame_up_6_ovl, all-zero UVs in EN)
+uv_80128258	blanked System C drop-shadow twin of uv_80128118 (uv_result_8_ovl, all-zero UVs in EN)
+uv_80128278	blanked System C drop-shadow twin of uv_80128138 (uv_result_8_ovl, all-zero UVs in EN)
+uv_80128298	blanked System C drop-shadow twin of uv_80128158 (uv_result_8_ovl, all-zero UVs in EN)
+uv_801282f8	blanked System C drop-shadow twin of uv_80128198 (uv_result_8_ovl, all-zero UVs in EN)
+uv_80128318	blanked System C drop-shadow twin of uv_801281b8 (uv_result_8_ovl, all-zero UVs in EN)
+uv_80128338	blanked System C drop-shadow twin of uv_801281d8 (uv_result_8_ovl, all-zero UVs in EN)
+uv_80128358	blanked System C drop-shadow twin of uv_80128238 (uv_result_8_ovl, all-zero UVs in EN)

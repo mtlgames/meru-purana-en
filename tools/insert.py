@@ -66,6 +66,11 @@ ASM_HOOK_ORIG: dict[int, bytes] = {
     0x80097A70: bytes.fromhex("60000234"),
     0x800A05C4: bytes.fromhex("60000234"),
     0x800D7840: bytes.fromhex("60000234"),
+    0x800D71EC: bytes.fromhex("2000e225"),
+    0x8009C87C: bytes.fromhex("40002226"),
+    0x8009C8A0: bytes.fromhex("41002226"),
+    0x800D95C8: bytes.fromhex("70001334"),
+    0x800D964C: bytes.fromhex("72000234"),
     0x800FE61C: bytes.fromhex("2400a2a0"),
     0x800FE624: bytes.fromhex("247d4294"),
     0x800FE688: bytes.fromhex("2c0069a0"),
@@ -493,6 +498,7 @@ def insert_tree(
     script_dir: Path = SCRIPT_DIR,
     writes_path: Path | None = None,
     slots_path: Path | None = None,
+    strings_path: Path | None = None,
 ) -> dict[str, int]:
     """Patch SLPS_003.59, SERIF/SERIF0..6.MDF, and MAIN/FONT.TIM inside tree_dir.
 
@@ -548,6 +554,7 @@ def insert_tree(
     interval_cursors: list[int] = [0] * len(interval_bufs)
     dedup_addr: dict[bytes, int] = {}
     slot_lines: list[str] = []
+    string_rows: list[tuple[str, int]] = []
 
     def alloc_string(blob: bytes) -> int:
         if blob in dedup_addr:
@@ -590,6 +597,7 @@ def insert_tree(
         new_addr = alloc_string(blob)
         wlog.put_ram(slot_addr, struct.pack("<I", new_addr), f"ptr:{eid}")
         slot_lines.append(f"{slot_off:X} {ram_to_off(new_addr):X}")
+        string_rows.append((eid, new_addr))
         written_ids.add(eid)
 
     # Commit all reclaimed .rdata intervals (vacated bytes stay cleanly zeroed!)
@@ -649,6 +657,7 @@ def insert_tree(
                 raise ValueError(f"{eid}: direct string {len(blob)} B > {raw_len} B")
             padded = blob + b"\x00" * (raw_len + 1 - len(blob))
             wlog.put_ram(addr, padded, f"direct:{eid}")
+            string_rows.append((eid, addr))
         elif kind == "cutscene_clut":
             rec_addr = int(e["rec_addr"], 16)
             assert orig_exe[ram_to_off(rec_addr)] == e["clut"]
@@ -656,21 +665,26 @@ def insert_tree(
             if len(blob) > 90:
                 raise ValueError(f"{eid}: cutscene {len(blob)} B > 90 B")
             wlog.put_ram(rec_addr + 1, blob + b"\x00" * (91 - len(blob)), f"cut:{eid}")
+            string_rows.append((eid, rec_addr + 1))
         elif kind == "lib_tpl":
             rec_addr = int(e["rec_addr"], 16)
             prefix, body = _encode_lib_tpl(text, eid, e["prefix_u16"])
             wlog.put_ram(rec_addr, struct.pack("<H", prefix) + body + b"\x00\x00", f"lib:{eid}")
+            string_rows.append((eid, rec_addr + 2))
         elif kind == "fixed" and box == "memcard_title":
             fw = encode_fw_sjis(text, raw_len) if marker else _encode_memcard_title(text, eid, raw_len)
             wlog.put_ram(addr, fw, f"mc:{eid}")
+            string_rows.append((eid, addr))
         elif kind == "fixed" and box == "save_slot_tpl":
             body = _encode_save_slot_tpl(text, eid)
             wlog.put_ram(addr, body + b"\x00", f"save:{eid}")
+            string_rows.append((eid, addr))
         elif kind == "fixed":
             blob = encode_ascii(text)
             if len(blob) > raw_len:
                 raise ValueError(f"{eid}: fixed string {len(blob)} B > {raw_len} B")
             wlog.put_ram(addr, blob + b"\x00" * (raw_len + 1 - len(blob)), f"fixed:{eid}")
+            string_rows.append((eid, addr))
         else:
             raise ValueError(f"unhandled System A kind {kind!r} on {eid}")
         written_ids.add(eid)
@@ -694,16 +708,24 @@ def insert_tree(
         assert len(rec_bytes) == 94
 
         if "slots" in e:
+            serif_addr = None
             for slot_tag in e["slots"]:
                 src, idx_s = slot_tag.split(":")
                 idx = int(idx_s)
                 if src == "RAM_8011FD64":
                     ram_serif[idx * 94 : (idx + 1) * 94] = rec_bytes
+                    serif_addr = 0x8011FD64 + idx * 94 + 3
                 else:
                     serif_files[src][idx * 94 : (idx + 1) * 94] = rec_bytes
+                    if serif_addr is None:
+                        file_idx = int(src[5:])
+                        serif_addr = 0x90000000 | (file_idx << 16) | (idx * 94 + 3)
+            assert serif_addr is not None
+            string_rows.append((eid, serif_addr))
         else:
             rec_addr = int(e["rec_addr"], 16)
             wlog.put_ram(rec_addr, rec_bytes, f"adv:{eid}")
+            string_rows.append((eid, rec_addr + 3))
         written_ids.add(eid)
 
     wlog.put_ram(0x8011FD64, bytes(ram_serif), "serif_ram_8011fd64")
@@ -734,6 +756,7 @@ def insert_tree(
         else:
             padded = blob + b"\x00" * (raw_len - len(blob))
             wlog.put_ram(addr, padded, f"sysb:{eid}")
+        string_rows.append((eid, addr))
         written_ids.add(eid)
 
     # ------------------------------------------------------------------
@@ -796,6 +819,7 @@ def insert_tree(
             wlog.put_ram(ovl_addr, struct.pack("<H", disp_cells) + b"\x00" * 40, f"uv16l_ovl:{eid}")
         else:
             raise ValueError(f"unhandled System C kind {kind!r} on {eid}")
+        string_rows.append((eid, addr))
         written_ids.add(eid)
 
     if written_ids != set(resolved):
@@ -851,6 +875,10 @@ def insert_tree(
     if slots_path is not None:
         slots_path.parent.mkdir(parents=True, exist_ok=True)
         slots_path.write_text("\n".join(slot_lines) + "\n", encoding="utf-8", newline="\n")
+    if strings_path is not None:
+        strings_path.parent.mkdir(parents=True, exist_ok=True)
+        lines = ["# id\thex_addr"] + [f"{eid}\t{addr:08X}" for eid, addr in string_rows]
+        strings_path.write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
 
     return {
         "entries": len(resolved),

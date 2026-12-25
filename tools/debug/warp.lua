@@ -351,6 +351,7 @@ local SCENES = {
         local sp, bst_a = find_battle()
         if sp then
           local bst = r16(bst_a)
+          if bst == 2 then return end -- wait for battle command ring (ATTACK/OK) to close cleanly!
           if bst ~= 17 and bst ~= 18 and bst ~= 19 then
             w16(sp + 0x4FDB4, 2) -- Team 1 leader KO -> Player victory!
             w16(bst_a, 12)       -- Victory calculation -> Results (bst=17)!
@@ -628,10 +629,10 @@ local SCENES = {
     start = function() exit_title(2) end,
     tick = function(st)
       if not st.done and map_ready() then
-        for i = 0, 7 do w16(0x80127D3C + i*2, 1) end -- all Gramas Pad 1 controlled
-        L.press("cross", 6); L.press("-", 40)
-        L.press("circle", 6); L.press("-", 40)
-        L.press("circle", 6)                   -- End Turn -> rival arrival notice (uv_arrival_8)
+        for i = 2, 7 do w16(0x80127D3C + i*2, 1) end -- Kagriva (1) stays CPU and attacks a Pad-1 Grama!
+        L.press("cross", 6); L.press("-", 75)
+        L.press("circle", 6); L.press("-", 60)
+        L.press("circle", 6)
         st.done = true
       end
     end,
@@ -749,6 +750,16 @@ L.on_frame(function(n)
     end
   elseif spec and spec.tick then
     spec.tick(st, n)
+  end
+  if POST_DIR and POST_START and n >= POST_START and (st.post_done or 0) < (POST_COUNT or 2) then
+    local step_gap = POST_GAP or 65
+    if not st.post_next or n >= st.post_next then
+      if L.route_done() then
+        L.press(POST_DIR, 6)
+        st.post_done = (st.post_done or 0) + 1
+        st.post_next = n + step_gap
+      end
+    end
   end
   if SCENE_FLAG then
     local ok = warped and peek(SCENE_FLAG) == SCENE_VAL

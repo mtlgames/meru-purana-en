@@ -331,7 +331,7 @@
   "speaker": "メーシャ",
   "max": 90,
   "jp": "操作方法を決めましょう。　　　↑↓パーティー選択　　　　　　←→操作変更　○□終了　です。",
-  "en": "Let's set the controls.\\nUp/Down: party  Left/Right: change\\nCircle or Square: done",
+  "en": "Let's set the controls.\\nUp/Down: party | Left/Right: change\\nCircle or Square: done",
   "status": "done",
   "notes": "Title / setup / memory card prompt [20]"
  },

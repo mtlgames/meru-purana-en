@@ -79,7 +79,7 @@ def wrap(text: str, limit: int) -> list[str]:
             continue
         got = _greedy(words, limit)
         n, narrow = len(got), limit
-        while len(got) > 1 and px(got[-1]) < ORPHAN_PX and narrow > limit // 2:  # no one-word last line
+        while len(got) > 1 and (px(got[-1]) < ORPHAN_PX or len(got[-1].split()) == 1) and narrow > limit // 2:  # no one-word last line
             narrow -= 4
             again = _greedy(words, narrow)
             if len(again) != n:
@@ -100,7 +100,13 @@ def lay(entry: dict, text: str) -> str:
     limit = BOX[entry["box"]][0]
     lines = wrap(text, limit)
     if centred(entry):
-        lines = [" " * round((limit - px(l)) / 2 / fonts.vwf_line_px(" ")) + l if l else l for l in lines]
+        # The 240px dialogue sprite sits at x=32..272 (centre x=152), 8px left of screen centre (x=160).
+        # Pad against 256px (screen centre x=160), clamped to fit inside the 240px sprite.
+        sp = fonts.vwf_line_px(" ")
+        lines = [
+            " " * max(0, min((limit - px(l)) // sp, round((256 - px(l)) / 2 / sp))) + l if l else l
+            for l in lines
+        ]
     return "\n".join(lines)
 
 
