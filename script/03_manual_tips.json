@@ -11,8 +11,8 @@
   "speaker": "メーシャ",
   "max": 90,
   "jp": "方向キー上下でコマンドを選び、○ボタンで決定。　　　　　　　□は決定を連打します。",
-  "en": "",
-  "status": "todo",
+  "en": "Choose a command with Up and Down, and confirm with Circle. Square rapid-fires the confirm.",
+  "status": "done",
   "notes": "Manual / gameplay tips [0]"
  },
  {
@@ -27,8 +27,8 @@
   "speaker": "メーシャ",
   "max": 90,
   "jp": "×ボタンは、設定のウィンドウを呼び出すことが出来ます。　　　×で元に戻ります。",
-  "en": "",
-  "status": "todo",
+  "en": "X opens the settings window. Press X again to go back.",
+  "status": "done",
   "notes": "Manual / gameplay tips [1]"
  },
  {
@@ -43,8 +43,8 @@
   "speaker": "メーシャ",
   "max": 90,
   "jp": "コマンダーのコマンドは、　　　方向キー左右で切り替えることができます。",
-  "en": "",
-  "status": "todo",
+  "en": "You can switch the Commander's commands with Left and Right.",
+  "status": "done",
   "notes": "Manual / gameplay tips [2]"
  },
  {
@@ -59,8 +59,8 @@
   "speaker": "メーシャ",
   "max": 90,
   "jp": "また、△ボタンは他のグラーマのコマンドを見ることが出来ます。自分の所に戻すのを忘れないで。",
-  "en": "",
-  "status": "todo",
+  "en": "Also, Triangle lets you see other Gramas' commands. Don't forget to switch back to your own.",
+  "status": "done",
   "notes": "Manual / gameplay tips [3]"
  },
  {
@@ -75,8 +75,8 @@
   "speaker": "メーシャ",
   "max": 90,
   "jp": "戦闘のアニメ中にＬ１ボタンを押していると、アニメのスロー再生が出来ます。",
-  "en": "",
-  "status": "todo",
+  "en": "Hold L1 during battle animations to play them in slow motion.",
+  "status": "done",
   "notes": "Manual / gameplay tips [4]"
  },
  {
@@ -91,8 +91,8 @@
   "speaker": "メーシャ",
   "max": 90,
   "jp": "何をやっているかくわしく見たいときに使ってください。",
-  "en": "",
-  "status": "todo",
+  "en": "Use it when you want a close look at what's going on.",
+  "status": "done",
   "notes": "Manual / gameplay tips [5]"
  },
  {
@@ -107,8 +107,8 @@
   "speaker": "メーシャ",
   "max": 90,
   "jp": "戦闘の方式は、「ターン制」の　「コマンド入力方式」の物です。",
-  "en": "",
-  "status": "todo",
+  "en": "Battles are \"turn-based\", with \"command input\".",
+  "status": "done",
   "notes": "Manual / gameplay tips [6]"
  },
  {
@@ -123,8 +123,8 @@
   "speaker": "メーシャ",
   "max": 90,
   "jp": "ターン制とは、敵味方がこうたいでキャラクターを動かすというものです。",
-  "en": "",
-  "status": "todo",
+  "en": "Turn-based means the enemy and your side take turns moving their characters.",
+  "status": "done",
   "notes": "Manual / gameplay tips [7]"
  },
  {
@@ -139,8 +139,8 @@
   "speaker": "メーシャ",
   "max": 90,
   "jp": "方向キー上下で行動させたい人を選び、○ボタンで行動を「実行」させてください。",
-  "en": "",
-  "status": "todo",
+  "en": "Pick who you want to act with Up and Down, then press Circle to \"execute\" the action.",
+  "status": "done",
   "notes": "Manual / gameplay tips [8]"
  },
  {
@@ -155,8 +155,8 @@
   "speaker": "メーシャ",
   "max": 90,
   "jp": "コマンドの前に数字がつくと、　実行可能になったしるしです。",
-  "en": "",
-  "status": "todo",
+  "en": "When a number appears in front of a command, it means it's ready to execute.",
+  "status": "done",
   "notes": "Manual / gameplay tips [9]"
  },
  {
@@ -171,8 +171,8 @@
   "speaker": "メーシャ",
   "max": 90,
   "jp": "行動は数字の順番におこなわれます。",
-  "en": "",
-  "status": "todo",
+  "en": "Actions are carried out in numerical order.",
+  "status": "done",
   "notes": "Manual / gameplay tips [10]"
  },
  {
@@ -187,8 +187,8 @@
   "speaker": "メーシャ",
   "max": 90,
   "jp": "全員が入力すると、その結果が出て「ターン終了」になります。",
-  "en": "",
-  "status": "todo",
+  "en": "Once everyone's command is in, the results play out, and that's \"End Turn\".",
+  "status": "done",
   "notes": "Manual / gameplay tips [11]"
  },
  {
@@ -203,8 +203,8 @@
   "speaker": "メーシャ",
   "max": 90,
   "jp": "戦闘のコマンドは、当人がその意志でしめしたものです。",
-  "en": "",
-  "status": "todo",
+  "en": "Battle commands show what each person has decided to do.",
+  "status": "done",
   "notes": "Manual / gameplay tips [12]"
  },
  {
@@ -219,8 +219,8 @@
   "speaker": "メーシャ",
   "max": 90,
   "jp": "行動内容と相手が決まっていてプレイヤーはそれを（実行／無視）する事しかできません。",
-  "en": "",
-  "status": "todo",
+  "en": "The action and the target are already set, so all the player can do is (execute / ignore) them.",
+  "status": "done",
   "notes": "Manual / gameplay tips [13]"
  },
  {
@@ -235,8 +235,8 @@
   "speaker": "メーシャ",
   "max": 90,
   "jp": "コマンドしないと実行させないことになり、「防御」になります。",
-  "en": "",
-  "status": "todo",
+  "en": "If you don't give the command, it won't be executed, and that person will \"Defend\" instead.",
+  "status": "done",
   "notes": "Manual / gameplay tips [14]"
  },
  {
@@ -251,8 +251,8 @@
   "speaker": "メーシャ",
   "max": 90,
   "jp": "「防御」して使わないコマンドはつぎのターンまで維持されます。",
-  "en": "",
-  "status": "todo",
+  "en": "Commands you don't use because you \"Defend\" are kept until the next turn.",
+  "status": "done",
   "notes": "Manual / gameplay tips [15]"
  },
  {
@@ -267,8 +267,8 @@
   "speaker": "メーシャ",
   "max": 90,
   "jp": "この戦闘システムの一番の売りは「コマンドをリンクさせる」ことにあります。",
-  "en": "",
-  "status": "todo",
+  "en": "The biggest selling point of this battle system is \"linking commands\".",
+  "status": "done",
   "notes": "Manual / gameplay tips [16]"
  },
  {
@@ -283,8 +283,8 @@
   "speaker": "メーシャ",
   "max": 90,
   "jp": "メンバーが同じ相手を狙ったコマンドを持っている場合は、数字が続くように入力しましょう。",
-  "en": "",
-  "status": "todo",
+  "en": "When members have commands aimed at the same target, enter them so their numbers run in a row.",
+  "status": "done",
   "notes": "Manual / gameplay tips [17]"
  },
  {
@@ -299,8 +299,8 @@
   "speaker": "メーシャ",
   "max": 90,
   "jp": "コマンドの上に「ＰＬＵＳ」の文字がつくときにリンクできます。",
-  "en": "",
-  "status": "todo",
+  "en": "You can link when the word \"PLUS\" appears above a command.",
+  "status": "done",
   "notes": "Manual / gameplay tips [18]"
  },
  {
@@ -315,8 +315,8 @@
   "speaker": "メーシャ",
   "max": 90,
   "jp": "これを順番に実行させると、　　「リンクした状態」になります。",
-  "en": "",
-  "status": "todo",
+  "en": "Execute these in order, and they'll be \"linked\".",
+  "status": "done",
   "notes": "Manual / gameplay tips [19]"
  },
  {
@@ -331,8 +331,8 @@
   "speaker": "メーシャ",
   "max": 90,
   "jp": "リンクさせると、つないだ順にボーナスがついて、能力とスコアがその分有利になります。",
-  "en": "",
-  "status": "todo",
+  "en": "Linking gives a bonus for each command in the chain, giving your stats and Score that much more of an edge.",
+  "status": "done",
   "notes": "Manual / gameplay tips [20]"
  },
  {
@@ -347,8 +347,8 @@
   "speaker": "メーシャ",
   "max": 90,
   "jp": "戦闘に行くときに、「１」番をつけられた人は、その戦闘中は　　「コマンダー」になります。",
-  "en": "",
-  "status": "todo",
+  "en": "When you go into battle, whoever you number \"1\" is the \"Commander\" for that battle.",
+  "status": "done",
   "notes": "Manual / gameplay tips [21]"
  },
  {
@@ -363,8 +363,8 @@
   "speaker": "メーシャ",
   "max": 90,
   "jp": "戦闘では、１つのグラーマ　　　（パーティ）で５つのコマンドを持つことになりますが、",
-  "en": "",
-  "status": "todo",
+  "en": "In battle, one Grama (party) has five commands,",
+  "status": "done",
   "notes": "Manual / gameplay tips [22]"
  },
  {
@@ -379,8 +379,8 @@
   "speaker": "メーシャ",
   "max": 90,
   "jp": "人数が５人に満たないときには、残った分をコマンダーが持つことになります。",
-  "en": "",
-  "status": "todo",
+  "en": "but if there are fewer than five people, the Commander holds the leftover ones.",
+  "status": "done",
   "notes": "Manual / gameplay tips [23]"
  },
  {
@@ -395,8 +395,8 @@
   "speaker": "メーシャ",
   "max": 90,
   "jp": "この場合、コマンダーが持っているコマンド同士は、全く同一のものでなければリンクできません。",
-  "en": "",
-  "status": "todo",
+  "en": "In that case, the commands the Commander holds can't be linked unless they're exactly the same.",
+  "status": "done",
   "notes": "Manual / gameplay tips [24]"
  },
  {
@@ -411,8 +411,8 @@
   "speaker": "メーシャ",
   "max": 90,
   "jp": "同じ相手を狙っていても、　　　攻撃＞必殺などは出来ません。",
-  "en": "",
-  "status": "todo",
+  "en": "Even with the same target, you can't do things like Attack > Special.",
+  "status": "done",
   "notes": "Manual / gameplay tips [25]"
  },
  {
@@ -427,8 +427,8 @@
   "speaker": "メーシャ",
   "max": 90,
   "jp": "ただし、攻撃＞追加など、追加を後につなげることは出来ます。",
-  "en": "",
-  "status": "todo",
+  "en": "However, you can put Add after another command, as in Attack > Add.",
+  "status": "done",
   "notes": "Manual / gameplay tips [26]"
  },
  {
@@ -443,8 +443,8 @@
   "speaker": "メーシャ",
   "max": 90,
   "jp": "剣を打ち合うのは「戦闘」を仕掛けるカード。",
-  "en": "",
-  "status": "todo",
+  "en": "The clashing swords are the card that starts a \"battle\".",
+  "status": "done",
   "notes": "Manual / gameplay tips [27]"
  },
  {
@@ -459,8 +459,8 @@
   "speaker": "メーシャ",
   "max": 90,
   "jp": "これを実行すると、下についているローマ字の表すグラーマに攻め込めるわ。",
-  "en": "",
-  "status": "todo",
+  "en": "Use it, and you can attack the Grama shown by the letter underneath.",
+  "status": "done",
   "notes": "Manual / gameplay tips [28]"
  },
  {
@@ -475,8 +475,8 @@
   "speaker": "メーシャ",
   "max": 90,
   "jp": "もし「Ｂ」がついていたらヤシュティの所に攻め込めるのね。",
-  "en": "",
-  "status": "todo",
+  "en": "So if there's a \"B\" on it, you can attack Yashti's Grama, see?",
+  "status": "done",
   "notes": "Manual / gameplay tips [29]"
  },
  {
@@ -491,8 +491,8 @@
   "speaker": "メーシャ",
   "max": 90,
   "jp": "このとき、攻め込む順番を決めるんだけど、１番に選んだ人は　　「コマンダー」になるの。",
-  "en": "",
-  "status": "todo",
+  "en": "You then decide the order you attack in, and whoever you pick first becomes the \"Commander\".",
+  "status": "done",
   "notes": "Manual / gameplay tips [30]"
  },
  {
@@ -507,8 +507,8 @@
   "speaker": "メーシャ",
   "max": 90,
   "jp": "「コマンダー」が倒されたら戦闘は負けよ。　気をつけてね。",
-  "en": "",
-  "status": "todo",
+  "en": "If the \"Commander\" gets beaten, you lose the battle. Be careful!",
+  "status": "done",
   "notes": "Manual / gameplay tips [31]"
  },
  {
@@ -523,8 +523,8 @@
   "speaker": "メーシャ",
   "max": 90,
   "jp": "コマンダーは有能な人じゃないと色々困るわよ。",
-  "en": "",
-  "status": "todo",
+  "en": "If your Commander isn't somebody capable, you'll have all sorts of trouble.",
+  "status": "done",
   "notes": "Manual / gameplay tips [32]"
  },
  {
@@ -539,8 +539,8 @@
   "speaker": "メーシャ",
   "max": 90,
   "jp": "仲間のグラーマと共同戦をするときは、魅力の高い人で呼んで。　○の多い人よ。",
-  "en": "",
-  "status": "todo",
+  "en": "To fight alongside an allied Grama, call them with someone high in Charisma. That's someone with lots of Circles.",
+  "status": "done",
   "notes": "Manual / gameplay tips [33]"
  },
  {
@@ -555,8 +555,8 @@
   "speaker": "メーシャ",
   "max": 90,
   "jp": "交換の印は「計略」カード。　　他のグラーマのカードを盗むことが出来るのよ。",
-  "en": "",
-  "status": "todo",
+  "en": "The exchange mark is the \"Scheme\" card. It lets you steal other Gramas' cards!",
+  "status": "done",
   "notes": "Manual / gameplay tips [34]"
  },
  {
@@ -571,8 +571,8 @@
   "speaker": "メーシャ",
   "max": 90,
   "jp": "カードを盗めば、そのグラーマはその作戦を実行できなくなるの。",
-  "en": "",
-  "status": "todo",
+  "en": "Steal a card, and that Grama can't use that strategy anymore.",
+  "status": "done",
   "notes": "Manual / gameplay tips [35]"
  },
  {
@@ -587,8 +587,8 @@
   "speaker": "メーシャ",
   "max": 90,
   "jp": "これは□マークが多い人ほど成功しやすいわ。",
-  "en": "",
-  "status": "todo",
+  "en": "The more Square marks a person has, the likelier this is to work.",
+  "status": "done",
   "notes": "Manual / gameplay tips [36]"
  },
  {
@@ -603,8 +603,8 @@
   "speaker": "メーシャ",
   "max": 90,
   "jp": "もう一つ、このカードを実行すると、「実行者のカードが相手に無条件にとられてしまう」の。",
-  "en": "",
-  "status": "todo",
+  "en": "One more thing. When you use this card, \"the other side gets one of the user's cards, no matter what\".",
+  "status": "done",
   "notes": "Manual / gameplay tips [37]"
  },
  {
@@ -619,8 +619,8 @@
   "speaker": "メーシャ",
   "max": 90,
   "jp": "こっちの作戦はバレバレって事。でもよく考えて。",
-  "en": "",
-  "status": "todo",
+  "en": "So your strategy's right out in the open. But think about it.",
+  "status": "done",
   "notes": "Manual / gameplay tips [38]"
  },
  {
@@ -635,8 +635,8 @@
   "speaker": "メーシャ",
   "max": 90,
   "jp": "これは「作戦を送り込む」事が出来るって事じゃない！",
-  "en": "",
-  "status": "todo",
+  "en": "That means you can \"send them a strategy\"!",
+  "status": "done",
   "notes": "Manual / gameplay tips [39]"
  },
  {
@@ -651,8 +651,8 @@
   "speaker": "メーシャ",
   "max": 90,
   "jp": "どうやって使うの？　　　　　　友達と相談してね。",
-  "en": "",
-  "status": "todo",
+  "en": "How do you use that? Talk it over with your friends.",
+  "status": "done",
   "notes": "Manual / gameplay tips [40]"
  },
  {
@@ -667,8 +667,8 @@
   "speaker": "メーシャ",
   "max": 90,
   "jp": "袋のマークは取引のシンボル。　これは「買う」カード。",
-  "en": "",
-  "status": "todo",
+  "en": "The bag mark is the symbol for trade. This is the \"Buy\" card.",
+  "status": "done",
   "notes": "Manual / gameplay tips [41]"
  },
  {
@@ -683,8 +683,8 @@
   "speaker": "メーシャ",
   "max": 90,
   "jp": "アイテムを買ったり、戦で捕まった「捕虜」を取り戻すことが出来るの。",
-  "en": "",
-  "status": "todo",
+  "en": "You can buy items, or get back \"prisoners\" taken in battle.",
+  "status": "done",
   "notes": "Manual / gameplay tips [42]"
  },
  {
@@ -699,8 +699,8 @@
   "speaker": "メーシャ",
   "max": 90,
   "jp": "値段は実行者の評価額になってしまうので、高値を出している人を使うのがいいわ。",
-  "en": "",
-  "status": "todo",
+  "en": "The price is whatever the user thinks it's worth, so it's best to use somebody who's offering a lot.",
+  "status": "done",
   "notes": "Manual / gameplay tips [43]"
  },
  {
@@ -715,8 +715,8 @@
   "speaker": "メーシャ",
   "max": 90,
   "jp": "このカードは魅力が高い方が成功しやすいので、うまく人を選んでね。",
-  "en": "",
-  "status": "todo",
+  "en": "This card works better with high Charisma, so pick the right person.",
+  "status": "done",
   "notes": "Manual / gameplay tips [44]"
  },
  {
@@ -731,8 +731,8 @@
   "speaker": "メーシャ",
   "max": 90,
   "jp": "メガネのマークは「探す」カード",
-  "en": "",
-  "status": "todo",
+  "en": "The glasses mark is the \"Search\" card.",
+  "status": "done",
   "notes": "Manual / gameplay tips [45]"
  },
  {
@@ -747,8 +747,8 @@
   "speaker": "メーシャ",
   "max": 90,
   "jp": "これは実行者の能力によって結果がかたよるのよ。",
-  "en": "",
-  "status": "todo",
+  "en": "What you get from it depends on the user's stats.",
+  "status": "done",
   "notes": "Manual / gameplay tips [46]"
  },
  {
@@ -763,8 +763,8 @@
   "speaker": "メーシャ",
   "max": 90,
   "jp": "武力が高い人は狩りにいってしまうわ。　単純ね。　　　　　　　家畜を増やしてくれるわ。",
-  "en": "",
-  "status": "todo",
+  "en": "People with high Strength go off hunting. Simple, aren't they? They'll get you more livestock.",
+  "status": "done",
   "notes": "Manual / gameplay tips [47]"
  },
  {
@@ -779,8 +779,8 @@
   "speaker": "メーシャ",
   "max": 90,
   "jp": "知力にとび抜けた人は宝物を見つけてくれるわ。　　　　　　　　でも季節によっては全然ダメ。",
-  "en": "",
-  "status": "todo",
+  "en": "People with outstanding Intellect find treasure for you. But in some seasons, it's no use at all.",
+  "status": "done",
   "notes": "Manual / gameplay tips [48]"
  },
  {
@@ -795,8 +795,8 @@
   "speaker": "メーシャ",
   "max": 90,
   "jp": "魅力に長けた人は人を見つけてくれるの。　　　　　　　　　　　仲間にして使ってやってね。",
-  "en": "",
-  "status": "todo",
+  "en": "People with great Charisma find other people for you. Recruit them and put them to work!",
+  "status": "done",
   "notes": "Manual / gameplay tips [49]"
  },
  {
@@ -811,8 +811,8 @@
   "speaker": "メーシャ",
   "max": 90,
   "jp": "でもよく盗賊におそわれることがあるの。　このときはみんなで戦ってげきたいしてね。",
-  "en": "",
-  "status": "todo",
+  "en": "But bandits often attack you. When they do, everybody fight together and drive them off!",
+  "status": "done",
   "notes": "Manual / gameplay tips [50]"
  },
  {
@@ -827,8 +827,8 @@
   "speaker": "メーシャ",
   "max": 90,
   "jp": "手紙のマークは「誘う」カード。これは他のグラーマの人を引き抜く作戦なの。",
-  "en": "",
-  "status": "todo",
+  "en": "The letter mark is the \"Invite\" card. It's a strategy for luring people away from other Gramas.",
+  "status": "done",
   "notes": "Manual / gameplay tips [51]"
  },
  {
@@ -843,8 +843,8 @@
   "speaker": "メーシャ",
   "max": 90,
   "jp": "これは実行者の魅力が高いほど、相手の魅力が低いほど成功しやすいよ。",
-  "en": "",
-  "status": "todo",
+  "en": "It works better the higher the user's Charisma is, and the lower the target's Charisma is.",
+  "status": "done",
   "notes": "Manual / gameplay tips [52]"
  },
  {
@@ -859,8 +859,8 @@
   "speaker": "メーシャ",
   "max": 90,
   "jp": "本当に誘うんじゃなくて、　　　レベルアップのために使う物かしらね。",
-  "en": "",
-  "status": "todo",
+  "en": "Maybe it's less for really inviting people, and more for leveling up.",
+  "status": "done",
   "notes": "Manual / gameplay tips [53]"
  },
  {
@@ -875,8 +875,8 @@
   "speaker": "メーシャ",
   "max": 90,
   "jp": "旗のマークは「同盟」カード。",
-  "en": "",
-  "status": "todo",
+  "en": "The flag mark is the \"Alliance\" card.",
+  "status": "done",
   "notes": "Manual / gameplay tips [54]"
  },
  {
@@ -891,8 +891,8 @@
   "speaker": "メーシャ",
   "max": 90,
   "jp": "同盟がいないグラーマを、　　　自分と同じ群の中に引き入れることが出来るの。",
-  "en": "",
-  "status": "todo",
+  "en": "It lets you bring a Grama with no allies into the same group as yours.",
+  "status": "done",
   "notes": "Manual / gameplay tips [55]"
  },
  {
@@ -907,8 +907,8 @@
   "speaker": "メーシャ",
   "max": 90,
   "jp": "これを使って仲間をつくっておけば、戦の時に援軍を呼べるよ。",
-  "en": "",
-  "status": "todo",
+  "en": "Use it to make allies, and you can call reinforcements in battle.",
+  "status": "done",
   "notes": "Manual / gameplay tips [56]"
  },
  {
@@ -923,8 +923,8 @@
   "speaker": "メーシャ",
   "max": 90,
   "jp": "同じ仲間のグラーマは、　　　　輪っこがついて回ってるからわかるよね。",
-  "en": "",
-  "status": "todo",
+  "en": "You can tell which Gramas are allied, because a ring follows them around.",
+  "status": "done",
   "notes": "Manual / gameplay tips [57]"
  },
  {
@@ -939,8 +939,8 @@
   "speaker": "メーシャ",
   "max": 90,
   "jp": "申し込むときに家畜が要るから、少しかせいでおく方がいいわ。",
-  "en": "",
-  "status": "todo",
+  "en": "You need livestock to make the offer, so it's best to earn some first.",
+  "status": "done",
   "notes": "Manual / gameplay tips [58]"
  },
  {
@@ -955,8 +955,8 @@
   "speaker": "メーシャ",
   "max": 90,
   "jp": "ああ、同じ思考のグラーマは３つまでしかかたまれないからね。",
-  "en": "",
-  "status": "todo",
+  "en": "Oh, and only up to three like-minded Gramas can band together, okay?",
+  "status": "done",
   "notes": "Manual / gameplay tips [59]"
  },
  {
@@ -971,8 +971,8 @@
   "speaker": "メーシャ",
   "max": 90,
   "jp": "砂時計は「機能」カード。　　　これは無制限に使うことが出来るわ。",
-  "en": "",
-  "status": "todo",
+  "en": "The hourglass is the \"Function\" card. You can use it as much as you like.",
+  "status": "done",
   "notes": "Manual / gameplay tips [60]"
  },
  {
@@ -987,8 +987,8 @@
   "speaker": "メーシャ",
   "max": 90,
   "jp": "細かい機能は自分で確かめてね。わたしは説明するのがうまくないから…",
-  "en": "",
-  "status": "todo",
+  "en": "Check out all the little functions for yourself, okay? I'm not very good at explaining...",
+  "status": "done",
   "notes": "Manual / gameplay tips [61]"
  },
  {
@@ -1003,8 +1003,8 @@
   "speaker": "メーシャ",
   "max": 90,
   "jp": "…このカードにカーソルを当てると私が簡単なヒントをあげることになってるわ。",
-  "en": "",
-  "status": "todo",
+  "en": "...When you put the cursor on this card, I'm supposed to give you a simple hint.",
+  "status": "done",
   "notes": "Manual / gameplay tips [62]"
  },
  {
@@ -1019,8 +1019,8 @@
   "speaker": "メーシャ",
   "max": 90,
   "jp": "でもサプタルシの所に遊びに行ってていないこともあるから残念。",
-  "en": "",
-  "status": "todo",
+  "en": "But sometimes I'm off visiting Saptarshi and not here. Too bad!",
+  "status": "done",
   "notes": "Manual / gameplay tips [63]"
  },
  {
@@ -1035,8 +1035,8 @@
   "speaker": "メーシャ",
   "max": 90,
   "jp": "剣一本は「攻撃」コマンド。　　普通に攻撃するわ。",
-  "en": "",
-  "status": "todo",
+  "en": "The single sword is the \"Attack\" command. It's just a normal attack.",
+  "status": "done",
   "notes": "Manual / gameplay tips [64]"
  },
  {
@@ -1051,8 +1051,8 @@
   "speaker": "メーシャ",
   "max": 90,
   "jp": "これをリンクさせると相手を　　ポンポンとお手玉に出来るよ。",
-  "en": "",
-  "status": "todo",
+  "en": "Link it up, and you can juggle your opponent, boing, boing!",
+  "status": "done",
   "notes": "Manual / gameplay tips [65]"
  },
  {
@@ -1067,8 +1067,8 @@
   "speaker": "メーシャ",
   "max": 90,
   "jp": "まるでドラ○ン○ールみたい！",
-  "en": "",
-  "status": "todo",
+  "en": "It's just like Dra*on B*ll!",
+  "status": "done",
   "notes": "Manual / gameplay tips [66]"
  },
  {
@@ -1083,8 +1083,8 @@
   "speaker": "メーシャ",
   "max": 90,
   "jp": "怒ってるびっくりマークは　　　「必殺」コマンド。",
-  "en": "",
-  "status": "todo",
+  "en": "The angry exclamation mark is the \"Special\" command.",
+  "status": "done",
   "notes": "Manual / gameplay tips [67]"
  },
  {
@@ -1099,8 +1099,8 @@
   "speaker": "メーシャ",
   "max": 90,
   "jp": "これは「攻撃」よりも少し強いぐらい。",
-  "en": "",
-  "status": "todo",
+  "en": "It's only a little stronger than \"Attack\".",
+  "status": "done",
   "notes": "Manual / gameplay tips [68]"
  },
  {
@@ -1115,8 +1115,8 @@
   "speaker": "メーシャ",
   "max": 90,
   "jp": "でもリンクさせていくと「攻撃」よりすごいボーナスがついて強力になるわ。",
-  "en": "",
-  "status": "todo",
+  "en": "But keep linking it, and it gets way better bonuses than \"Attack\" and turns really powerful.",
+  "status": "done",
   "notes": "Manual / gameplay tips [69]"
  },
  {
@@ -1131,8 +1131,8 @@
   "speaker": "メーシャ",
   "max": 90,
   "jp": "これを見るために苦労してリンクするの。",
-  "en": "",
-  "status": "todo",
+  "en": "Seeing this is why you go to all the trouble of linking!",
+  "status": "done",
   "notes": "Manual / gameplay tips [70]"
  },
  {
@@ -1147,8 +1147,8 @@
   "speaker": "メーシャ",
   "max": 90,
   "jp": "技が出る瞬間のタメ中に、自分のつけた技名を叫ぶのがいいわ。",
-  "en": "",
-  "status": "todo",
+  "en": "While they're charging up, right before the move goes off, shout out the name you gave it!",
+  "status": "done",
   "notes": "Manual / gameplay tips [71]"
  },
  {
@@ -1163,8 +1163,8 @@
   "speaker": "メーシャ",
   "max": 90,
   "jp": "これはちょっと難しいのよ。　　相手を「挑発」するコマンド。",
-  "en": "",
-  "status": "todo",
+  "en": "This one's a bit tricky. It's the command to \"Taunt\" your opponent.",
+  "status": "done",
   "notes": "Manual / gameplay tips [72]"
  },
  {
@@ -1179,8 +1179,8 @@
   "speaker": "メーシャ",
   "max": 90,
   "jp": "知力が関わっていて、　　　　　知力が他の２つの能力よりひいでていると出やすいわ。",
-  "en": "",
-  "status": "todo",
+  "en": "It's about Intellect. It shows up more when Intellect stands out above the other two stats.",
+  "status": "done",
   "notes": "Manual / gameplay tips [73]"
  },
  {
@@ -1195,8 +1195,8 @@
   "speaker": "メーシャ",
   "max": 90,
   "jp": "効果は、　　　　　　　　　　　相手のコマンドをその場で使わせてしまう。",
-  "en": "",
-  "status": "todo",
+  "en": "What it does is make your opponent use their command right then and there.",
+  "status": "done",
   "notes": "Manual / gameplay tips [74]"
  },
  {
@@ -1211,8 +1211,8 @@
   "speaker": "メーシャ",
   "max": 90,
   "jp": "この辺からワケわかんなくなるから気をつけてきいてね。",
-  "en": "",
-  "status": "todo",
+  "en": "It gets really confusing from here on, so listen carefully, okay?",
+  "status": "done",
   "notes": "Manual / gameplay tips [75]"
  },
  {
@@ -1227,8 +1227,8 @@
   "speaker": "メーシャ",
   "max": 90,
   "jp": "…で、何だっけ？　　　　　　　挑発？",
-  "en": "",
-  "status": "todo",
+  "en": "...So, what was I saying? Taunt?",
+  "status": "done",
   "notes": "Manual / gameplay tips [76]"
  },
  {
@@ -1243,8 +1243,8 @@
   "speaker": "メーシャ",
   "max": 90,
   "jp": "これの使い道は、　　　　　　　「主に相手のガードを崩すこと」",
-  "en": "",
-  "status": "todo",
+  "en": "What it's for is \"mainly breaking the opponent's Guard\".",
+  "status": "done",
   "notes": "Manual / gameplay tips [77]"
  },
  {
@@ -1259,8 +1259,8 @@
   "speaker": "メーシャ",
   "max": 90,
   "jp": "相手が行動すればガードが解けるから、　　　　　　　　　　　　そこに攻撃を打ち込んでやって。",
-  "en": "",
-  "status": "todo",
+  "en": "If your opponent acts, their Guard drops, so hit them with an attack right there.",
+  "status": "done",
   "notes": "Manual / gameplay tips [78]"
  },
  {
@@ -1275,8 +1275,8 @@
   "speaker": "メーシャ",
   "max": 90,
   "jp": "リンクの１番目にするのがいいのかな。",
-  "en": "",
-  "status": "todo",
+  "en": "Maybe it's best to put it first in a link.",
+  "status": "done",
   "notes": "Manual / gameplay tips [79]"
  },
  {
@@ -1291,8 +1291,8 @@
   "speaker": "メーシャ",
   "max": 90,
   "jp": "曲がり矢印は「誘導」コマンド。相手の「狙っている相手」を変えてしまうのよ。",
-  "en": "",
-  "status": "todo",
+  "en": "The bent arrow is the \"Lure\" command. It changes who your opponent is aiming at.",
+  "status": "done",
   "notes": "Manual / gameplay tips [80]"
  },
  {
@@ -1307,8 +1307,8 @@
   "speaker": "メーシャ",
   "max": 90,
   "jp": "敵を狙ってる物は味方に、味方を結んでる物は敵に、　　　　　　とひっくり返してしまうの。",
-  "en": "",
-  "status": "todo",
+  "en": "If it's aimed at an enemy, it goes to an ally. If it's tied to an ally, it goes to an enemy. It flips them around!",
+  "status": "done",
   "notes": "Manual / gameplay tips [81]"
  },
  {
@@ -1323,8 +1323,8 @@
   "speaker": "メーシャ",
   "max": 90,
   "jp": "知力に関わるんだけど、　　　　失敗したら本人にラインが向いてしまうわよ。",
-  "en": "",
-  "status": "todo",
+  "en": "It uses Intellect, but if it fails, the line ends up pointing at the person who used it!",
+  "status": "done",
   "notes": "Manual / gameplay tips [82]"
  },
  {
@@ -1339,8 +1339,8 @@
   "speaker": "メーシャ",
   "max": 90,
   "jp": "このコマンドは、前のコマンドもそうだけど、　　　　　　　　　単体ではあまり意味がないの。",
-  "en": "",
-  "status": "todo",
+  "en": "This command, like the one before, doesn't mean much all by itself.",
+  "status": "done",
   "notes": "Manual / gameplay tips [83]"
  },
  {
@@ -1355,8 +1355,8 @@
   "speaker": "メーシャ",
   "max": 90,
   "jp": "挑発・低下・誘導をミックスして使うとどうなるかしら？",
-  "en": "",
-  "status": "todo",
+  "en": "I wonder what happens if you mix Taunt, Weaken and Lure?",
+  "status": "done",
   "notes": "Manual / gameplay tips [84]"
  },
  {
@@ -1371,8 +1371,8 @@
   "speaker": "メーシャ",
   "max": 90,
   "jp": "まず誘導＞挑発のリンク。　　　相手がこっちを狙って攻撃コマンドを装備していたら、",
-  "en": "",
-  "status": "todo",
+  "en": "First, link Lure > Taunt. Say your opponent has an Attack command set, aimed at us.",
+  "status": "done",
   "notes": "Manual / gameplay tips [85]"
  },
  {
@@ -1387,8 +1387,8 @@
   "speaker": "メーシャ",
   "max": 90,
   "jp": "誘導によってラインが敵方を向いてしまい、　　　　　　　　　　さらに挑発で自動的に実行！",
-  "en": "",
-  "status": "todo",
+  "en": "Lure turns the line toward their own side, and then Taunt makes it go off automatically!",
+  "status": "done",
   "notes": "Manual / gameplay tips [86]"
  },
  {
@@ -1403,8 +1403,8 @@
   "speaker": "メーシャ",
   "max": 90,
   "jp": "あっちは味方同士で削り合ってしまったわね。",
-  "en": "",
-  "status": "todo",
+  "en": "And now they've gone and worn each other down.",
+  "status": "done",
   "notes": "Manual / gameplay tips [87]"
  },
  {
@@ -1419,8 +1419,8 @@
   "speaker": "メーシャ",
   "max": 90,
   "jp": "低下＞誘導はどうかしら？　　　低下で能力をおとしてから誘導が効きやすくなるね。",
-  "en": "",
-  "status": "todo",
+  "en": "How about Weaken > Lure? Lower their stats with Weaken, and Lure works more easily.",
+  "status": "done",
   "notes": "Manual / gameplay tips [88]"
  },
  {
@@ -1435,8 +1435,8 @@
   "speaker": "メーシャ",
   "max": 90,
   "jp": "ガード上からも削りやすくなるね",
-  "en": "",
-  "status": "todo",
+  "en": "It gets easier to wear them down through their Guard, too.",
+  "status": "done",
   "notes": "Manual / gameplay tips [89]"
  },
  {
@@ -1451,8 +1451,8 @@
   "speaker": "メーシャ",
   "max": 90,
   "jp": "コマンドミスしたときの変化も使えるのよ。",
-  "en": "",
-  "status": "todo",
+  "en": "You can even use what happens when a command fails!",
+  "status": "done",
   "notes": "Manual / gameplay tips [90]"
  },
  {
@@ -1467,8 +1467,8 @@
   "speaker": "メーシャ",
   "max": 90,
   "jp": "わざとラインを自分に向けたり…",
-  "en": "",
-  "status": "todo",
+  "en": "Like pointing the line at yourself on purpose...",
+  "status": "done",
   "notes": "Manual / gameplay tips [91]"
  },
  {
@@ -1483,8 +1483,8 @@
   "speaker": "メーシャ",
   "max": 90,
   "jp": "とりあえず使ってみよう。　　　変な使い方が見つかるかも。",
-  "en": "",
-  "status": "todo",
+  "en": "Anyway, just try using them. You might find some weird new trick.",
+  "status": "done",
   "notes": "Manual / gameplay tips [92]"
  },
  {
@@ -1499,8 +1499,8 @@
   "speaker": "メーシャ",
   "max": 90,
   "jp": "下矢印は「低下」コマンド。　　これは魅力が関わる物よ。",
-  "en": "",
-  "status": "todo",
+  "en": "The down arrow is the \"Weaken\" command. This one's about Charisma.",
+  "status": "done",
   "notes": "Manual / gameplay tips [93]"
  },
  {
@@ -1515,8 +1515,8 @@
   "speaker": "メーシャ",
   "max": 90,
   "jp": "成功すれば、そのターン中は相手の能力を下げてしまうことが出来るの。",
-  "en": "",
-  "status": "todo",
+  "en": "If it works, you can lower your opponent's stats for that turn.",
+  "status": "done",
   "notes": "Manual / gameplay tips [94]"
  },
  {
@@ -1531,8 +1531,8 @@
   "speaker": "メーシャ",
   "max": 90,
   "jp": "行動しない限り低下の効果は続くからね。",
-  "en": "",
-  "status": "todo",
+  "en": "The Weaken effect lasts as long as they don't act, okay?",
+  "status": "done",
   "notes": "Manual / gameplay tips [95]"
  },
  {
@@ -1547,8 +1547,8 @@
   "speaker": "メーシャ",
   "max": 90,
   "jp": "ハートマークは大体見当がつくわね。　　　　　　　　　　　　　これは「応援」コマンド。",
-  "en": "",
-  "status": "todo",
+  "en": "You can probably guess what the heart mark is. It's the \"Cheer\" command!",
+  "status": "done",
   "notes": "Manual / gameplay tips [96]"
  },
  {
@@ -1563,8 +1563,8 @@
   "speaker": "メーシャ",
   "max": 90,
   "jp": "これは魅力にひいでた人が出しやすいよ。　　　　　　　　　　　メンバーの構成も考えてね。",
-  "en": "",
-  "status": "todo",
+  "en": "People with lots of Charisma get this one more easily. So think about who you put in your group, too.",
+  "status": "done",
   "notes": "Manual / gameplay tips [97]"
  },
  {
@@ -1579,8 +1579,8 @@
   "speaker": "メーシャ",
   "max": 90,
   "jp": "効果はＨＰの回復。　　　　　　魅力が高い人ほどたくさん回復してあげられるの。",
-  "en": "",
-  "status": "todo",
+  "en": "It restores HP. The higher someone's Charisma, the more they can heal everybody!",
+  "status": "done",
   "notes": "Manual / gameplay tips [98]"
  },
  {
@@ -1595,8 +1595,8 @@
   "speaker": "メーシャ",
   "max": 90,
   "jp": "これがあるのと無いのでは結構違うので、能力が低くても魅力がとびぬけてる人を入れてね。",
-  "en": "",
-  "status": "todo",
+  "en": "Having it makes a real difference, so bring someone with amazing Charisma, even if they're weak otherwise.",
+  "status": "done",
   "notes": "Manual / gameplay tips [99]"
  },
  {
@@ -1611,8 +1611,8 @@
   "speaker": "メーシャ",
   "max": 90,
   "jp": "＋マークの「追加」コマンド。　これはリンクさせたときに前のコマンドに化ける便利なやつよ。",
-  "en": "",
-  "status": "todo",
+  "en": "The plus mark is the \"Add\" command. Link it, and it turns into whatever command came before it. Handy, huh?",
+  "status": "done",
   "notes": "Manual / gameplay tips [100]"
  },
  {
@@ -1627,8 +1627,8 @@
   "speaker": "メーシャ",
   "max": 90,
   "jp": "それ単体で使うと、　　　　　　「攻撃」をだれかにブチ当てるだけだけどね。",
-  "en": "",
-  "status": "todo",
+  "en": "Use it all by itself, though, and it just smacks somebody with a plain \"Attack\".",
+  "status": "done",
   "notes": "Manual / gameplay tips [101]"
  },
  {
@@ -1643,8 +1643,8 @@
   "speaker": "メーシャ",
   "max": 90,
   "jp": "これは魅力の高い人が出しやすいので、　　　　　　　　　　　　魅力型の人を見捨てたらダメよ。",
-  "en": "",
-  "status": "todo",
+  "en": "People with high Charisma get this one more easily, so don't you go abandoning your charmers!",
+  "status": "done",
   "notes": "Manual / gameplay tips [102]"
  },
  {
@@ -1659,8 +1659,8 @@
   "speaker": "メーシャ",
   "max": 90,
   "jp": "Ｒマークの「退却」コマンド。　もうダメって時は逃げるのが吉。",
-  "en": "",
-  "status": "todo",
+  "en": "The R mark is the \"Retreat\" command. When it's just hopeless, running away is the smart move.",
+  "status": "done",
   "notes": "Manual / gameplay tips [103]"
  },
  {
@@ -1675,8 +1675,8 @@
   "speaker": "メーシャ",
   "max": 90,
   "jp": "だけど逃げる順番には気をつけてもらいたいわ。",
-  "en": "",
-  "status": "todo",
+  "en": "But I do want you to be careful about what order you run away in.",
+  "status": "done",
   "notes": "Manual / gameplay tips [104]"
  },
  {
@@ -1691,8 +1691,8 @@
   "speaker": "メーシャ",
   "max": 90,
   "jp": "順番が遅い方が捕まる確率が高いんだもの！",
-  "en": "",
-  "status": "todo",
+  "en": "Because the later you go, the more likely you are to get caught!",
+  "status": "done",
   "notes": "Manual / gameplay tips [105]"
  },
  {
@@ -1707,8 +1707,8 @@
   "speaker": "メーシャ",
   "max": 90,
   "jp": "ヘボいキャラは最後に回すのがいいわ。　しんがり専用のワクをつくるのもいいかもね。",
-  "en": "",
-  "status": "todo",
+  "en": "Leave your lousiest character for last. You could even keep one slot just for the rear guard.",
+  "status": "done",
   "notes": "Manual / gameplay tips [106]"
  },
  {
@@ -1723,8 +1723,8 @@
   "speaker": "メーシャ",
   "max": 90,
   "jp": "そうすればキャラが流動する楽しいグラーマになるもんね。",
-  "en": "",
-  "status": "todo",
+  "en": "That way you'll have a fun Grama, with characters always coming and going!",
+  "status": "done",
   "notes": "Manual / gameplay tips [107]"
  },
  {
@@ -1739,8 +1739,8 @@
   "speaker": "メーシャ",
   "max": 90,
   "jp": "でも、どうしても固定のメンバーでやるんだ！　　　　　　　　　という人に朗報！",
-  "en": "",
-  "status": "todo",
+  "en": "But for everyone who says, \"No! I'm sticking with the same members!\" I've got good news!",
+  "status": "done",
   "notes": "Manual / gameplay tips [108]"
  },
  {
@@ -1755,8 +1755,8 @@
   "speaker": "メーシャ",
   "max": 90,
   "jp": "捕まり判定にかかったキャラは、アイテムを一つ落とすことで捕まらないの！",
-  "en": "",
-  "status": "todo",
+  "en": "If a character's about to be captured, they can drop one item and get away instead!",
+  "status": "done",
   "notes": "Manual / gameplay tips [109]"
  },
  {
@@ -1771,8 +1771,8 @@
   "speaker": "メーシャ",
   "max": 90,
   "jp": "だから、主人公にはアイテムを持たせてメンバーにはあげないという偏った人は、",
-  "en": "",
-  "status": "todo",
+  "en": "So if you're the unfair type who loads the hero up with items and never gives the members any...",
+  "status": "done",
   "notes": "Manual / gameplay tips [110]"
  },
  {
@@ -1787,8 +1787,8 @@
   "speaker": "メーシャ",
   "max": 90,
   "jp": "すすんで主人公をしんがりにしましょう。",
-  "en": "",
-  "status": "todo",
+  "en": "...then step right up and make your hero the rear guard!",
+  "status": "done",
   "notes": "Manual / gameplay tips [111]"
  },
  {
@@ -1803,8 +1803,8 @@
   "speaker": "メーシャ",
   "max": 90,
   "jp": "戦闘の際に気をつけることは…　コマンドをしてから行動を起こす順番を知ることだ。",
-  "en": "",
-  "status": "todo",
+  "en": "Now, what to watch for in battle... Know the order in which people act once the commands are given.",
+  "status": "done",
   "notes": "Manual / gameplay tips [112]"
  },
  {
@@ -1819,8 +1819,8 @@
   "speaker": "メーシャ",
   "max": 90,
   "jp": "動く順番はずばり、つけた番号の順番なのだ。　　　　　　　　　防御は１番と同じ扱いになるぞ。",
-  "en": "",
-  "status": "todo",
+  "en": "They move, quite simply, in the order of the numbers you gave them. Guarding is treated the same as number 1.",
+  "status": "done",
   "notes": "Manual / gameplay tips [113]"
  },
  {
@@ -1835,8 +1835,8 @@
   "speaker": "メーシャ",
   "max": 90,
   "jp": "リンクしたひと固まりは、　　　最初の人についている番号がその順番になる。",
-  "en": "",
-  "status": "todo",
+  "en": "A group of linked commands goes by the number on the first person in the link.",
+  "status": "done",
   "notes": "Manual / gameplay tips [114]"
  },
  {
@@ -1851,8 +1851,8 @@
   "speaker": "メーシャ",
   "max": 90,
   "jp": "そして、敵味方のうちで、同じ番号のついた者にも順番がつけられる。",
-  "en": "",
-  "status": "todo",
+  "en": "And when people share the same number, friend or foe, there is an order among them as well.",
+  "status": "done",
   "notes": "Manual / gameplay tips [115]"
  },
  {
@@ -1867,8 +1867,8 @@
   "speaker": "メーシャ",
   "max": 90,
   "jp": "つまり、同じ１番でもその中でさらに順番がつくのだな。",
-  "en": "",
-  "status": "todo",
+  "en": "In other words, even among the number 1s, somebody goes first. You see?",
+  "status": "done",
   "notes": "Manual / gameplay tips [116]"
  },
  {
@@ -1883,8 +1883,8 @@
   "speaker": "メーシャ",
   "max": 90,
   "jp": "その順番は、「能力の低い順」　と決まっている。　　　　　　　リンクした場合は先頭の能力だ。",
-  "en": "",
-  "status": "todo",
+  "en": "That order is fixed: lowest stats first. For a link, it is the stats of the one in front that count.",
+  "status": "done",
   "notes": "Manual / gameplay tips [117]"
  },
  {
@@ -1899,8 +1899,8 @@
   "speaker": "メーシャ",
   "max": 90,
   "jp": "だから、能力の低い者を見捨てるでない。　　　　　　　　　　　相手との能力差を見て、",
-  "en": "",
-  "status": "todo",
+  "en": "So forsake not your weaklings! Look at the gap between your stats and your opponent's...",
+  "status": "done",
   "notes": "Manual / gameplay tips [118]"
  },
  {
@@ -1915,8 +1915,8 @@
   "speaker": "メーシャ",
   "max": 90,
   "jp": "こっちの方が能力が小さいと、　先に動けるという事じゃな。",
-  "en": "",
-  "status": "todo",
+  "en": "...and if yours are the lower, you get to move first. That's how it works, eh?",
+  "status": "done",
   "notes": "Manual / gameplay tips [119]"
  },
  {
@@ -1931,8 +1931,8 @@
   "speaker": "メーシャ",
   "max": 90,
   "jp": "ガードポーズをとっている者はガード中じゃ。　　　　　　　　　攻撃してもダメージが軽い。",
-  "en": "",
-  "status": "todo",
+  "en": "Anyone in a guard pose is guarding, you see. Hit them if you like, but it'll barely hurt.",
+  "status": "done",
   "notes": "Manual / gameplay tips [120]"
  },
  {
@@ -1947,8 +1947,8 @@
   "speaker": "メーシャ",
   "max": 90,
   "jp": "攻撃は、走りポーズの時に行うのが良い。　だが先にガードされてしまってはおもしろくないな。",
-  "en": "",
-  "status": "todo",
+  "en": "Best to attack while they're in a running pose. No fun if they get their guard up first, though, is it?",
+  "status": "done",
   "notes": "Manual / gameplay tips [121]"
  },
  {
@@ -1963,8 +1963,8 @@
   "speaker": "メーシャ",
   "max": 90,
   "jp": "ガードは、行動を起こした瞬間に解け、次のターンの行動まで維持されるという特性がある。",
-  "en": "",
-  "status": "todo",
+  "en": "A guard drops the instant that person acts. Until they act on the next turn, it stays up. Such is its nature.",
+  "status": "done",
   "notes": "Manual / gameplay tips [122]"
  },
  {
@@ -1979,8 +1979,8 @@
   "speaker": "メーシャ",
   "max": 90,
   "jp": "つまり、一度ガードすると、次のターンでコマンドしても動けるまではガード中になるのだ。",
-  "en": "",
-  "status": "todo",
+  "en": "So once you guard, you're still guarding next turn, even with a new command, right up until you move.",
+  "status": "done",
   "notes": "Manual / gameplay tips [123]"
  },
  {
@@ -1995,8 +1995,8 @@
   "speaker": "メーシャ",
   "max": 90,
   "jp": "ガードする前に叩くのがじょうとう手段。　　　　　　　　　　　だがガードを崩す方法もある。",
-  "en": "",
-  "status": "todo",
+  "en": "Striking before they guard is the classic way. But there are ways to break a guard, too.",
+  "status": "done",
   "notes": "Manual / gameplay tips [124]"
  },
  {
@@ -2011,8 +2011,8 @@
   "speaker": "メーシャ",
   "max": 90,
   "jp": "それは「挑発」じゃ。　　　　　アレはその場で行動させてしまう技だから、",
-  "en": "",
-  "status": "todo",
+  "en": "\"Taunt\" is the one, I tell you! That trick makes them act right there on the spot...",
+  "status": "done",
   "notes": "Manual / gameplay tips [125]"
  },
  {
@@ -2027,8 +2027,8 @@
   "speaker": "メーシャ",
   "max": 90,
   "jp": "その場で防御も解けてしまう。　これをリンクと絡めるとおもしろい効果が期待できるな。",
-  "en": "",
-  "status": "todo",
+  "en": "...so their guard drops on the spot, too. Weave it in with a link and you can expect some amusing results.",
+  "status": "done",
   "notes": "Manual / gameplay tips [126]"
  },
  {
@@ -2043,8 +2043,8 @@
   "speaker": "メーシャ",
   "max": 90,
   "jp": "援軍を攻撃すると、怒って帰ってしまうから、　　　　　　　　　これだけは気をつけるがよい。",
-  "en": "",
-  "status": "todo",
+  "en": "Attack reinforcements and they'll get angry and go home. Of all things, take heed of that.",
+  "status": "done",
   "notes": "Manual / gameplay tips [127]"
  },
  {
@@ -2059,8 +2059,8 @@
   "speaker": "メーシャ",
   "max": 90,
   "jp": "ただ、普通にやってると援軍を狙ったりは出来ないからな。　　　わざと帰すのはムリじゃ。",
-  "en": "",
-  "status": "todo",
+  "en": "Mind you, in a normal fight you can't target reinforcements. So no sending them home on purpose, eh?",
+  "status": "done",
   "notes": "Manual / gameplay tips [128]"
  },
  {
@@ -2075,8 +2075,8 @@
   "speaker": "メーシャ",
   "max": 90,
   "jp": "気をつけるのが「誘導」の計。　これは、狙いを敵から味方へと、その逆もあるが…",
-  "en": "",
-  "status": "todo",
+  "en": "The one to be careful of is the \"Lure\" scheme. It takes a target and flips it from foe to friend, or the reverse...",
+  "status": "done",
   "notes": "Manual / gameplay tips [129]"
  },
  {
@@ -2091,8 +2091,8 @@
   "speaker": "メーシャ",
   "max": 90,
   "jp": "ひっくり返してしまうのじゃ。　これで「攻撃」と「必殺」が援軍にコマンドされてしまうと、",
-  "en": "",
-  "status": "todo",
+  "en": "Turns it right around, it does! So if that points an \"Attack\" or a \"Special\" at your reinforcements...",
+  "status": "done",
   "notes": "Manual / gameplay tips [130]"
  },
  {
@@ -2107,8 +2107,8 @@
   "speaker": "メーシャ",
   "max": 90,
   "jp": "怒ってしまうわけだな。　　　　これが援軍のコマンダーだとまとめて全員帰るから恐ろしい。",
-  "en": "",
-  "status": "todo",
+  "en": "...they get angry, you see. If it hits their Commander, the whole lot go home at once. Terrifying!",
+  "status": "done",
   "notes": "Manual / gameplay tips [131]"
  },
  {
@@ -2123,8 +2123,8 @@
   "speaker": "メーシャ",
   "max": 90,
   "jp": "これを自分の作戦に利用できるといろいろと作戦の幅が出来るのだが…",
-  "en": "",
-  "status": "todo",
+  "en": "Now, if you could work that into a strategy of your own, it would open up all sorts of possibilities...",
+  "status": "done",
   "notes": "Manual / gameplay tips [132]"
  },
  {
@@ -2139,8 +2139,8 @@
   "speaker": "メーシャ",
   "max": 90,
   "jp": "戦闘は、能力値の高い者をたくさん投入すれば勝てる。",
-  "en": "",
-  "status": "todo",
+  "en": "Throw in plenty of people with high stats, and you'll win your battles.",
+  "status": "done",
   "notes": "Manual / gameplay tips [133]"
  },
  {
@@ -2155,8 +2155,8 @@
   "speaker": "メーシャ",
   "max": 90,
   "jp": "だが、戦力が大きいほどスコアの初期値が不利になってしまう。",
-  "en": "",
-  "status": "todo",
+  "en": "But the bigger your force, the worse the Score you start out with.",
+  "status": "done",
   "notes": "Manual / gameplay tips [134]"
  },
  {
@@ -2171,8 +2171,8 @@
   "speaker": "メーシャ",
   "max": 90,
   "jp": "スコアを相手より５０引き離して勝つごとに１レベルの名声を勝ち取ることが出来る！",
-  "en": "",
-  "status": "todo",
+  "en": "Each time you win with a Score 50 or more above your opponent's, you gain one level of fame!",
+  "status": "done",
   "notes": "Manual / gameplay tips [135]"
  },
  {
@@ -2187,8 +2187,8 @@
   "speaker": "メーシャ",
   "max": 90,
   "jp": "名声を上げると、信頼度が上がったりアイテムが見つかりやすくなったりと良いことがあるぞ。",
-  "en": "",
-  "status": "todo",
+  "en": "Raise your fame and good things happen. Trust goes up, items get easier to find, and so on.",
+  "status": "done",
   "notes": "Manual / gameplay tips [136]"
  },
  {
@@ -2203,8 +2203,8 @@
   "speaker": "メーシャ",
   "max": 90,
   "jp": "草原では負けることは恥ではないが、有利な状態で負けるとさすがに恥ずかしい。",
-  "en": "",
-  "status": "todo",
+  "en": "On the steppe, losing is no disgrace. But losing when you had the advantage? Now that IS embarrassing.",
+  "status": "done",
   "notes": "Manual / gameplay tips [137]"
  },
  {
@@ -2219,8 +2219,8 @@
   "speaker": "メーシャ",
   "max": 90,
   "jp": "仲間の信頼関係にもヒビが入るかもしれんから、　　　　　　　　よくよく気を配るがいい。",
-  "en": "",
-  "status": "todo",
+  "en": "It might even crack the trust between your companions, so take very good care.",
+  "status": "done",
   "notes": "Manual / gameplay tips [138]"
  },
  {
@@ -2235,8 +2235,8 @@
   "speaker": "メーシャ",
   "max": 90,
   "jp": "戦闘中にあがるのは武力レベルのみじゃ。　自分より強い敵にとどめをさせば１つあがるぞ。",
-  "en": "",
-  "status": "todo",
+  "en": "Only Strength levels up during battle, you see. Finish off an enemy stronger than you and it rises by one.",
+  "status": "done",
   "notes": "Manual / gameplay tips [139]"
  },
  {
@@ -2251,8 +2251,8 @@
   "speaker": "メーシャ",
   "max": 90,
   "jp": "ただし、その者と同じ数値までは上がらないようになっておる。",
-  "en": "",
-  "status": "todo",
+  "en": "It won't climb all the way up to that enemy's own number, however. That's how it's made.",
+  "status": "done",
   "notes": "Manual / gameplay tips [140]"
  },
  {
@@ -2267,8 +2267,8 @@
   "speaker": "メーシャ",
   "max": 90,
   "jp": "知力と魅力は、戦闘ではなく　　サミティでの行動でレベルアップするぞ。",
-  "en": "",
-  "status": "todo",
+  "en": "Intellect and Charisma don't level up in battle. They go up through what you do at the Samiti.",
+  "status": "done",
   "notes": "Manual / gameplay tips [141]"
  },
  {
@@ -2283,8 +2283,8 @@
   "speaker": "メーシャ",
   "max": 90,
   "jp": "知力は、計略であがる。　　　　魅力は、物を買うと相手のグラーマニーに近づく。",
-  "en": "",
-  "status": "todo",
+  "en": "Schemes raise Intellect. As for Charisma, buy things and yours will grow closer to that of the Gramani selling.",
+  "status": "done",
   "notes": "Manual / gameplay tips [142]"
  },
  {
@@ -2299,8 +2299,8 @@
   "speaker": "メーシャ",
   "max": 90,
   "jp": "頂点を極めるには、　　　　　　レベルアップの出来る環境を作ってしまうのも良いな。",
-  "en": "",
-  "status": "todo",
+  "en": "If you mean to reach the very top, you could always create your own conditions for leveling up.",
+  "status": "done",
   "notes": "Manual / gameplay tips [143]"
  },
  {
@@ -2315,8 +2315,8 @@
   "speaker": "メーシャ",
   "max": 90,
   "jp": "アイテムを相手に売ってやり、　能力値を高めてやってレベルアップの相手に使うとか。",
-  "en": "",
-  "status": "todo",
+  "en": "Sell your opponents items, say, to build up their stats, then use them to level up on.",
+  "status": "done",
   "notes": "Manual / gameplay tips [144]"
  },
  {
@@ -2331,8 +2331,8 @@
   "speaker": "メーシャ",
   "max": 90,
   "jp": "面倒だが、　　　　　　　　　　レベルアップできる作戦を選んでとってくるのも手だな。",
-  "en": "",
-  "status": "todo",
+  "en": "It's a bother, but you could also pick out the strategies that let you level up, and go and get those.",
+  "status": "done",
   "notes": "Manual / gameplay tips [145]"
  },
  {
@@ -2347,8 +2347,8 @@
   "speaker": "メーシャ",
   "max": 90,
   "jp": "戦闘のルールを説明するよ。　　少しむずかしいからね。",
-  "en": "",
-  "status": "todo",
+  "en": "I'll explain the rules of battle, okay? They're a little bit tricky.",
+  "status": "done",
   "notes": "Battle rules tutorial [0]"
  },
  {
@@ -2363,8 +2363,8 @@
   "speaker": "メーシャ",
   "max": 90,
   "jp": "聞きたいものを選んで○ボタンを押してください。　　　　　　　抜けるときは×を押します。",
-  "en": "",
-  "status": "todo",
+  "en": "Pick what you want to hear about and press the Circle button. Press X when you want to leave.",
+  "status": "done",
   "notes": "Battle rules tutorial [1]"
  },
  {
@@ -2379,8 +2379,8 @@
   "speaker": "メーシャ",
   "max": 90,
   "jp": "メーシャです。　　　　　　　　わたしは戦略中と戦闘中のコマンド説明を担当します。",
-  "en": "",
-  "status": "todo",
+  "en": "I'm Mesha! I'm in charge of explaining the commands for strategy and for battle.",
+  "status": "done",
   "notes": "Battle rules tutorial [2]"
  },
  {
@@ -2395,8 +2395,8 @@
   "speaker": "メーシャ",
   "max": 90,
   "jp": "最初に全部聞くと分からなくなるから、必要なときに必要な物だけ聞く方がいいわ。",
-  "en": "",
-  "status": "todo",
+  "en": "If you listen to it all at once, you'll get muddled. Just ask about what you need, when you need it.",
+  "status": "done",
   "notes": "Battle rules tutorial [3]"
  },
  {
@@ -2411,8 +2411,8 @@
   "speaker": "メーシャ",
   "max": 90,
   "jp": "ゲームを進める上で知ってると得をする技をお教えしよう。　　　システムの裏をつくやり方だ。",
-  "en": "",
-  "status": "todo",
+  "en": "Let me teach you some tricks that pay off as you play. These are ways to outfox the system itself!",
+  "status": "done",
   "notes": "Battle rules tutorial [4]"
  },
  {
@@ -2427,8 +2427,8 @@
   "speaker": "メーシャ",
   "max": 90,
   "jp": "この辺はよく整理しないと混乱するから気をつけるのだぞ。",
-  "en": "",
-  "status": "todo",
+  "en": "Sort this part out properly in your head, or it will confuse you. So take care!",
+  "status": "done",
   "notes": "Battle rules tutorial [5]"
  }
 ]

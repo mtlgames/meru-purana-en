@@ -11,8 +11,8 @@
   "speaker": "",
   "max": 90,
   "jp": "　　　ヴァサンタ　（春）　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　",
-  "en": "",
-  "status": "todo",
+  "en": "Vasanta (Spring)",
+  "status": "done",
   "notes": "Season narration intro [0]"
  },
  {
@@ -27,8 +27,8 @@
   "speaker": "",
   "max": 90,
   "jp": "　　　冬から春にかけて、　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　",
-  "en": "",
-  "status": "todo",
+  "en": "From winter into spring,",
+  "status": "done",
   "notes": "Season narration intro [1]"
  },
  {
@@ -43,8 +43,8 @@
   "speaker": "",
   "max": 90,
   "jp": "　オオカミが群をなして行動する　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　",
-  "en": "",
-  "status": "todo",
+  "en": "wolves move in packs.",
+  "status": "done",
   "notes": "Season narration intro [2]"
  },
  {
@@ -59,8 +59,8 @@
   "speaker": "",
   "max": 90,
   "jp": "　　　　　遊牧民は　　　　　　　それを馬のひく戦車に乗って追い−　　　　　　　　　　　　　　　　",
-  "en": "",
-  "status": "todo",
+  "en": "The nomads give chase in chariots drawn by horses--",
+  "status": "done",
   "notes": "Season narration intro [3]"
  },
  {
@@ -75,8 +75,8 @@
   "speaker": "",
   "max": 90,
   "jp": "　　　　　射止めて　　　　　　　寒季の食料と毛皮を得るのである　　　　　　　　　　　　　　　　　",
-  "en": "",
-  "status": "todo",
+  "en": "and shoot them down for the cold season's food and furs.",
+  "status": "done",
   "notes": "Season narration intro [4]"
  },
  {
@@ -91,8 +91,8 @@
   "speaker": "",
   "max": 90,
   "jp": "　　　グリーシュマ　（夏）　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　",
-  "en": "",
-  "status": "todo",
+  "en": "Grishma (Summer)",
+  "status": "done",
   "notes": "Season narration intro [5]"
  },
  {
@@ -107,8 +107,8 @@
   "speaker": "",
   "max": 90,
   "jp": "　　　家畜の餌となる草原が　　　　　　最も繁茂する季節…　　　　　　　　　　　　　　　　　　　　",
-  "en": "",
-  "status": "todo",
+  "en": "The season when the steppe that feeds the herds grows thickest...",
+  "status": "done",
   "notes": "Season narration intro [6]"
  },
  {
@@ -123,8 +123,8 @@
   "speaker": "",
   "max": 90,
   "jp": "　　草原の支配権をめぐって　　　同族同士の争いが頻繁に行われる　　　　　　　　　　　　　　　　　",
-  "en": "",
-  "status": "todo",
+  "en": "Kin fight kin again and again for control of the steppe.",
+  "status": "done",
   "notes": "Season narration intro [7]"
  },
  {
@@ -139,8 +139,8 @@
   "speaker": "",
   "max": 90,
   "jp": "それに加え、他の部族との戦いも　　　　激しくなるのである　　　　　　　　　　　　　　　　　　　　",
-  "en": "",
-  "status": "todo",
+  "en": "Battles with other tribes grow fierce as well.",
+  "status": "done",
   "notes": "Season narration intro [8]"
  },
  {
@@ -155,8 +155,8 @@
   "speaker": "",
   "max": 90,
   "jp": "　　　ヴァルシャー（雨季）　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　",
-  "en": "",
-  "status": "todo",
+  "en": "Varsha (Rainy Season)",
+  "status": "done",
   "notes": "Season narration intro [9]"
  },
  {
@@ -171,8 +171,8 @@
   "speaker": "",
   "max": 90,
   "jp": "　　　　夏は広い草原へ　　　　　　　　冬は狭く安全な谷間へ　　　　　　　　　　　　　　　　　　　",
-  "en": "",
-  "status": "todo",
+  "en": "In summer to the wide steppe, in winter to the narrow, safe valleys.",
+  "status": "done",
   "notes": "Season narration intro [10]"
  },
  {
@@ -187,8 +187,8 @@
   "speaker": "",
   "max": 90,
   "jp": "　遊牧民の移動は季節にしたがう　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　",
-  "en": "",
-  "status": "todo",
+  "en": "The nomads move with the seasons.",
+  "status": "done",
   "notes": "Season narration intro [11]"
  },
  {
@@ -203,8 +203,8 @@
   "speaker": "",
   "max": 90,
   "jp": "　　　雨季は草原を潤し、　　　　　　　生命の風を生み出す　　　　　　　　　　　　　　　　　　　　",
-  "en": "",
-  "status": "todo",
+  "en": "The rains water the steppe and give birth to the winds of life.",
+  "status": "done",
   "notes": "Season narration intro [12]"
  },
  {
@@ -219,8 +219,8 @@
   "speaker": "",
   "max": 90,
   "jp": "　干ばつが続く今年の雨季は−　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　",
-  "en": "",
-  "status": "todo",
+  "en": "This year the drought goes on, and the rainy season--",
+  "status": "done",
   "notes": "Season narration intro [13]"
  },
  {
@@ -235,8 +235,8 @@
   "speaker": "",
   "max": 90,
   "jp": "　　草原に生きるもの全てに　　　　　厳しい試練となるだろう　　　　　　　　　　　　　　　　　　　",
-  "en": "",
-  "status": "todo",
+  "en": "will be a harsh trial for all that live on the steppe.",
+  "status": "done",
   "notes": "Season narration intro [14]"
  },
  {
@@ -251,8 +251,8 @@
   "speaker": "",
   "max": 90,
   "jp": "　　　　シャラド　（秋）　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　",
-  "en": "",
-  "status": "todo",
+  "en": "Sharad (Autumn)",
+  "status": "done",
   "notes": "Season narration intro [15]"
  },
  {
@@ -267,8 +267,8 @@
   "speaker": "",
   "max": 90,
   "jp": "家畜に手が掛からない暇な時期−　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　",
-  "en": "",
-  "status": "todo",
+  "en": "An idle time, when the herds need little care--",
+  "status": "done",
   "notes": "Season narration intro [16]"
  },
  {
@@ -283,8 +283,8 @@
   "speaker": "",
   "max": 90,
   "jp": "　　　　　狩りや戦が　　　　　　　　エネルギー発散の場である　　　　　　　　　　　　　　　　　　",
-  "en": "",
-  "status": "todo",
+  "en": "and hunting and war are where all that energy goes.",
+  "status": "done",
   "notes": "Season narration intro [17]"
  },
  {
@@ -299,8 +299,8 @@
   "speaker": "",
   "max": 90,
   "jp": "　　　　　　争いは　　　　　　　　彼らにとってスポーツであり、　　　　　　　　　　　　　　　　　",
-  "en": "",
-  "status": "todo",
+  "en": "To them, fighting is a sport,",
+  "status": "done",
   "notes": "Season narration intro [18]"
  },
  {
@@ -315,8 +315,8 @@
   "speaker": "",
   "max": 90,
   "jp": "ステップで生き残る強じんな体躯を　　　発達させたのである　　　　　　　　　　　　　　　　　　　　",
-  "en": "",
-  "status": "todo",
+  "en": "and it gave them the sturdy bodies needed to survive on the steppe.",
+  "status": "done",
   "notes": "Season narration intro [19]"
  },
  {
@@ -331,8 +331,8 @@
   "speaker": "",
   "max": 90,
   "jp": "　　　ヘーマンタ　（冬）　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　",
-  "en": "",
-  "status": "todo",
+  "en": "Hemanta (Winter)",
+  "status": "done",
   "notes": "Season narration intro [20]"
  },
  {
@@ -347,8 +347,8 @@
   "speaker": "",
   "max": 90,
   "jp": "　　草原の戦士を統べる族長は　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　",
-  "en": "",
-  "status": "todo",
+  "en": "The chieftain who leads the warriors of the steppe",
+  "status": "done",
   "notes": "Season narration intro [21]"
  },
  {
@@ -363,8 +363,8 @@
   "speaker": "",
   "max": 90,
   "jp": "　　　　戦で得た戦利品を　　　　　　　公平に気前良く分配する　　　　　　　　　　　　　　　　　　",
-  "en": "",
-  "status": "todo",
+  "en": "shares out the spoils of war fairly and generously.",
+  "status": "done",
   "notes": "Season narration intro [22]"
  },
  {
@@ -379,8 +379,8 @@
   "speaker": "",
   "max": 90,
   "jp": "　そして、部族内での地位のため　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　",
-  "en": "",
-  "status": "todo",
+  "en": "And, for standing within the tribe,",
+  "status": "done",
   "notes": "Season narration intro [23]"
  },
  {
@@ -395,8 +395,8 @@
   "speaker": "",
   "max": 90,
   "jp": "　　　しばしば農耕民の村を　　　　　　　掠奪したのである　　　　　　　　　　　　　　　　　　　　",
-  "en": "",
-  "status": "todo",
+  "en": "they often plundered the villages of farming folk.",
+  "status": "done",
   "notes": "Season narration intro [24]"
  },
  {
@@ -411,8 +411,8 @@
   "speaker": "",
   "max": 90,
   "jp": "　　　　シシラ　（涼季）　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　",
-  "en": "",
-  "status": "todo",
+  "en": "Shishira (Cool Season)",
+  "status": "done",
   "notes": "Season narration intro [25]"
  },
  {
@@ -427,8 +427,8 @@
   "speaker": "",
   "max": 90,
   "jp": "　　　　　雪が積もり　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　",
-  "en": "",
-  "status": "todo",
+  "en": "Snow piles up,",
+  "status": "done",
   "notes": "Season narration intro [26]"
  },
  {
@@ -443,8 +443,8 @@
   "speaker": "",
   "max": 90,
   "jp": "　　太陽が地平線をはう季節　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　",
-  "en": "",
-  "status": "todo",
+  "en": "and the sun crawls along the horizon.",
+  "status": "done",
   "notes": "Season narration intro [27]"
  },
  {
@@ -459,8 +459,8 @@
   "speaker": "",
   "max": 90,
   "jp": "全ての生き物は死に絶えたように　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　",
-  "en": "",
-  "status": "todo",
+  "en": "As if every living thing had died away,",
+  "status": "done",
   "notes": "Season narration intro [28]"
  },
  {
@@ -475,8 +475,8 @@
   "speaker": "",
   "max": 90,
   "jp": "　　　その影すら見えない　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　",
-  "en": "",
-  "status": "todo",
+  "en": "not even a shadow can be seen.",
+  "status": "done",
   "notes": "Season narration intro [29]"
  },
  {
@@ -491,8 +491,8 @@
   "speaker": "",
   "max": 90,
   "jp": "　　天幕の中で眠る人々は−　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　",
-  "en": "",
-  "status": "todo",
+  "en": "Those who sleep inside the tents--",
+  "status": "done",
   "notes": "Season narration intro [30]"
  },
  {
@@ -507,8 +507,8 @@
   "speaker": "",
   "max": 90,
   "jp": "　　　世界に散りゆく朝を　　　　　　　夢みているのだろうか　　　　　　　　　　　　　　　　　　　",
-  "en": "",
-  "status": "todo",
+  "en": "are they dreaming of the morning that falls across the world?",
+  "status": "done",
   "notes": "Season narration intro [31]"
  },
  {
@@ -523,8 +523,8 @@
   "speaker": "",
   "max": 96,
   "jp": "　　　　　始まりの章　　　　　　　　　　　　　　　　　　　　　　　　　　　影の支配者　　　　　　",
-  "en": "",
-  "status": "todo",
+  "en": "The First Chapter\\n\\nRuler of the Shadows",
+  "status": "done",
   "notes": "Chapter 1 title card"
  },
  {
@@ -539,8 +539,8 @@
   "speaker": "",
   "max": 96,
   "jp": "　　　　　５つの民の長　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　",
-  "en": "",
-  "status": "todo",
+  "en": "Chiefs of the Five Peoples",
+  "status": "done",
   "notes": "Chapter 2 title card"
  },
  {
@@ -555,8 +555,8 @@
   "speaker": "",
   "max": 96,
   "jp": "　　　　陸を越える者たち　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　",
-  "en": "",
-  "status": "todo",
+  "en": "Those Who Cross the Land",
+  "status": "done",
   "notes": "Chapter 3 title card"
  },
  {
@@ -571,8 +571,8 @@
   "speaker": "",
   "max": 96,
   "jp": "　　　　枯れたオアシス　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　",
-  "en": "",
-  "status": "todo",
+  "en": "The Withered Oasis",
+  "status": "done",
   "notes": "Chapter 4 title card"
  },
  {
@@ -587,8 +587,8 @@
   "speaker": "",
   "max": 96,
   "jp": "　　　　　　導く者　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　",
-  "en": "",
-  "status": "todo",
+  "en": "The One Who Guides",
+  "status": "done",
   "notes": "Chapter 5 title card"
  },
  {
@@ -603,8 +603,8 @@
   "speaker": "",
   "max": 96,
   "jp": "　　メール・プラーナ　最終夜　　　　　　　　　　　　　　　　　　　　　　　時を告げる者　　　　　",
-  "en": "",
-  "status": "todo",
+  "en": "Meru Purana, the Final Night\\n\\nThe One Who Tells the Hour",
+  "status": "done",
   "notes": "Chapter 6 title card"
  },
  {
@@ -618,8 +618,8 @@
   "speaker": "",
   "max": 90,
   "jp": "こんな所にいたか…家畜の面倒もみずに何をしている。　　　　　　　　　　　　　　　　　　　　",
-  "en": "",
-  "status": "todo",
+  "en": "So this is where you were... What are you doing, leaving the herd untended?",
+  "status": "done",
   "notes": "Color-prefixed cutscene [0] (rec 0x8001BED4, clut=0x0A; preserve byte 0!)",
   "rec_addr": "0x8001BED4",
   "clut": 10
@@ -635,8 +635,8 @@
   "speaker": "",
   "max": 90,
   "jp": "あなたは自分のことしか考えない人なのね。　　　　　　　　　　キライだわ。　　　　　　　　　",
-  "en": "",
-  "status": "todo",
+  "en": "You only ever think about yourself, don't you? I can't stand you.",
+  "status": "done",
   "notes": "Color-prefixed cutscene [1] (rec 0x8001BF30, clut=0x01; preserve byte 0!)",
   "rec_addr": "0x8001BF30",
   "clut": 1
@@ -652,8 +652,8 @@
   "speaker": "",
   "max": 90,
   "jp": "…とにかく帰って娘の面倒もみてくれ。　　　　　　　　　　　　　　　　　　　　　　　　　　　",
-  "en": "",
-  "status": "todo",
+  "en": "...Just come home, and see to our daughter as well.",
+  "status": "done",
   "notes": "Color-prefixed cutscene [2] (rec 0x8001BF8C, clut=0x0A; preserve byte 0!)",
   "rec_addr": "0x8001BF8C",
   "clut": 10
@@ -669,8 +669,8 @@
   "speaker": "",
   "max": 90,
   "jp": "そんなに大事ならあなたが面倒みればいいのに。　　　　　　　　　　　　　　　　　　　　　　　",
-  "en": "",
-  "status": "todo",
+  "en": "If she matters that much to you, you could look after her yourself.",
+  "status": "done",
   "notes": "Color-prefixed cutscene [3] (rec 0x8001BFE8, clut=0x01; preserve byte 0!)",
   "rec_addr": "0x8001BFE8",
   "clut": 1
@@ -686,8 +686,8 @@
   "speaker": "",
   "max": 90,
   "jp": "まあそう言うな。また戦にでなくてはいかん。　　　　　　　　　　　　　　　　　　　　　　　　",
-  "en": "",
-  "status": "todo",
+  "en": "Now, don't be like that. I have to ride out to war again.",
+  "status": "done",
   "notes": "Color-prefixed cutscene [4] (rec 0x8001C044, clut=0x0A; preserve byte 0!)",
   "rec_addr": "0x8001C044",
   "clut": 10
@@ -703,8 +703,8 @@
   "speaker": "",
   "max": 90,
   "jp": "俺のたった一人の子だからな。　大事に世話をしないと。　　　　　　　　　　　　　　　　　　　",
-  "en": "",
-  "status": "todo",
+  "en": "She's the only child I have. She must be looked after with care.",
+  "status": "done",
   "notes": "Color-prefixed cutscene [5] (rec 0x8001C0A0, clut=0x0A; preserve byte 0!)",
   "rec_addr": "0x8001C0A0",
   "clut": 10
@@ -720,8 +720,8 @@
   "speaker": "",
   "max": 90,
   "jp": "そんなの他の側娘にやらせとけばいいじゃない。　　　　　　　　　　　　　　　　　　　　　　　",
-  "en": "",
-  "status": "todo",
+  "en": "Can't you just leave that to one of your other girls?",
+  "status": "done",
   "notes": "Color-prefixed cutscene [6] (rec 0x8001C0FC, clut=0x01; preserve byte 0!)",
   "rec_addr": "0x8001C0FC",
   "clut": 1
@@ -737,8 +737,8 @@
   "speaker": "",
   "max": 90,
   "jp": "……　一度お前にも話しておかなければと思っていたんだが、　　大事な話だ。　　　　　　　　　",
-  "en": "",
-  "status": "todo",
+  "en": "......I've been thinking I must talk to you about this. It's important.",
+  "status": "done",
   "notes": "Color-prefixed cutscene [7] (rec 0x8001C158, clut=0x0A; preserve byte 0!)",
   "rec_addr": "0x8001C158",
   "clut": 10
@@ -754,8 +754,8 @@
   "speaker": "",
   "max": 90,
   "jp": "お前は自分が他の者と違っていることに気づいているのだろうか？　　　　　　　　　　　　　　　",
-  "en": "",
-  "status": "todo",
+  "en": "Have you noticed, I wonder, that you are not like other people?",
+  "status": "done",
   "notes": "Color-prefixed cutscene [8] (rec 0x8001C1B4, clut=0x0A; preserve byte 0!)",
   "rec_addr": "0x8001C1B4",
   "clut": 10
@@ -771,8 +771,8 @@
   "speaker": "",
   "max": 90,
   "jp": "？？？　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　",
-  "en": "",
-  "status": "todo",
+  "en": "???",
+  "status": "done",
   "notes": "Color-prefixed cutscene [9] (rec 0x8001C210, clut=0x01; preserve byte 0!)",
   "rec_addr": "0x8001C210",
   "clut": 1
@@ -788,8 +788,8 @@
   "speaker": "",
   "max": 90,
   "jp": "おかしいと思わなかったか？　　そのきゃしゃな体格でそのパワーを繰り出せるのが。　　　　　　",
-  "en": "",
-  "status": "todo",
+  "en": "Didn't you find it strange? That slender body, putting out such power?",
+  "status": "done",
   "notes": "Color-prefixed cutscene [10] (rec 0x8001C26C, clut=0x0A; preserve byte 0!)",
   "rec_addr": "0x8001C26C",
   "clut": 10
@@ -805,8 +805,8 @@
   "speaker": "",
   "max": 90,
   "jp": "アディティ、よく聞けよ。俺たちは、生まれつき心の奥底にアスラを宿している。　　　　　　　　",
-  "en": "",
-  "status": "todo",
+  "en": "Listen well, Aditi. From birth, you and I have held the Asura deep in our hearts.",
+  "status": "done",
   "notes": "Color-prefixed cutscene [11] (rec 0x8001C2C8, clut=0x0A; preserve byte 0!)",
   "rec_addr": "0x8001C2C8",
   "clut": 10
@@ -822,8 +822,8 @@
   "speaker": "",
   "max": 90,
   "jp": "……　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　",
-  "en": "",
-  "status": "todo",
+  "en": "...",
+  "status": "done",
   "notes": "Color-prefixed cutscene [12] (rec 0x8001C324, clut=0x01; preserve byte 0!)",
   "rec_addr": "0x8001C324",
   "clut": 1
@@ -839,8 +839,8 @@
   "speaker": "",
   "max": 90,
   "jp": "何のためかは、…よくわからぬ。お前も俺も、心の深淵に、その力を持っている。　　　　　　　　",
-  "en": "",
-  "status": "todo",
+  "en": "What it's for... I don't really know. We both have that power, deep in our hearts.",
+  "status": "done",
   "notes": "Color-prefixed cutscene [13] (rec 0x8001C380, clut=0x0A; preserve byte 0!)",
   "rec_addr": "0x8001C380",
   "clut": 10
@@ -856,8 +856,8 @@
   "speaker": "",
   "max": 90,
   "jp": "それは遠い祖の時代から連綿と受け継がれてきた物だ。　　　　　　　　　　　　　　　　　　　　",
-  "en": "",
-  "status": "todo",
+  "en": "It has been handed down, unbroken, since the age of our distant ancestors.",
+  "status": "done",
   "notes": "Color-prefixed cutscene [14] (rec 0x8001C3DC, clut=0x0A; preserve byte 0!)",
   "rec_addr": "0x8001C3DC",
   "clut": 10
@@ -873,8 +873,8 @@
   "speaker": "",
   "max": 90,
   "jp": "そして、同じように子孫に伝えていく使命を担っているのだ。　　　　　　　　　　　　　　　　　",
-  "en": "",
-  "status": "todo",
+  "en": "And we bear the duty of passing it on to our descendants in the same way.",
+  "status": "done",
   "notes": "Color-prefixed cutscene [15] (rec 0x8001C438, clut=0x0A; preserve byte 0!)",
   "rec_addr": "0x8001C438",
   "clut": 10
@@ -890,8 +890,8 @@
   "speaker": "",
   "max": 90,
   "jp": "俺の継いだアスラは「ミトラ」という。それはすでにポーリーに移っている。　　　　　　　　　　",
-  "en": "",
-  "status": "todo",
+  "en": "The Asura I inherited is called \"Mitra.\" It has already passed to Pauli.",
+  "status": "done",
   "notes": "Color-prefixed cutscene [16] (rec 0x8001C494, clut=0x0A; preserve byte 0!)",
   "rec_addr": "0x8001C494",
   "clut": 10
@@ -907,8 +907,8 @@
   "speaker": "",
   "max": 90,
   "jp": "何いってんのか良くわからないわ　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　",
-  "en": "",
-  "status": "todo",
+  "en": "I haven't a clue what you're talking about.",
+  "status": "done",
   "notes": "Color-prefixed cutscene [17] (rec 0x8001C4F0, clut=0x01; preserve byte 0!)",
   "rec_addr": "0x8001C4F0",
   "clut": 1
@@ -924,8 +924,8 @@
   "speaker": "",
   "max": 90,
   "jp": "お前はもう一人子をもうけなくてはならぬ。そして、こんどはお前の力を継がせなくては…　　　　",
-  "en": "",
-  "status": "todo",
+  "en": "You must bear one more child. And this time, it must inherit your power...",
+  "status": "done",
   "notes": "Color-prefixed cutscene [18] (rec 0x8001C54C, clut=0x0A; preserve byte 0!)",
   "rec_addr": "0x8001C54C",
   "clut": 10
@@ -941,8 +941,8 @@
   "speaker": "",
   "max": 90,
   "jp": "？？　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　",
-  "en": "",
-  "status": "todo",
+  "en": "??",
+  "status": "done",
   "notes": "Color-prefixed cutscene [19] (rec 0x8001C5A8, clut=0x01; preserve byte 0!)",
   "rec_addr": "0x8001C5A8",
   "clut": 1
@@ -958,8 +958,8 @@
   "speaker": "",
   "max": 90,
   "jp": "今夜も相手しろってこと？　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　",
-  "en": "",
-  "status": "todo",
+  "en": "Meaning you want me in your bed again tonight?",
+  "status": "done",
   "notes": "Color-prefixed cutscene [20] (rec 0x8001C604, clut=0x01; preserve byte 0!)",
   "rec_addr": "0x8001C604",
   "clut": 1
@@ -975,8 +975,8 @@
   "speaker": "",
   "max": 90,
   "jp": "……、　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　",
-  "en": "",
-  "status": "todo",
+  "en": "...",
+  "status": "done",
   "notes": "Color-prefixed cutscene [21] (rec 0x8001C660, clut=0x0A; preserve byte 0!)",
   "rec_addr": "0x8001C660",
   "clut": 10
@@ -992,8 +992,8 @@
   "speaker": "",
   "max": 90,
   "jp": "お前の記憶にもあるはずだ。　　おそらく母から教わったであろうその名前の意味を。　　　　　　",
-  "en": "",
-  "status": "todo",
+  "en": "It must be in your memory, too. The meaning of that name, taught by your mother, no doubt.",
+  "status": "done",
   "notes": "Color-prefixed cutscene [22] (rec 0x8001C6BC, clut=0x0A; preserve byte 0!)",
   "rec_addr": "0x8001C6BC",
   "clut": 10
@@ -1009,8 +1009,8 @@
   "speaker": "",
   "max": 90,
   "jp": "アディティ、　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　",
-  "en": "",
-  "status": "todo",
+  "en": "Aditi,",
+  "status": "done",
   "notes": "Color-prefixed cutscene [23] (rec 0x8001C718, clut=0x0A; preserve byte 0!)",
   "rec_addr": "0x8001C718",
   "clut": 10
@@ -1026,8 +1026,8 @@
   "speaker": "",
   "max": 90,
   "jp": "全にして無　　　　　　　　　　星々の間を満たすもの　　　　　　　　　　　　　　　　　　　　",
-  "en": "",
-  "status": "todo",
+  "en": "All, and nothing. That which fills the space between the stars.",
+  "status": "done",
   "notes": "Color-prefixed cutscene [24] (rec 0x8001C774, clut=0x0A; preserve byte 0!)",
   "rec_addr": "0x8001C774",
   "clut": 10
@@ -1043,8 +1043,8 @@
   "speaker": "",
   "max": 90,
   "jp": "太陽の母、光、闇　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　",
-  "en": "",
-  "status": "todo",
+  "en": "Mother of the sun. Light. Darkness.",
+  "status": "done",
   "notes": "Color-prefixed cutscene [25] (rec 0x8001C7D0, clut=0x0A; preserve byte 0!)",
   "rec_addr": "0x8001C7D0",
   "clut": 10
@@ -1060,8 +1060,8 @@
   "speaker": "",
   "max": 90,
   "jp": "アディティ、虚空を継ぐ者…　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　",
-  "en": "",
-  "status": "todo",
+  "en": "Aditi, heir of the Void...",
+  "status": "done",
   "notes": "Color-prefixed cutscene [26] (rec 0x8001C82C, clut=0x0A; preserve byte 0!)",
   "rec_addr": "0x8001C82C",
   "clut": 10
@@ -1077,8 +1077,8 @@
   "speaker": "",
   "max": 90,
   "jp": "時間の全て　　　　　　　　　　過去そして、　　　　　　　　　　　　　　　　　　　　　　　　",
-  "en": "",
-  "status": "todo",
+  "en": "All of time. The past, and...",
+  "status": "done",
   "notes": "Color-prefixed cutscene [27] (rec 0x8001C888, clut=0x0A; preserve byte 0!)",
   "rec_addr": "0x8001C888",
   "clut": 10
@@ -1094,8 +1094,8 @@
   "speaker": "",
   "max": 90,
   "jp": "未来…　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　",
-  "en": "",
-  "status": "todo",
+  "en": "The future...",
+  "status": "done",
   "notes": "Color-prefixed cutscene [28] (rec 0x8001C8E4, clut=0x0A; preserve byte 0!)",
   "rec_addr": "0x8001C8E4",
   "clut": 10

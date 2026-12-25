@@ -357,6 +357,11 @@ def _load_char_names(exe: bytes, t_jp: Table) -> list[str]:
     return names
 
 
+# The ending dialogue (0x8013346C) numbers its speakers by another list. {its id: character id}, worked out from who
+# addresses whom by name in the lines themselves; Ravana (12) by elimination. Ids not here are character ids.
+ENDING_SPEAKERS = {2: 3, 6: 5, 7: 6, 8: 7, 12: 8, 13: 9, 18: 15, 19: 16, 20: 17, 24: 28, 25: 29, 26: 90, 30: 91, 31: 104}
+
+
 def _speaker_name(spk_id: int, char_names: list[str]) -> str:
     if 0 <= spk_id < len(char_names):
         return char_names[spk_id]
@@ -504,7 +509,7 @@ def extract_all(tree_dir: Path, tables: dict[str, Table] | None = None) -> dict[
             system="A", table="jp", kind="ptr",
             addr=f"0x{ptr:08X}", slot=f"0x{slot_addr:08X}",
             raw_len=raw_len, box="dialogue_16x3",
-            speaker=_speaker_name(spk_id, char_names), max_val=96,
+            speaker=_speaker_name(ENDING_SPEAKERS.get(spk_id, spk_id), char_names), max_val=96,
             jp=jp, notes=f"Battle / boss dialogue [{i}]",
             extra={"speaker_id": spk_id},
         ))

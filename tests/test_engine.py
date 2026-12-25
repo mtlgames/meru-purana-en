@@ -20,6 +20,7 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 import build as disc_build  # noqa: E402
+import dte  # noqa: E402
 import export_boxes  # noqa: E402
 import fonts  # noqa: E402
 import insert as text_insert  # noqa: E402
@@ -32,7 +33,7 @@ EXE_SIZE = 1_271_808
 
 # Allowed RAM ranges [lo, hi) that asm/engine.asm is permitted to modify
 ASM_ALLOWED_RAM: list[tuple[int, int]] = [
-    (0x80061400, 0x80061A60),  # System A VWF font data (1,632 B)
+    (0x80061400, 0x80061B58),  # System A VWF font data (1,632 B) + two-letter table (248 B)
     (0x800A16D4, 0x800A16DC),  # System A trampoline
     (0x800A18A4, 0x800A1C98),  # System A VWF renderer (0x800A182C..0x800A18A3 untouched!)
     (0x800A1D1C, 0x800A208C),  # System B dual-mode renderer
@@ -62,7 +63,7 @@ def test_asm_allowed_ranges_zero_and_ff(tmp_path: Path) -> None:
     """Assemble asm/engine.asm onto all-00 and all-FF images; assert only declared ranges change."""
     armips = text_insert.find_armips()
     vwf = tmp_path / "vwf.bin"
-    vwf.write_bytes(fonts.build_vwf_bin())
+    vwf.write_bytes(fonts.build_vwf_bin() + dte.table())
 
     allowed_offs = set()
     for lo, hi in ASM_ALLOWED_RAM:

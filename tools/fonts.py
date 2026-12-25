@@ -10,6 +10,7 @@ Provides:
 from __future__ import annotations
 
 import struct
+from collections import Counter
 from pathlib import Path
 
 # ---------------------------------------------------------------------------
@@ -2055,6 +2056,7 @@ FONT_6X12: dict[str, list[str]] = {chr(c): _make_5x10(chr(c)) for c in range(0x2
 # Strictly excludes:
 #   - (0, 0): blank space
 #   - Row 0 cols 10..19: native digits 0-9 (0x800A208C)
+#   - Row 1 and row 2 cols 0..4: A-Z, the Grama emblems drawn on badges and orbs
 #   - Row 2 cols 5..7: 3 icons [cow/demon/skull]
 #   - Rows 3..5 cols 0..15: System B 32x3 half-width 6x12 ASCII atlas (x=0..191, y=36..71)
 #   - Row 11 cols 2..3: System D "決定" (OK)
@@ -2067,7 +2069,7 @@ def _free_digraph_cells() -> list[tuple[int, int]]:
         for c in range(21):
             if r == 0 and (c == 0 or 10 <= c <= 19):
                 continue
-            if r == 2 and 5 <= c <= 7:
+            if r == 1 or r == 2 and c <= 7:
                 continue
             if 3 <= r <= 5 and c <= 15:
                 continue
@@ -2084,7 +2086,55 @@ def _free_digraph_cells() -> list[tuple[int, int]]:
 
 
 FREE_DIGRAPH_CELLS: list[tuple[int, int]] = _free_digraph_cells()
-assert len(FREE_DIGRAPH_CELLS) == 274
+assert len(FREE_DIGRAPH_CELLS) == 248
+
+
+def _digraph_chains(digraphs: list[str]) -> list[str]:
+    """Join digraphs that share a letter ("Gr" + "ra" -> "Gra"): cells are sampled at any 6 px step, so neighbours
+    can overlap by one glyph. Greedy: extend each chain while an unused digraph starts with its last letter."""
+    left = dict.fromkeys(digraphs)
+    ends = Counter(d[1] for d in left)
+    chains = []
+    while left:
+        # start where nothing leads in, so chains come out long
+        d = next((d for d in left if not ends[d[0]]), next(iter(left)))
+        chain = ""
+        while d:
+            del left[d]
+            ends[d[1]] -= 1
+            chain = chain + d[1] if chain else d
+            d = next((n for n in left if n[0] == chain[-1]), None)
+        chains.append(chain)
+    return chains
+
+
+def pack_digraphs(digraphs: list[str]) -> tuple[dict[str, tuple[int, int]], dict[tuple[int, int], str], int]:
+    """({digraph: uv}, {uv: glyph to draw}, 6 px slots still free), longest chain first into the free runs."""
+    runs: list[list[int]] = []  # [x, y, free slots]
+    for u, v in FREE_DIGRAPH_CELLS:
+        if runs and runs[-1][1] == v and runs[-1][0] + runs[-1][2] * 6 == u:
+            runs[-1][2] += 2
+        else:
+            runs.append([u, v, 2])
+    where: dict[str, tuple[int, int]] = {}
+    glyphs: dict[tuple[int, int], str] = {}
+    todo = sorted(_digraph_chains(digraphs), key=len, reverse=True)
+    while todo:
+        chain = todo.pop(0)
+        run = min((r for r in runs if r[2] >= len(chain)), key=lambda r: r[2], default=None)
+        if run is None:  # no run holds it whole: cut it, repeating the letter at the cut
+            run = max(runs, key=lambda r: r[2])
+            if run[2] < 2:
+                raise ValueError(f"System C labels need more font cells: {len(digraphs)} digraphs don't fit")
+            todo.append(chain[run[2] - 1:])
+            chain = chain[:run[2]]
+        for i, ch in enumerate(chain):
+            glyphs[run[0] + i * 6, run[1]] = ch
+            if i:
+                where[chain[i - 1:i + 1]] = (run[0] + i * 6 - 6, run[1])
+        run[0] += len(chain) * 6
+        run[2] -= len(chain)
+    return where, glyphs, sum(r[2] for r in runs)
 
 
 def _set_px4(buf: bytearray, w: int, x: int, y: int, val: int) -> None:
@@ -2141,6 +2191,7 @@ _MICRO_3X6: dict[str, list[str]] = {
     "T": ["###", ".#.", ".#.", ".#.", ".#.", "..."],
     "U": ["#.#", "#.#", "#.#", "#.#", "###", "..."],
     "W": ["#.#", "#.#", "###", "###", "#.#", "..."],
+    "Y": ["#.#", "#.#", ".#.", ".#.", ".#.", "..."],
 }
 
 
@@ -2170,14 +2221,14 @@ def _draw_micro_label(buf: bytearray, w: int, ox: int, oy: int, rw: int, text: s
 
 
 SYSTEM_D_BATTLE_COMMANDS = [
-    "ATK",    # 攻撃 (Attack)
-    "ART",    # 必殺 (Special Art)
-    "TAUNT",  # 挑発 (Taunt)
-    "LURE",   # 誘導 (Lure)
-    "WEAKN",  # 低下 (Weaken)
-    "CHEER",  # 応援 (Cheer)
-    "ADD",    # 追加 (Add)
-    "FLEE",   # 退却 (Flee)
+    "ATTACK",  # 攻撃
+    "DEADLY",  # 必殺
+    "TAUNT",   # 挑発
+    "LURE",    # 誘導
+    "WEAKEN",  # 低下
+    "CHEER",   # 応援
+    "ADD",     # 追加
+    "FLEE",    # 退却
 ]
 
 
@@ -2187,11 +2238,7 @@ def patch_font_tim(tim_bytes: bytes, digraphs: list[str]) -> tuple[bytes, dict[s
     Returns (patched_tim_bytes, digraph_to_uv_map).
     Note: '  ' always maps to (0, 0) without consuming a digraph cell.
     """
-    unique_dg = [d for d in dict.fromkeys(digraphs) if d != "  "]
-    if len(unique_dg) > len(FREE_DIGRAPH_CELLS):
-        raise ValueError(
-            f"System C needs {len(unique_dg)} unique digraphs, max {len(FREE_DIGRAPH_CELLS)}"
-        )
+    where, glyphs, _ = pack_digraphs([d for d in dict.fromkeys(digraphs) if d != "  "])
 
     out = bytearray(tim_bytes)
     clut_bnum = struct.unpack_from("<I", out, 8)[0]
@@ -2217,19 +2264,15 @@ def patch_font_tim(tim_bytes: bytes, digraphs: list[str]) -> tuple[bytes, dict[s
     _draw_micro_label(px, W, 24, 132, 24, "OK")  # 決定 (Confirm)
     for i, label in enumerate(SYSTEM_D_BATTLE_COMMANDS):
         _draw_micro_label(px, W, 36 + i * 24, 156, 24, label)
-    for i, badge in enumerate(("MGT", "INT", "CHM")):  # 武 / 知 / 魅
+    for i, badge in enumerate(("STR", "INT", "CHR")):  # 武 / 知 / 魅, as the game's own status panel has them
         _draw_micro_label(px, W, 60 + i * 12, 168, 12, badge)
 
     # 4. Allocate and render System C digraphs
-    dg_map: dict[str, tuple[int, int]] = {"  ": (0, 0)}
-    for dg, (u, v) in zip(unique_dg, FREE_DIGRAPH_CELLS):
-        assert len(dg) == 2
-        _draw_6x12_glyph(px, W, u, v, dg[0], shadow=False)
-        _draw_6x12_glyph(px, W, u + 6, v, dg[1], shadow=False)
-        dg_map[dg] = (u, v)
+    for (u, v), ch in glyphs.items():
+        _draw_6x12_glyph(px, W, u, v, ch, shadow=False)
 
     out[img_off + 12 : img_off + img_bnum] = px
-    return bytes(out), dg_map
+    return bytes(out), {"  ": (0, 0), **where}
 
 
 if __name__ == "__main__":

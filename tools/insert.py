@@ -20,7 +20,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
+import dte  # noqa: E402
 import fonts  # noqa: E402
+import wrap  # noqa: E402
 from tbl import Table  # noqa: E402
 
 RAM_BASE = 0x80010000
@@ -315,6 +317,29 @@ def _build_rdata_free_intervals(orig_exe: bytes, ptr_entries: list[dict]) -> lis
     return merged
 
 
+def _encode_slotted(e: dict, text: str) -> tuple[bytes, dict[str, int]]:
+    """Encode a pointer-table string whose {name}/{item} the game overwrites with 16 bytes; 0x1F pads are invisible.
+
+    wrap.FIXED_SLOTS lines get their names at the offsets hardcoded in the game; others at the next even offset,
+    returned as {placeholder: offset}."""
+    fixed = wrap.FIXED_SLOTS.get(e["id"], {})
+    body, at = bytearray(), {}
+    for tok in re.split(r"(\{[a-z0-9]+\})", text):
+        if not wrap.PLACE.fullmatch(tok):
+            body.extend(encode_ascii(tok))
+            continue
+        name = tok[1:-1]
+        want = fixed.get(name, len(body) + (len(body) & 1))
+        if want < len(body) or name not in wrap.slots(e):
+            raise ValueError(f"{e['id']}: {tok} can't sit at offset {want} in {text!r}")
+        body.extend(b"\x1f" * (want - len(body)))
+        at[name] = want
+        body.extend(b"\x1f" * 16)
+    if set(at) != set(wrap.slots(e)):
+        raise ValueError(f"{e['id']}: needs {sorted(wrap.slots(e))}, has {sorted(at)}: {text!r}")
+    return bytes(body), at
+
+
 def _encode_serif_record(text: str, orig_hdr: bytes, eid: str) -> tuple[bytes, bytes]:
     """Encode a 94-byte SERIF record body (90 B) + updated 3-byte hdr.
 
@@ -446,13 +471,15 @@ def insert_tree(
         if e["system"] == "C":
             c_counter += 1
         if eid in qa:
-            resolved[eid] = qa[eid]
+            resolved[eid] = wrap.lay(e, qa[eid])
         elif marker:
             resolved[eid] = make_marker_text(e, c_counter)
         else:
             en = e.get("en", "")
-            if en:
-                resolved[eid] = en
+            if e["box"].endswith("_ovl"):  # drop-shadow twins of unshaded JP punctuation: blank in English
+                resolved[eid] = " "
+            elif en or not e["jp"]:
+                resolved[eid] = wrap.lay(e, en)
             else:
                 raise ValueError(
                     f"entry {eid} has empty 'en' (run with --marker for marker build)"
@@ -501,7 +528,17 @@ def insert_tree(
             raise AssertionError(
                 f"{eid}: slot 0x{slot_addr:08X} holds 0x{got_orig:08X}, expected 0x{orig_addr:08X}"
             )
-        blob = encode_ascii(resolved[eid]) + b"\x00"
+        if wrap.slots(e) and (eid in qa or not marker):
+            body, at = _encode_slotted(e, resolved[eid])
+            if name := wrap.pair_slot(e):  # name's char offset, one halfword-aligned word before the pointer
+                wlog.put_ram(slot_addr - 4, struct.pack("<H", at[name] // 2), f"nameat:{eid}")
+        else:
+            body = encode_ascii(resolved[eid])
+        if not marker and (cap := wrap.max_bytes(e)) and len(body) > cap:
+            raise ValueError(f"{eid}: {len(body)} B > {cap} B")
+        if not wrap.slots(e):  # the game writes names into slotted strings at fixed offsets
+            body = dte.encode([body])[0]
+        blob = body + b"\x00"
         new_addr = alloc_string(blob)
         wlog.put_ram(slot_addr, struct.pack("<I", new_addr), f"ptr:{eid}")
         slot_lines.append(f"{slot_off:X} {ram_to_off(new_addr):X}")
@@ -523,9 +560,9 @@ def insert_tree(
             continue
         seen_vac.add(a)
         end = a + e["raw_len"] + 1
-        # Split around VWF font binary range (0x80061400..0x80061A60, written by armips)
+        # Split around the font and two-letter table (0x80061400..0x80061B58, written by armips)
         for p in range(a, end):
-            if p not in covered and not (VWF_RESERVE_START <= p < VWF_RESERVE_START + 0x660):
+            if p not in covered and not (VWF_RESERVE_START <= p < VWF_RESERVE_START + 0x660 + 248):
                 if extra_vacated and p == extra_vacated[-1][1]:
                     extra_vacated[-1] = (extra_vacated[-1][0], p + 1)
                 else:
@@ -714,7 +751,7 @@ def insert_tree(
     armips = find_armips()
     with tempfile.TemporaryDirectory(prefix="armips_", dir=ROOT / "work") as tmp:
         vwf_bin = Path(tmp) / "vwf_font.bin"
-        vwf_bin.write_bytes(fonts.build_vwf_bin())
+        vwf_bin.write_bytes(fonts.build_vwf_bin() + dte.table())
         cmd = [
             str(armips),
             ASM_PATH.as_posix(),

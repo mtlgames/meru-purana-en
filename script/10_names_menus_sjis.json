@@ -10,8 +10,8 @@
   "speaker": "",
   "max": 16,
   "jp": "アディティ　　　",
-  "en": "",
-  "status": "todo",
+  "en": "Aditi",
+  "status": "done",
   "notes": "Character #000 name (stride 26; preserve bytes +17..+25 stats!)",
   "char_id": 0
  },
@@ -26,8 +26,8 @@
   "speaker": "",
   "max": 16,
   "jp": "ヤシュティ　　　",
-  "en": "",
-  "status": "todo",
+  "en": "Yashti",
+  "status": "done",
   "notes": "Character #001 name (stride 26; preserve bytes +17..+25 stats!)",
   "char_id": 1
  },
@@ -42,8 +42,8 @@
   "speaker": "",
   "max": 16,
   "jp": "トーラマーナ　　",
-  "en": "",
-  "status": "todo",
+  "en": "Toramana",
+  "status": "done",
   "notes": "Character #002 name (stride 26; preserve bytes +17..+25 stats!)",
   "char_id": 2
  },
@@ -58,8 +58,8 @@
   "speaker": "",
   "max": 16,
   "jp": "ナヴァス　　　　",
-  "en": "",
-  "status": "todo",
+  "en": "Navas",
+  "status": "done",
   "notes": "Character #003 name (stride 26; preserve bytes +17..+25 stats!)",
   "char_id": 3
  },
@@ -74,8 +74,8 @@
   "speaker": "",
   "max": 16,
   "jp": "メルクリティ　　",
-  "en": "",
-  "status": "todo",
+  "en": "Mercuriti",
+  "status": "done",
   "notes": "Character #004 name (stride 26; preserve bytes +17..+25 stats!)",
   "char_id": 4
  },
@@ -90,8 +90,8 @@
   "speaker": "",
   "max": 16,
   "jp": "プルーラヴァス　",
-  "en": "",
-  "status": "todo",
+  "en": "Pururavas",
+  "status": "done",
   "notes": "Character #005 name (stride 26; preserve bytes +17..+25 stats!)",
   "char_id": 5
  },
@@ -106,8 +106,8 @@
   "speaker": "",
   "max": 16,
   "jp": "ムーシャクティ　",
-  "en": "",
-  "status": "todo",
+  "en": "Mushakti",
+  "status": "done",
   "notes": "Character #006 name (stride 26; preserve bytes +17..+25 stats!)",
   "char_id": 6
  },
@@ -122,8 +122,8 @@
   "speaker": "",
   "max": 16,
   "jp": "サンダラ　　　　",
-  "en": "",
-  "status": "todo",
+  "en": "Sandara",
+  "status": "done",
   "notes": "Character #007 name (stride 26; preserve bytes +17..+25 stats!)",
   "char_id": 7
  },
@@ -138,8 +138,8 @@
   "speaker": "",
   "max": 16,
   "jp": "ラーヴァナ　　　",
-  "en": "",
-  "status": "todo",
+  "en": "Ravana",
+  "status": "done",
   "notes": "Character #008 name (stride 26; preserve bytes +17..+25 stats!)",
   "char_id": 8
  },
@@ -154,8 +154,8 @@
   "speaker": "",
   "max": 16,
   "jp": "ヴァラヤー　　　",
-  "en": "",
-  "status": "todo",
+  "en": "Varaya",
+  "status": "done",
   "notes": "Character #009 name (stride 26; preserve bytes +17..+25 stats!)",
   "char_id": 9
  },
@@ -170,8 +170,8 @@
   "speaker": "",
   "max": 16,
   "jp": "スーリー　　　　",
-  "en": "",
-  "status": "todo",
+  "en": "Suri",
+  "status": "done",
   "notes": "Character #010 name (stride 26; preserve bytes +17..+25 stats!)",
   "char_id": 10
  },
@@ -186,8 +186,8 @@
   "speaker": "",
   "max": 16,
   "jp": "カルパス　　　　",
-  "en": "",
-  "status": "todo",
+  "en": "Kalpas",
+  "status": "done",
   "notes": "Character #011 name (stride 26; preserve bytes +17..+25 stats!)",
   "char_id": 11
  },
@@ -202,8 +202,8 @@
   "speaker": "",
   "max": 16,
   "jp": "サトラー　　　　",
-  "en": "",
-  "status": "todo",
+  "en": "Satra",
+  "status": "done",
   "notes": "Character #012 name (stride 26; preserve bytes +17..+25 stats!)",
   "char_id": 12
  },
@@ -218,8 +218,8 @@
   "speaker": "",
   "max": 16,
   "jp": "ポーリー　　　　",
-  "en": "",
-  "status": "todo",
+  "en": "Pauli",
+  "status": "done",
   "notes": "Character #013 name (stride 26; preserve bytes +17..+25 stats!)",
   "char_id": 13
  },
@@ -234,8 +234,8 @@
   "speaker": "",
   "max": 16,
   "jp": "ヴァルシャ　　　",
-  "en": "",
-  "status": "todo",
+  "en": "Varsha",
+  "status": "done",
   "notes": "Character #014 name (stride 26; preserve bytes +17..+25 stats!)",
   "char_id": 14
  },
@@ -250,8 +250,8 @@
   "speaker": "",
   "max": 16,
   "jp": "チャーラナパルカ",
-  "en": "",
-  "status": "todo",
+  "en": "Charanapalka",
+  "status": "done",
   "notes": "Character #015 name (stride 26; preserve bytes +17..+25 stats!)",
   "char_id": 15
  },
@@ -266,8 +266,8 @@
   "speaker": "",
   "max": 16,
   "jp": "ルル　　　　　　",
-  "en": "",
-  "status": "todo",
+  "en": "Lulu",
+  "status": "done",
   "notes": "Character #016 name (stride 26; preserve bytes +17..+25 stats!)",
   "char_id": 16
  },
@@ -282,8 +282,8 @@
   "speaker": "",
   "max": 16,
   "jp": "パクティ　　　　",
-  "en": "",
-  "status": "todo",
+  "en": "Pakti",
+  "status": "done",
   "notes": "Character #017 name (stride 26; preserve bytes +17..+25 stats!)",
   "char_id": 17
  },
@@ -298,8 +298,8 @@
   "speaker": "",
   "max": 16,
   "jp": "トライモネス　　",
-  "en": "",
-  "status": "todo",
+  "en": "Traimones",
+  "status": "done",
   "notes": "Character #018 name (stride 26; preserve bytes +17..+25 stats!)",
   "char_id": 18
  },
@@ -314,8 +314,8 @@
   "speaker": "",
   "max": 16,
   "jp": "アオルナス　　　",
-  "en": "",
-  "status": "todo",
+  "en": "Aornas",
+  "status": "done",
   "notes": "Character #019 name (stride 26; preserve bytes +17..+25 stats!)",
   "char_id": 19
  },
@@ -330,8 +330,8 @@
   "speaker": "",
   "max": 16,
   "jp": "オーリアン　　　",
-  "en": "",
-  "status": "todo",
+  "en": "Aurian",
+  "status": "done",
   "notes": "Character #020 name (stride 26; preserve bytes +17..+25 stats!)",
   "char_id": 20
  },
@@ -346,8 +346,8 @@
   "speaker": "",
   "max": 16,
   "jp": "サパティ　　　　",
-  "en": "",
-  "status": "todo",
+  "en": "Sapati",
+  "status": "done",
   "notes": "Character #021 name (stride 26; preserve bytes +17..+25 stats!)",
   "char_id": 21
  },
@@ -362,8 +362,8 @@
   "speaker": "",
   "max": 16,
   "jp": "パールナ　　　　",
-  "en": "",
-  "status": "todo",
+  "en": "Parna",
+  "status": "done",
   "notes": "Character #022 name (stride 26; preserve bytes +17..+25 stats!)",
   "char_id": 22
  },
@@ -378,8 +378,8 @@
   "speaker": "",
   "max": 16,
   "jp": "ガルシャースプ　",
-  "en": "",
-  "status": "todo",
+  "en": "Garshasp",
+  "status": "done",
   "notes": "Character #023 name (stride 26; preserve bytes +17..+25 stats!)",
   "char_id": 23
  },
@@ -394,8 +394,8 @@
   "speaker": "",
   "max": 16,
   "jp": "アシュリーブーカ",
-  "en": "",
-  "status": "todo",
+  "en": "Ashribuka",
+  "status": "done",
   "notes": "Character #024 name (stride 26; preserve bytes +17..+25 stats!)",
   "char_id": 24
  },
@@ -410,8 +410,8 @@
   "speaker": "",
   "max": 16,
   "jp": "ノーラ・パル　　",
-  "en": "",
-  "status": "todo",
+  "en": "Nora Pal",
+  "status": "done",
   "notes": "Character #025 name (stride 26; preserve bytes +17..+25 stats!)",
   "char_id": 25
  },
@@ -426,8 +426,8 @@
   "speaker": "",
   "max": 16,
   "jp": "ラダン　　　　　",
-  "en": "",
-  "status": "todo",
+  "en": "Radan",
+  "status": "done",
   "notes": "Character #026 name (stride 26; preserve bytes +17..+25 stats!)",
   "char_id": 26
  },
@@ -442,8 +442,8 @@
   "speaker": "",
   "max": 16,
   "jp": "ガルド　　　　　",
-  "en": "",
-  "status": "todo",
+  "en": "Gald",
+  "status": "done",
   "notes": "Character #027 name (stride 26; preserve bytes +17..+25 stats!)",
   "char_id": 27
  },
@@ -458,8 +458,8 @@
   "speaker": "",
   "max": 16,
   "jp": "アンジュ　　　　",
-  "en": "",
-  "status": "todo",
+  "en": "Anju",
+  "status": "done",
   "notes": "Character #028 name (stride 26; preserve bytes +17..+25 stats!)",
   "char_id": 28
  },
@@ -474,8 +474,8 @@
   "speaker": "",
   "max": 16,
   "jp": "ラングル　　　　",
-  "en": "",
-  "status": "todo",
+  "en": "Rangle",
+  "status": "done",
   "notes": "Character #029 name (stride 26; preserve bytes +17..+25 stats!)",
   "char_id": 29
  },
@@ -490,8 +490,8 @@
   "speaker": "",
   "max": 16,
   "jp": "カーグリーヴァ　",
-  "en": "",
-  "status": "todo",
+  "en": "Kagriva",
+  "status": "done",
   "notes": "Character #030 name (stride 26; preserve bytes +17..+25 stats!)",
   "char_id": 30
  },
@@ -506,8 +506,8 @@
   "speaker": "",
   "max": 16,
   "jp": "ラスタード　　　",
-  "en": "",
-  "status": "todo",
+  "en": "Rastad",
+  "status": "done",
   "notes": "Character #031 name (stride 26; preserve bytes +17..+25 stats!)",
   "char_id": 31
  },
@@ -522,8 +522,8 @@
   "speaker": "",
   "max": 16,
   "jp": "ガティノー　　　",
-  "en": "",
-  "status": "todo",
+  "en": "Gatineau",
+  "status": "done",
   "notes": "Character #032 name (stride 26; preserve bytes +17..+25 stats!)",
   "char_id": 32
  },
@@ -538,8 +538,8 @@
   "speaker": "",
   "max": 16,
   "jp": "リベルタート　　",
-  "en": "",
-  "status": "todo",
+  "en": "Libertat",
+  "status": "done",
   "notes": "Character #033 name (stride 26; preserve bytes +17..+25 stats!)",
   "char_id": 33
  },
@@ -554,8 +554,8 @@
   "speaker": "",
   "max": 16,
   "jp": "サイファン　　　",
-  "en": "",
-  "status": "todo",
+  "en": "Saifan",
+  "status": "done",
   "notes": "Character #034 name (stride 26; preserve bytes +17..+25 stats!)",
   "char_id": 34
  },
@@ -570,8 +570,8 @@
   "speaker": "",
   "max": 16,
   "jp": "プルミー　　　　",
-  "en": "",
-  "status": "todo",
+  "en": "Plumy",
+  "status": "done",
   "notes": "Character #035 name (stride 26; preserve bytes +17..+25 stats!)",
   "char_id": 35
  },
@@ -586,8 +586,8 @@
   "speaker": "",
   "max": 16,
   "jp": "レンシー　　　　",
-  "en": "",
-  "status": "todo",
+  "en": "Lency",
+  "status": "done",
   "notes": "Character #036 name (stride 26; preserve bytes +17..+25 stats!)",
   "char_id": 36
  },
@@ -602,8 +602,8 @@
   "speaker": "",
   "max": 16,
   "jp": "タクシャトラス　",
-  "en": "",
-  "status": "todo",
+  "en": "Takshatras",
+  "status": "done",
   "notes": "Character #037 name (stride 26; preserve bytes +17..+25 stats!)",
   "char_id": 37
  },
@@ -618,8 +618,8 @@
   "speaker": "",
   "max": 16,
   "jp": "プラフラーダ　　",
-  "en": "",
-  "status": "todo",
+  "en": "Prahlada",
+  "status": "done",
   "notes": "Character #038 name (stride 26; preserve bytes +17..+25 stats!)",
   "char_id": 38
  },
@@ -634,8 +634,8 @@
   "speaker": "",
   "max": 16,
   "jp": "ルルジャー　　　",
-  "en": "",
-  "status": "todo",
+  "en": "Lulujar",
+  "status": "done",
   "notes": "Character #039 name (stride 26; preserve bytes +17..+25 stats!)",
   "char_id": 39
  },
@@ -650,8 +650,8 @@
   "speaker": "",
   "max": 16,
   "jp": "コパイオン　　　",
-  "en": "",
-  "status": "todo",
+  "en": "Copaion",
+  "status": "done",
   "notes": "Character #040 name (stride 26; preserve bytes +17..+25 stats!)",
   "char_id": 40
  },
@@ -666,8 +666,8 @@
   "speaker": "",
   "max": 16,
   "jp": "カルタロス　　　",
-  "en": "",
-  "status": "todo",
+  "en": "Kartalos",
+  "status": "done",
   "notes": "Character #041 name (stride 26; preserve bytes +17..+25 stats!)",
   "char_id": 41
  },
@@ -682,8 +682,8 @@
   "speaker": "",
   "max": 16,
   "jp": "マリーシャンゴ　",
-  "en": "",
-  "status": "todo",
+  "en": "Marishango",
+  "status": "done",
   "notes": "Character #042 name (stride 26; preserve bytes +17..+25 stats!)",
   "char_id": 42
  },
@@ -698,8 +698,8 @@
   "speaker": "",
   "max": 16,
   "jp": "サラスナート　　",
-  "en": "",
-  "status": "todo",
+  "en": "Sarasnat",
+  "status": "done",
   "notes": "Character #043 name (stride 26; preserve bytes +17..+25 stats!)",
   "char_id": 43
  },
@@ -714,8 +714,8 @@
   "speaker": "",
   "max": 16,
   "jp": "コシャロット　　",
-  "en": "",
-  "status": "todo",
+  "en": "Kosharot",
+  "status": "done",
   "notes": "Character #044 name (stride 26; preserve bytes +17..+25 stats!)",
   "char_id": 44
  },
@@ -730,8 +730,8 @@
   "speaker": "",
   "max": 16,
   "jp": "アムラーサティ　",
-  "en": "",
-  "status": "todo",
+  "en": "Amrasati",
+  "status": "done",
   "notes": "Character #045 name (stride 26; preserve bytes +17..+25 stats!)",
   "char_id": 45
  },
@@ -746,8 +746,8 @@
   "speaker": "",
   "max": 16,
   "jp": "アルスラン　　　",
-  "en": "",
-  "status": "todo",
+  "en": "Arslan",
+  "status": "done",
   "notes": "Character #046 name (stride 26; preserve bytes +17..+25 stats!)",
   "char_id": 46
  },
@@ -762,8 +762,8 @@
   "speaker": "",
   "max": 16,
   "jp": "パルウィガート　",
-  "en": "",
-  "status": "todo",
+  "en": "Parwigat",
+  "status": "done",
   "notes": "Character #047 name (stride 26; preserve bytes +17..+25 stats!)",
   "char_id": 47
  },
@@ -778,8 +778,8 @@
   "speaker": "",
   "max": 16,
   "jp": "ファンガラ　　　",
-  "en": "",
-  "status": "todo",
+  "en": "Fangara",
+  "status": "done",
   "notes": "Character #048 name (stride 26; preserve bytes +17..+25 stats!)",
   "char_id": 48
  },
@@ -794,8 +794,8 @@
   "speaker": "",
   "max": 16,
   "jp": "レピター　　　　",
-  "en": "",
-  "status": "todo",
+  "en": "Lepita",
+  "status": "done",
   "notes": "Character #049 name (stride 26; preserve bytes +17..+25 stats!)",
   "char_id": 49
  },
@@ -810,8 +810,8 @@
   "speaker": "",
   "max": 16,
   "jp": "ニルト　　　　　",
-  "en": "",
-  "status": "todo",
+  "en": "Nilt",
+  "status": "done",
   "notes": "Character #050 name (stride 26; preserve bytes +17..+25 stats!)",
   "char_id": 50
  },
@@ -826,8 +826,8 @@
   "speaker": "",
   "max": 16,
   "jp": "レクサー　　　　",
-  "en": "",
-  "status": "todo",
+  "en": "Lexer",
+  "status": "done",
   "notes": "Character #051 name (stride 26; preserve bytes +17..+25 stats!)",
   "char_id": 51
  },
@@ -842,8 +842,8 @@
   "speaker": "",
   "max": 16,
   "jp": "カイ　　　　　　",
-  "en": "",
-  "status": "todo",
+  "en": "Kai",
+  "status": "done",
   "notes": "Character #052 name (stride 26; preserve bytes +17..+25 stats!)",
   "char_id": 52
  },
@@ -858,8 +858,8 @@
   "speaker": "",
   "max": 16,
   "jp": "カンタラーラ　　",
-  "en": "",
-  "status": "todo",
+  "en": "Kantarara",
+  "status": "done",
   "notes": "Character #053 name (stride 26; preserve bytes +17..+25 stats!)",
   "char_id": 53
  },
@@ -874,8 +874,8 @@
   "speaker": "",
   "max": 16,
   "jp": "カーラ・クル　　",
-  "en": "",
-  "status": "todo",
+  "en": "Kara Kul",
+  "status": "done",
   "notes": "Character #054 name (stride 26; preserve bytes +17..+25 stats!)",
   "char_id": 54
  },
@@ -890,8 +890,8 @@
   "speaker": "",
   "max": 16,
   "jp": "シュクラー　　　",
-  "en": "",
-  "status": "todo",
+  "en": "Shukra",
+  "status": "done",
   "notes": "Character #055 name (stride 26; preserve bytes +17..+25 stats!)",
   "char_id": 55
  },
@@ -906,8 +906,8 @@
   "speaker": "",
   "max": 16,
   "jp": "ミーナ　　　　　",
-  "en": "",
-  "status": "todo",
+  "en": "Mina",
+  "status": "done",
   "notes": "Character #056 name (stride 26; preserve bytes +17..+25 stats!)",
   "char_id": 56
  },
@@ -922,8 +922,8 @@
   "speaker": "",
   "max": 16,
   "jp": "ラーシ　　　　　",
-  "en": "",
-  "status": "todo",
+  "en": "Rashi",
+  "status": "done",
   "notes": "Character #057 name (stride 26; preserve bytes +17..+25 stats!)",
   "char_id": 57
  },
@@ -938,8 +938,8 @@
   "speaker": "",
   "max": 16,
   "jp": "カルカ　　　　　",
-  "en": "",
-  "status": "todo",
+  "en": "Karka",
+  "status": "done",
   "notes": "Character #058 name (stride 26; preserve bytes +17..+25 stats!)",
   "char_id": 58
  },
@@ -954,8 +954,8 @@
   "speaker": "",
   "max": 16,
   "jp": "シュリンガ　　　",
-  "en": "",
-  "status": "todo",
+  "en": "Shringa",
+  "status": "done",
   "notes": "Character #059 name (stride 26; preserve bytes +17..+25 stats!)",
   "char_id": 59
  },
@@ -970,8 +970,8 @@
   "speaker": "",
   "max": 16,
   "jp": "シュータラ　　　",
-  "en": "",
-  "status": "todo",
+  "en": "Shutara",
+  "status": "done",
   "notes": "Character #060 name (stride 26; preserve bytes +17..+25 stats!)",
   "char_id": 60
  },
@@ -986,8 +986,8 @@
   "speaker": "",
   "max": 16,
   "jp": "ラディマール　　",
-  "en": "",
-  "status": "todo",
+  "en": "Radimar",
+  "status": "done",
   "notes": "Character #061 name (stride 26; preserve bytes +17..+25 stats!)",
   "char_id": 61
  },
@@ -1002,8 +1002,8 @@
   "speaker": "",
   "max": 16,
   "jp": "ソートラス　　　",
-  "en": "",
-  "status": "todo",
+  "en": "Sotras",
+  "status": "done",
   "notes": "Character #062 name (stride 26; preserve bytes +17..+25 stats!)",
   "char_id": 62
  },
@@ -1018,8 +1018,8 @@
   "speaker": "",
   "max": 16,
   "jp": "ドーラククル　　",
-  "en": "",
-  "status": "todo",
+  "en": "Dorakkul",
+  "status": "done",
   "notes": "Character #063 name (stride 26; preserve bytes +17..+25 stats!)",
   "char_id": 63
  },
@@ -1034,8 +1034,8 @@
   "speaker": "",
   "max": 16,
   "jp": "シュータルマーフ",
-  "en": "",
-  "status": "todo",
+  "en": "Shutarmarf",
+  "status": "done",
   "notes": "Character #064 name (stride 26; preserve bytes +17..+25 stats!)",
   "char_id": 64
  },
@@ -1050,8 +1050,8 @@
   "speaker": "",
   "max": 16,
   "jp": "ヒューイ　　　　",
-  "en": "",
-  "status": "todo",
+  "en": "Huey",
+  "status": "done",
   "notes": "Character #065 name (stride 26; preserve bytes +17..+25 stats!)",
   "char_id": 65
  },
@@ -1066,8 +1066,8 @@
   "speaker": "",
   "max": 16,
   "jp": "ヘーマカンダ　　",
-  "en": "",
-  "status": "todo",
+  "en": "Hemakanda",
+  "status": "done",
   "notes": "Character #066 name (stride 26; preserve bytes +17..+25 stats!)",
   "char_id": 66
  },
@@ -1082,8 +1082,8 @@
   "speaker": "",
   "max": 16,
   "jp": "カーラナミルカ　",
-  "en": "",
-  "status": "todo",
+  "en": "Karanamilka",
+  "status": "done",
   "notes": "Character #067 name (stride 26; preserve bytes +17..+25 stats!)",
   "char_id": 67
  },
@@ -1098,8 +1098,8 @@
   "speaker": "",
   "max": 16,
   "jp": "ヴァイナトラス　",
-  "en": "",
-  "status": "todo",
+  "en": "Vainatras",
+  "status": "done",
   "notes": "Character #068 name (stride 26; preserve bytes +17..+25 stats!)",
   "char_id": 68
  },
@@ -1114,8 +1114,8 @@
   "speaker": "",
   "max": 16,
   "jp": "ヒランカシャ　　",
-  "en": "",
-  "status": "todo",
+  "en": "Hirankasha",
+  "status": "done",
   "notes": "Character #069 name (stride 26; preserve bytes +17..+25 stats!)",
   "char_id": 69
  },
@@ -1130,8 +1130,8 @@
   "speaker": "",
   "max": 16,
   "jp": "キルミーラ　　　",
-  "en": "",
-  "status": "todo",
+  "en": "Kirmira",
+  "status": "done",
   "notes": "Character #070 name (stride 26; preserve bytes +17..+25 stats!)",
   "char_id": 70
  },
@@ -1146,8 +1146,8 @@
   "speaker": "",
   "max": 16,
   "jp": "タラス　　　　　",
-  "en": "",
-  "status": "todo",
+  "en": "Talas",
+  "status": "done",
   "notes": "Character #071 name (stride 26; preserve bytes +17..+25 stats!)",
   "char_id": 71
  },
@@ -1162,8 +1162,8 @@
   "speaker": "",
   "max": 16,
   "jp": "ローダー　　　　",
-  "en": "",
-  "status": "todo",
+  "en": "Rhodar",
+  "status": "done",
   "notes": "Character #072 name (stride 26; preserve bytes +17..+25 stats!)",
   "char_id": 72
  },
@@ -1178,8 +1178,8 @@
   "speaker": "",
   "max": 16,
   "jp": "ターラミルト　　",
-  "en": "",
-  "status": "todo",
+  "en": "Taramilt",
+  "status": "done",
   "notes": "Character #073 name (stride 26; preserve bytes +17..+25 stats!)",
   "char_id": 73
  },
@@ -1194,8 +1194,8 @@
   "speaker": "",
   "max": 16,
   "jp": "ローハミルト　　",
-  "en": "",
-  "status": "todo",
+  "en": "Rohamilt",
+  "status": "done",
   "notes": "Character #074 name (stride 26; preserve bytes +17..+25 stats!)",
   "char_id": 74
  },
@@ -1210,8 +1210,8 @@
   "speaker": "",
   "max": 16,
   "jp": "マフニートーラ　",
-  "en": "",
-  "status": "todo",
+  "en": "Mafnitora",
+  "status": "done",
   "notes": "Character #075 name (stride 26; preserve bytes +17..+25 stats!)",
   "char_id": 75
  },
@@ -1226,8 +1226,8 @@
   "speaker": "",
   "max": 16,
   "jp": "プルヤトラス　　",
-  "en": "",
-  "status": "todo",
+  "en": "Pulyatras",
+  "status": "done",
   "notes": "Character #076 name (stride 26; preserve bytes +17..+25 stats!)",
   "char_id": 76
  },
@@ -1242,8 +1242,8 @@
   "speaker": "",
   "max": 16,
   "jp": "ルディメルト　　",
-  "en": "",
-  "status": "todo",
+  "en": "Rudimelt",
+  "status": "done",
   "notes": "Character #077 name (stride 26; preserve bytes +17..+25 stats!)",
   "char_id": 77
  },
@@ -1258,8 +1258,8 @@
   "speaker": "",
   "max": 16,
   "jp": "リドラー　　　　",
-  "en": "",
-  "status": "todo",
+  "en": "Riddler",
+  "status": "done",
   "notes": "Character #078 name (stride 26; preserve bytes +17..+25 stats!)",
   "char_id": 78
  },
@@ -1274,8 +1274,8 @@
   "speaker": "",
   "max": 16,
   "jp": "トーララパス　　",
-  "en": "",
-  "status": "todo",
+  "en": "Toralapas",
+  "status": "done",
   "notes": "Character #079 name (stride 26; preserve bytes +17..+25 stats!)",
   "char_id": 79
  },
@@ -1290,8 +1290,8 @@
   "speaker": "",
   "max": 16,
   "jp": "パドマー　　　　",
-  "en": "",
-  "status": "todo",
+  "en": "Padma",
+  "status": "done",
   "notes": "Character #080 name (stride 26; preserve bytes +17..+25 stats!)",
   "char_id": 80
  },
@@ -1306,8 +1306,8 @@
   "speaker": "",
   "max": 16,
   "jp": "カルカミルパ　　",
-  "en": "",
-  "status": "todo",
+  "en": "Karkamilpa",
+  "status": "done",
   "notes": "Character #081 name (stride 26; preserve bytes +17..+25 stats!)",
   "char_id": 81
  },
@@ -1322,8 +1322,8 @@
   "speaker": "",
   "max": 16,
   "jp": "コー・ルーパ　　",
-  "en": "",
-  "status": "todo",
+  "en": "Ko Rupa",
+  "status": "done",
   "notes": "Character #082 name (stride 26; preserve bytes +17..+25 stats!)",
   "char_id": 82
  },
@@ -1338,8 +1338,8 @@
   "speaker": "",
   "max": 16,
   "jp": "シャクラ　　　　",
-  "en": "",
-  "status": "todo",
+  "en": "Shakra",
+  "status": "done",
   "notes": "Character #083 name (stride 26; preserve bytes +17..+25 stats!)",
   "char_id": 83
  },
@@ -1354,8 +1354,8 @@
   "speaker": "",
   "max": 16,
   "jp": "クシャトラ　　　",
-  "en": "",
-  "status": "todo",
+  "en": "Kshatra",
+  "status": "done",
   "notes": "Character #084 name (stride 26; preserve bytes +17..+25 stats!)",
   "char_id": 84
  },
@@ -1370,8 +1370,8 @@
   "speaker": "",
   "max": 16,
   "jp": "スティンガー　　",
-  "en": "",
-  "status": "todo",
+  "en": "Stinger",
+  "status": "done",
   "notes": "Character #085 name (stride 26; preserve bytes +17..+25 stats!)",
   "char_id": 85
  },
@@ -1386,8 +1386,8 @@
   "speaker": "",
   "max": 16,
   "jp": "サンタルマーフ　",
-  "en": "",
-  "status": "todo",
+  "en": "Santalmarf",
+  "status": "done",
   "notes": "Character #086 name (stride 26; preserve bytes +17..+25 stats!)",
   "char_id": 86
  },
@@ -1402,8 +1402,8 @@
   "speaker": "",
   "max": 16,
   "jp": "タクティカ　　　",
-  "en": "",
-  "status": "todo",
+  "en": "Tactica",
+  "status": "done",
   "notes": "Character #087 name (stride 26; preserve bytes +17..+25 stats!)",
   "char_id": 87
  },
@@ -1418,8 +1418,8 @@
   "speaker": "",
   "max": 16,
   "jp": "マルコー　　　　",
-  "en": "",
-  "status": "todo",
+  "en": "Marco",
+  "status": "done",
   "notes": "Character #088 name (stride 26; preserve bytes +17..+25 stats!)",
   "char_id": 88
  },
@@ -1434,8 +1434,8 @@
   "speaker": "",
   "max": 16,
   "jp": "アナンダラ　　　",
-  "en": "",
-  "status": "todo",
+  "en": "Anandara",
+  "status": "done",
   "notes": "Character #089 name (stride 26; preserve bytes +17..+25 stats!)",
   "char_id": 89
  },
@@ -1450,8 +1450,8 @@
   "speaker": "",
   "max": 16,
   "jp": "フラワーマ　　　",
-  "en": "",
-  "status": "todo",
+  "en": "Frawarma",
+  "status": "done",
   "notes": "Character #090 name (stride 26; preserve bytes +17..+25 stats!)",
   "char_id": 90
  },
@@ -1466,8 +1466,8 @@
   "speaker": "",
   "max": 16,
   "jp": "フォース　　　　",
-  "en": "",
-  "status": "todo",
+  "en": "Force",
+  "status": "done",
   "notes": "Character #091 name (stride 26; preserve bytes +17..+25 stats!)",
   "char_id": 91
  },
@@ -1482,8 +1482,8 @@
   "speaker": "",
   "max": 16,
   "jp": "アンドラ　　　　",
-  "en": "",
-  "status": "todo",
+  "en": "Andra",
+  "status": "done",
   "notes": "Character #092 name (stride 26; preserve bytes +17..+25 stats!)",
   "char_id": 92
  },
@@ -1498,8 +1498,8 @@
   "speaker": "",
   "max": 16,
   "jp": "クバン　　　　　",
-  "en": "",
-  "status": "todo",
+  "en": "Kuban",
+  "status": "done",
   "notes": "Character #093 name (stride 26; preserve bytes +17..+25 stats!)",
   "char_id": 93
  },
@@ -1514,8 +1514,8 @@
   "speaker": "",
   "max": 16,
   "jp": "シャムラー　　　",
-  "en": "",
-  "status": "todo",
+  "en": "Shamra",
+  "status": "done",
   "notes": "Character #094 name (stride 26; preserve bytes +17..+25 stats!)",
   "char_id": 94
  },
@@ -1530,8 +1530,8 @@
   "speaker": "",
   "max": 16,
   "jp": "エレクトラ　　　",
-  "en": "",
-  "status": "todo",
+  "en": "Electra",
+  "status": "done",
   "notes": "Character #095 name (stride 26; preserve bytes +17..+25 stats!)",
   "char_id": 95
  },
@@ -1546,8 +1546,8 @@
   "speaker": "",
   "max": 16,
   "jp": "アルマート　　　",
-  "en": "",
-  "status": "todo",
+  "en": "Almart",
+  "status": "done",
   "notes": "Character #096 name (stride 26; preserve bytes +17..+25 stats!)",
   "char_id": 96
  },
@@ -1562,8 +1562,8 @@
   "speaker": "",
   "max": 16,
   "jp": "クルリスタン　　",
-  "en": "",
-  "status": "todo",
+  "en": "Kurlistan",
+  "status": "done",
   "notes": "Character #097 name (stride 26; preserve bytes +17..+25 stats!)",
   "char_id": 97
  },
@@ -1578,8 +1578,8 @@
   "speaker": "",
   "max": 16,
   "jp": "プリムタイ　　　",
-  "en": "",
-  "status": "todo",
+  "en": "Primtai",
+  "status": "done",
   "notes": "Character #098 name (stride 26; preserve bytes +17..+25 stats!)",
   "char_id": 98
  },
@@ -1594,8 +1594,8 @@
   "speaker": "",
   "max": 16,
   "jp": "セミレーシェ　　",
-  "en": "",
-  "status": "todo",
+  "en": "Semireche",
+  "status": "done",
   "notes": "Character #099 name (stride 26; preserve bytes +17..+25 stats!)",
   "char_id": 99
  },
@@ -1610,8 +1610,8 @@
   "speaker": "",
   "max": 16,
   "jp": "サウミヤ　　　　",
-  "en": "",
-  "status": "todo",
+  "en": "Saumya",
+  "status": "done",
   "notes": "Character #100 name (stride 26; preserve bytes +17..+25 stats!)",
   "char_id": 100
  },
@@ -1626,8 +1626,8 @@
   "speaker": "",
   "max": 16,
   "jp": "テルミタイ　　　",
-  "en": "",
-  "status": "todo",
+  "en": "Telmitai",
+  "status": "done",
   "notes": "Character #101 name (stride 26; preserve bytes +17..+25 stats!)",
   "char_id": 101
  },
@@ -1642,8 +1642,8 @@
   "speaker": "",
   "max": 16,
   "jp": "バジーナ　　　　",
-  "en": "",
-  "status": "todo",
+  "en": "Bazina",
+  "status": "done",
   "notes": "Character #102 name (stride 26; preserve bytes +17..+25 stats!)",
   "char_id": 102
  },
@@ -1658,8 +1658,8 @@
   "speaker": "",
   "max": 16,
   "jp": "グラコン　　　　",
-  "en": "",
-  "status": "todo",
+  "en": "Gracon",
+  "status": "done",
   "notes": "Character #103 name (stride 26; preserve bytes +17..+25 stats!)",
   "char_id": 103
  },
@@ -1674,8 +1674,8 @@
   "speaker": "",
   "max": 16,
   "jp": "ドルヴァ　　　　",
-  "en": "",
-  "status": "todo",
+  "en": "Dhruva",
+  "status": "done",
   "notes": "Character #104 name (stride 26; preserve bytes +17..+25 stats!)",
   "char_id": 104
  },
@@ -1690,8 +1690,8 @@
   "speaker": "",
   "max": 16,
   "jp": "サプタルシ　　　",
-  "en": "",
-  "status": "todo",
+  "en": "Saptarshi",
+  "status": "done",
   "notes": "Character #105 name (stride 26; preserve bytes +17..+25 stats!)",
   "char_id": 105
  },
@@ -1706,8 +1706,8 @@
   "speaker": "",
   "max": 16,
   "jp": "ナクシュトラ　　",
-  "en": "",
-  "status": "todo",
+  "en": "Nakshatra",
+  "status": "done",
   "notes": "Character #106 name (stride 26; preserve bytes +17..+25 stats!)",
   "char_id": 106
  },
@@ -1722,8 +1722,8 @@
   "speaker": "",
   "max": 16,
   "jp": "メーシャ　　　　",
-  "en": "",
-  "status": "todo",
+  "en": "Mesha",
+  "status": "done",
   "notes": "Character #107 name (stride 26; preserve bytes +17..+25 stats!)",
   "char_id": 107
  },
@@ -1738,8 +1738,8 @@
   "speaker": "",
   "max": 16,
   "jp": "紫炎玉の指輪　　",
-  "en": "",
-  "status": "todo",
+  "en": "Flame Gem Ring",
+  "status": "done",
   "notes": "Item #00 Shift-JIS name (stride 18; preserve byte +17 flag!)",
   "item_id": 0
  },
@@ -1754,8 +1754,8 @@
   "speaker": "",
   "max": 16,
   "jp": "ルドラの飾り板　",
-  "en": "",
-  "status": "todo",
+  "en": "Rudra's Plaque",
+  "status": "done",
   "notes": "Item #01 Shift-JIS name (stride 18; preserve byte +17 flag!)",
   "item_id": 1
  },
@@ -1770,8 +1770,8 @@
   "speaker": "",
   "max": 16,
   "jp": "藍玉の腕飾り　　",
-  "en": "",
-  "status": "todo",
+  "en": "Aquamarine Cuff",
+  "status": "done",
   "notes": "Item #02 Shift-JIS name (stride 18; preserve byte +17 flag!)",
   "item_id": 2
  },
@@ -1786,8 +1786,8 @@
   "speaker": "",
   "max": 16,
   "jp": "孔雀貝の鎧　　　",
-  "en": "",
-  "status": "todo",
+  "en": "Peacock Armor",
+  "status": "done",
   "notes": "Item #03 Shift-JIS name (stride 18; preserve byte +17 flag!)",
   "item_id": 3
  },
@@ -1802,8 +1802,8 @@
   "speaker": "",
   "max": 16,
   "jp": "インドラの矢　　",
-  "en": "",
-  "status": "todo",
+  "en": "Indra's Arrow",
+  "status": "done",
   "notes": "Item #04 Shift-JIS name (stride 18; preserve byte +17 flag!)",
   "item_id": 4
  },
@@ -1818,8 +1818,8 @@
   "speaker": "",
   "max": 16,
   "jp": "ソーマの枝　　　",
-  "en": "",
-  "status": "todo",
+  "en": "Soma Branch",
+  "status": "done",
   "notes": "Item #05 Shift-JIS name (stride 18; preserve byte +17 flag!)",
   "item_id": 5
  },
@@ -1834,8 +1834,8 @@
   "speaker": "",
   "max": 16,
   "jp": "ムーンティアラ　",
-  "en": "",
-  "status": "todo",
+  "en": "Moon Tiara",
+  "status": "done",
   "notes": "Item #06 Shift-JIS name (stride 18; preserve byte +17 flag!)",
   "item_id": 6
  },
@@ -1850,8 +1850,8 @@
   "speaker": "",
   "max": 16,
   "jp": "記憶の石　　　　",
-  "en": "",
-  "status": "todo",
+  "en": "Memory Stone",
+  "status": "done",
   "notes": "Item #07 Shift-JIS name (stride 18; preserve byte +17 flag!)",
   "item_id": 7
  },
@@ -1866,8 +1866,8 @@
   "speaker": "",
   "max": 16,
   "jp": "伝承のプレート　",
-  "en": "",
-  "status": "todo",
+  "en": "Plate of Lore",
+  "status": "done",
   "notes": "Item #08 Shift-JIS name (stride 18; preserve byte +17 flag!)",
   "item_id": 8
  },
@@ -1882,8 +1882,8 @@
   "speaker": "",
   "max": 16,
   "jp": "虹色のディスク　",
-  "en": "",
-  "status": "todo",
+  "en": "Rainbow Disc",
+  "status": "done",
   "notes": "Item #09 Shift-JIS name (stride 18; preserve byte +17 flag!)",
   "item_id": 9
  },
@@ -1898,8 +1898,8 @@
   "speaker": "",
   "max": 16,
   "jp": "目玉のピアス　　",
-  "en": "",
-  "status": "todo",
+  "en": "Eyeball Earring",
+  "status": "done",
   "notes": "Item #10 Shift-JIS name (stride 18; preserve byte +17 flag!)",
   "item_id": 10
  },
@@ -1914,8 +1914,8 @@
   "speaker": "",
   "max": 16,
   "jp": "王族金貨の指輪　",
-  "en": "",
-  "status": "todo",
+  "en": "Royal Coin Ring",
+  "status": "done",
   "notes": "Item #11 Shift-JIS name (stride 18; preserve byte +17 flag!)",
   "item_id": 11
  },
@@ -1930,8 +1930,8 @@
   "speaker": "",
   "max": 16,
   "jp": "月長石の飾り玉　",
-  "en": "",
-  "status": "todo",
+  "en": "Moonstone Orb",
+  "status": "done",
   "notes": "Item #12 Shift-JIS name (stride 18; preserve byte +17 flag!)",
   "item_id": 12
  },
@@ -1946,8 +1946,8 @@
   "speaker": "",
   "max": 16,
   "jp": "日輪のクシ　　　",
-  "en": "",
-  "status": "todo",
+  "en": "Sunwheel Comb",
+  "status": "done",
   "notes": "Item #13 Shift-JIS name (stride 18; preserve byte +17 flag!)",
   "item_id": 13
  },
@@ -1962,8 +1962,8 @@
   "speaker": "",
   "max": 16,
   "jp": "翠玉金属　　　　",
-  "en": "",
-  "status": "todo",
+  "en": "Emerald Metal",
+  "status": "done",
   "notes": "Item #14 Shift-JIS name (stride 18; preserve byte +17 flag!)",
   "item_id": 14
  },
@@ -1978,8 +1978,8 @@
   "speaker": "",
   "max": 16,
   "jp": "ヒツジ　　　　　",
-  "en": "",
-  "status": "todo",
+  "en": "Sheep",
+  "status": "done",
   "notes": "Item #15 Shift-JIS name (stride 18; preserve byte +17 flag!)",
   "item_id": 15
  },
@@ -1994,8 +1994,8 @@
   "speaker": "",
   "max": 16,
   "jp": "うま　　　　　　",
-  "en": "",
-  "status": "todo",
+  "en": "Horse",
+  "status": "done",
   "notes": "Item #16 Shift-JIS name (stride 18; preserve byte +17 flag!)",
   "item_id": 16
  },
@@ -2010,8 +2010,8 @@
   "speaker": "",
   "max": 16,
   "jp": "さいくもの　　　",
-  "en": "",
-  "status": "todo",
+  "en": "Craftwork",
+  "status": "done",
   "notes": "Item #17 Shift-JIS name (stride 18; preserve byte +17 flag!)",
   "item_id": 17
  },
@@ -2026,8 +2026,8 @@
   "speaker": "",
   "max": 16,
   "jp": "わかもの　　　　",
-  "en": "",
-  "status": "todo",
+  "en": "Young Man",
+  "status": "done",
   "notes": "Item #18 Shift-JIS name (stride 18; preserve byte +17 flag!)",
   "item_id": 18
  },
@@ -2042,8 +2042,8 @@
   "speaker": "",
   "max": 16,
   "jp": "むすめ　　　　　",
-  "en": "",
-  "status": "todo",
+  "en": "Young Woman",
+  "status": "done",
   "notes": "Item #19 Shift-JIS name (stride 18; preserve byte +17 flag!)",
   "item_id": 19
  },
@@ -2058,8 +2058,8 @@
   "speaker": "",
   "max": 8,
   "jp": "グラーマ",
-  "en": "",
-  "status": "todo",
+  "en": "Grama",
+  "status": "done",
   "notes": "Party header: Grama"
  },
  {
@@ -2073,8 +2073,8 @@
   "speaker": "",
   "max": 8,
   "jp": "メンバー",
-  "en": "",
-  "status": "todo",
+  "en": "Members",
+  "status": "done",
   "notes": "Party header: Member"
  },
  {
@@ -2088,8 +2088,8 @@
   "speaker": "",
   "max": 8,
   "jp": "カラー　",
-  "en": "",
-  "status": "todo",
+  "en": "Color",
+  "status": "done",
   "notes": "Party header: Color"
  },
  {
@@ -2103,8 +2103,8 @@
   "speaker": "",
   "max": 16,
   "jp": "キャスト　　　　",
-  "en": "",
-  "status": "todo",
+  "en": "Cast",
+  "status": "done",
   "notes": "Ending cast roll header (キャスト; ref at 0x800E9B44)"
  },
  {
@@ -2118,8 +2118,8 @@
   "speaker": "",
   "max": 6,
   "jp": "セーブ",
-  "en": "",
-  "status": "todo",
+  "en": "Save",
+  "status": "done",
   "notes": "Memory menu: Save (セーブ)"
  },
  {
@@ -2133,8 +2133,8 @@
   "speaker": "",
   "max": 6,
   "jp": "ロード",
-  "en": "",
-  "status": "todo",
+  "en": "Load",
+  "status": "done",
   "notes": "Memory menu: Load (ロード)"
  },
  {
@@ -2148,8 +2148,8 @@
   "speaker": "",
   "max": 16,
   "jp": "なし　　　　　　",
-  "en": "",
-  "status": "todo",
+  "en": "None",
+  "status": "done",
   "notes": "Empty item/slot label: None (なし)"
  },
  {
@@ -2163,8 +2163,8 @@
   "speaker": "",
   "max": 28,
   "jp": "ＵＳＥ　　　　ＣＯＭＭＡＮＤ",
-  "en": "",
-  "status": "todo",
+  "en": "USE           COMMAND",
+  "status": "done",
   "notes": "Battle effect banner [0] (fullwidth English; keep or convert cleanly)"
  },
  {
@@ -2178,8 +2178,8 @@
   "speaker": "",
   "max": 28,
   "jp": "ＰＯＷＥＲ　　ＤＯＷＮ　　　",
-  "en": "",
-  "status": "todo",
+  "en": "POWER         DOWN",
+  "status": "done",
   "notes": "Battle effect banner [1] (fullwidth English; keep or convert cleanly)"
  },
  {
@@ -2193,8 +2193,8 @@
   "speaker": "",
   "max": 28,
   "jp": "ＴＡＲＧＥＴ　ＣＨＡＮＧＥ　",
-  "en": "",
-  "status": "todo",
+  "en": "TARGET        CHANGE",
+  "status": "done",
   "notes": "Battle effect banner [2] (fullwidth English; keep or convert cleanly)"
  },
  {
@@ -2208,8 +2208,8 @@
   "speaker": "",
   "max": 28,
   "jp": "ＲＥＣＯＶＥＲ　　　　　　　",
-  "en": "",
-  "status": "todo",
+  "en": "RECOVER",
+  "status": "done",
   "notes": "Battle effect banner [3] (fullwidth English; keep or convert cleanly)"
  },
  {
@@ -2223,8 +2223,8 @@
   "speaker": "",
   "max": 42,
   "jp": "　ＨＩＴ　　　ＣＯＭＢＯ！　　　ＰＴＳ　　",
-  "en": "",
-  "status": "todo",
+  "en": " HIT          COMBO!            PTS",
+  "status": "done",
   "notes": "Battle bonus PTS banner [0] (fullwidth English; dynamic numbers in blanks)"
  },
  {
@@ -2238,8 +2238,8 @@
   "speaker": "",
   "max": 42,
   "jp": "　ＴＲＩＣＫ　ＬＩＮＫＥＤ！　　ＰＴＳ　　",
-  "en": "",
-  "status": "todo",
+  "en": " TRICK        LINKED!           PTS",
+  "status": "done",
   "notes": "Battle bonus PTS banner [1] (fullwidth English; dynamic numbers in blanks)"
  },
  {
@@ -2253,8 +2253,8 @@
   "speaker": "",
   "max": 42,
   "jp": "ＣＯＵＮＴＥＲＡＴＴＡＣＫ！　　ＰＴＳ　　",
-  "en": "",
-  "status": "todo",
+  "en": "COUNTER       ATTACK!           PTS",
+  "status": "done",
   "notes": "Battle bonus PTS banner [2] (fullwidth English; dynamic numbers in blanks)"
  },
  {
@@ -2268,8 +2268,8 @@
   "speaker": "",
   "max": 42,
   "jp": "ＣＯＵＮＴＥＲＦＩＮＩＳＨ！　　ＰＴＳ　　",
-  "en": "",
-  "status": "todo",
+  "en": "COUNTER       FINISH!           PTS",
+  "status": "done",
   "notes": "Battle bonus PTS banner [3] (fullwidth English; dynamic numbers in blanks)"
  },
  {
@@ -2283,8 +2283,8 @@
   "speaker": "",
   "max": 42,
   "jp": "ＳＰＥＣＩＡＬＦＩＮＩＳＨ！　　ＰＴＳ　　",
-  "en": "",
-  "status": "todo",
+  "en": "SPECIAL       FINISH!           PTS",
+  "status": "done",
   "notes": "Battle bonus PTS banner [4] (fullwidth English; dynamic numbers in blanks)"
  },
  {
@@ -2298,8 +2298,8 @@
   "speaker": "",
   "max": 14,
   "jp": "コンティニュー",
-  "en": "",
-  "status": "todo",
+  "en": "Continue",
+  "status": "done",
   "notes": "Title mode menu [0]: Continue"
  },
  {
@@ -2313,8 +2313,8 @@
   "speaker": "",
   "max": 14,
   "jp": "スタート　　　",
-  "en": "",
-  "status": "todo",
+  "en": "Start",
+  "status": "done",
   "notes": "Title mode menu [1]: Start"
  },
  {
@@ -2328,8 +2328,8 @@
   "speaker": "",
   "max": 14,
   "jp": "ノーシナリオ　",
-  "en": "",
-  "status": "todo",
+  "en": "No Scenario",
+  "status": "done",
   "notes": "Title mode menu [2]: No Scenario"
  },
  {
@@ -2343,8 +2343,8 @@
   "speaker": "",
   "max": 18,
   "jp": "：ＣＰＵ　　　　　",
-  "en": "",
-  "status": "todo",
+  "en": ": CPU",
+  "status": "done",
   "notes": "Controller label [0]"
  },
  {
@@ -2358,8 +2358,8 @@
   "speaker": "",
   "max": 18,
   "jp": "：コントローラ１　",
-  "en": "",
-  "status": "todo",
+  "en": ": Controller 1",
+  "status": "done",
   "notes": "Controller label [1]"
  },
  {
@@ -2373,8 +2373,8 @@
   "speaker": "",
   "max": 18,
   "jp": "：コントローラ２　",
-  "en": "",
-  "status": "todo",
+  "en": ": Controller 2",
+  "status": "done",
   "notes": "Controller label [2]"
  },
  {
@@ -2388,8 +2388,8 @@
   "speaker": "",
   "max": 18,
   "jp": "：コントローラ１Ａ",
-  "en": "",
-  "status": "todo",
+  "en": ": Controller 1A",
+  "status": "done",
   "notes": "Controller label [3]"
  },
  {
@@ -2403,8 +2403,8 @@
   "speaker": "",
   "max": 18,
   "jp": "：コントローラ１Ｂ",
-  "en": "",
-  "status": "todo",
+  "en": ": Controller 1B",
+  "status": "done",
   "notes": "Controller label [4]"
  },
  {
@@ -2418,8 +2418,8 @@
   "speaker": "",
   "max": 18,
   "jp": "：コントローラ１Ｃ",
-  "en": "",
-  "status": "todo",
+  "en": ": Controller 1C",
+  "status": "done",
   "notes": "Controller label [5]"
  },
  {
@@ -2433,8 +2433,8 @@
   "speaker": "",
   "max": 18,
   "jp": "：コントローラ１Ｄ",
-  "en": "",
-  "status": "todo",
+  "en": ": Controller 1D",
+  "status": "done",
   "notes": "Controller label [6]"
  },
  {
@@ -2448,8 +2448,8 @@
   "speaker": "",
   "max": 18,
   "jp": "：コントローラ２Ａ",
-  "en": "",
-  "status": "todo",
+  "en": ": Controller 2A",
+  "status": "done",
   "notes": "Controller label [7]"
  },
  {
@@ -2463,8 +2463,8 @@
   "speaker": "",
   "max": 18,
   "jp": "：コントローラ２Ｂ",
-  "en": "",
-  "status": "todo",
+  "en": ": Controller 2B",
+  "status": "done",
   "notes": "Controller label [8]"
  },
  {
@@ -2478,8 +2478,8 @@
   "speaker": "",
   "max": 18,
   "jp": "：コントローラ２Ｃ",
-  "en": "",
-  "status": "todo",
+  "en": ": Controller 2C",
+  "status": "done",
   "notes": "Controller label [9]"
  },
  {
@@ -2493,8 +2493,8 @@
   "speaker": "",
   "max": 18,
   "jp": "：コントローラ２Ｄ",
-  "en": "",
-  "status": "todo",
+  "en": ": Controller 2D",
+  "status": "done",
   "notes": "Controller label [10]"
  },
  {
@@ -2673,8 +2673,8 @@
   "speaker": "",
   "max": 10,
   "jp": "シナリオ１",
-  "en": "",
-  "status": "todo",
+  "en": "Scenario 1",
+  "status": "done",
   "notes": "Scenario select label [1]"
  },
  {
@@ -2688,8 +2688,8 @@
   "speaker": "",
   "max": 10,
   "jp": "シナリオ２",
-  "en": "",
-  "status": "todo",
+  "en": "Scenario 2",
+  "status": "done",
   "notes": "Scenario select label [2]"
  },
  {
@@ -2703,8 +2703,8 @@
   "speaker": "",
   "max": 10,
   "jp": "シナリオ３",
-  "en": "",
-  "status": "todo",
+  "en": "Scenario 3",
+  "status": "done",
   "notes": "Scenario select label [3]"
  },
  {
@@ -2718,8 +2718,8 @@
   "speaker": "",
   "max": 10,
   "jp": "シナリオ４",
-  "en": "",
-  "status": "todo",
+  "en": "Scenario 4",
+  "status": "done",
   "notes": "Scenario select label [4]"
  },
  {
@@ -2733,8 +2733,8 @@
   "speaker": "",
   "max": 10,
   "jp": "シナリオ５",
-  "en": "",
-  "status": "todo",
+  "en": "Scenario 5",
+  "status": "done",
   "notes": "Scenario select label [5]"
  },
  {
@@ -2748,8 +2748,8 @@
   "speaker": "",
   "max": 10,
   "jp": "シナリオ６",
-  "en": "",
-  "status": "todo",
+  "en": "Scenario 6",
+  "status": "done",
   "notes": "Scenario select label [6]"
  },
  {

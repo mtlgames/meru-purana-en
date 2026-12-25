@@ -11,8 +11,8 @@
   "speaker": "",
   "max": 90,
   "jp": "援軍を攻撃するやつがいるか！　あんなのにだまされるようでは同士討ちになってしまうわ。",
-  "en": "",
-  "status": "todo",
+  "en": "Who attacks their own reinforcements!? Fall for a trick like that and we'll be killing each other.",
+  "status": "done",
   "notes": "Friendly-fire ally complaint [0]"
  },
  {
@@ -27,8 +27,8 @@
   "speaker": "",
   "max": 90,
   "jp": "よく考えて指揮をとれよ。　　　味方を攻撃した時点で戦は負けだぞ。",
-  "en": "",
-  "status": "todo",
+  "en": "Think hard before you give orders. The moment you attacked an ally, this battle was lost.",
+  "status": "done",
   "notes": "Friendly-fire ally complaint [1]"
  },
  {
@@ -43,8 +43,8 @@
   "speaker": "",
   "max": 90,
   "jp": "よほど甘えてきたようだな。　　敵の策にはまってるようでは信頼できん。",
-  "en": "",
-  "status": "todo",
+  "en": "You've gone awfully soft, I see. I can't trust someone who falls for the enemy's schemes.",
+  "status": "done",
   "notes": "Friendly-fire ally complaint [2]"
  },
  {
@@ -59,8 +59,8 @@
   "speaker": "",
   "max": 90,
   "jp": "これはいけない！　　　　　　　敵の計略にかかるような者と一緒にいるわけには…",
-  "en": "",
-  "status": "todo",
+  "en": "This won't do! I can't stay with someone who falls for the enemy's tricks...",
+  "status": "done",
   "notes": "Friendly-fire ally complaint [3]"
  },
  {
@@ -75,8 +75,8 @@
   "speaker": "",
   "max": 90,
   "jp": "危ない危ない。　　　　　　　　ここでやられてたらと考えるとひやひやする。",
-  "en": "",
-  "status": "todo",
+  "en": "Whew, that was close. I shudder to think what if I'd been taken out here.",
+  "status": "done",
   "notes": "Friendly-fire ally complaint [4]"
  },
  {
@@ -91,8 +91,8 @@
   "speaker": "",
   "max": 90,
   "jp": "敵の方が一枚上手のようだ。　　ここはひとまず帰らせてもらう。",
-  "en": "",
-  "status": "todo",
+  "en": "The enemy seems to be one step ahead. I'll be heading home for now.",
+  "status": "done",
   "notes": "Friendly-fire ally complaint [5]"
  },
  {
@@ -107,8 +107,8 @@
   "speaker": "",
   "max": 90,
   "jp": "恐ろしいのは強い敵よりも弱い味方だ。　今日はこの辺でカンベンさせてもらう。",
-  "en": "",
-  "status": "todo",
+  "en": "A weak ally is scarier than a strong enemy. I'm calling it a day.",
+  "status": "done",
   "notes": "Friendly-fire ally complaint [6]"
  },
  {
@@ -123,8 +123,8 @@
   "speaker": "",
   "max": 90,
   "jp": "プローヒタにはよく注意することですな。　援軍を狙うように画策する事もできるのだから…",
-  "en": "",
-  "status": "todo",
+  "en": "Do beware of the Purohita. They can even scheme to have you strike your reinforcements...",
+  "status": "done",
   "notes": "Friendly-fire ally complaint [7]"
  },
  {
@@ -139,8 +139,8 @@
   "speaker": "",
   "max": 90,
   "jp": "誘導の訓練を受けたものなら、　その恐ろしさを身を持って知っているはずなのに…",
-  "en": "",
-  "status": "todo",
+  "en": "Anyone trained in luring ought to know firsthand how frightening it is...",
+  "status": "done",
   "notes": "Friendly-fire ally complaint [8]"
  },
  {
@@ -155,8 +155,8 @@
   "speaker": "",
   "max": 90,
   "jp": "いったいわね！　　　　　　　　どっち狙ってんのよ！　　　　　このスカポン！",
-  "en": "",
-  "status": "todo",
+  "en": "Ow, that hurts! Who do you think you're aiming at!? You numbskull!",
+  "status": "done",
   "notes": "Friendly-fire ally complaint [9]"
  },
  {
@@ -171,8 +171,8 @@
   "speaker": "",
   "max": 90,
   "jp": "アンタ相手を間違えてるんじゃないの？　　　　　　　　　　　　ムカつくから帰るわ。",
-  "en": "",
-  "status": "todo",
+  "en": "Haven't you got the wrong target? You tick me off, so I'm going home.",
+  "status": "done",
   "notes": "Friendly-fire ally complaint [10]"
  },
  {
@@ -187,8 +187,8 @@
   "speaker": "",
   "max": 90,
   "jp": "せっかく来てやったのに何よ！　あなたがその気ならこっちにも考えがあるわ。",
-  "en": "",
-  "status": "todo",
+  "en": "And after I came all this way! If that's how you want it, I've got ideas of my own.",
+  "status": "done",
   "notes": "Friendly-fire ally complaint [11]"
  },
  {
@@ -203,8 +203,8 @@
   "speaker": "",
   "max": 90,
   "jp": "あの人私を狙ったわ！　　　　　これじゃ味方にやられてしまうじゃないの…",
-  "en": "",
-  "status": "todo",
+  "en": "That one aimed at me! At this rate it's my own side that'll do me in...",
+  "status": "done",
   "notes": "Friendly-fire ally complaint [12]"
  },
  {
@@ -219,8 +219,8 @@
   "speaker": "",
   "max": 90,
   "jp": "助けに来て味方にやられるなんてばかばかしいわ。　　　　　　　もう帰ります。",
-  "en": "",
-  "status": "todo",
+  "en": "Coming to help, only to be hit by my allies? How ridiculous. I'm going home now.",
+  "status": "done",
   "notes": "Friendly-fire ally complaint [13]"
  },
  {
@@ -235,8 +235,8 @@
   "speaker": "",
   "max": 90,
   "jp": "あなた達は勝手にやって。　　　終わったら少し頭を冷やす事ね。",
-  "en": "",
-  "status": "todo",
+  "en": "You people can do as you please. When it's over, go cool your heads a little.",
+  "status": "done",
   "notes": "Friendly-fire ally complaint [14]"
  },
  {
@@ -251,8 +251,8 @@
   "speaker": "",
   "max": 90,
   "jp": "相手は私じゃないでしょ！　　　こんなのが続いたらやられちゃうじゃないの！",
-  "en": "",
-  "status": "todo",
+  "en": "I'm not your opponent! Keep this up and I'll be the one who gets beaten!",
+  "status": "done",
   "notes": "Friendly-fire ally complaint [15]"
  },
  {
@@ -267,8 +267,8 @@
   "speaker": "",
   "max": 90,
   "jp": "悪いけどお先に失礼させてもらうわ！　何も私を狙うことないじゃないのよ。",
-  "en": "",
-  "status": "todo",
+  "en": "Sorry, but I'm leaving first! You didn't have to go and aim at me, you know.",
+  "status": "done",
   "notes": "Friendly-fire ally complaint [16]"
  },
  {
@@ -283,8 +283,8 @@
   "speaker": "",
   "max": 90,
   "jp": "ダメじゃないのよ。　　　　　　敵はあっちなんだから間違えないでよ。",
-  "en": "",
-  "status": "todo",
+  "en": "Oh, that's no good. The enemy's over there, so don't get it wrong.",
+  "status": "done",
   "notes": "Friendly-fire ally complaint [17]"
  },
  {
@@ -299,8 +299,8 @@
   "speaker": "メーシャ",
   "max": 90,
   "jp": "さあゲームを始めましょう。　　モードを選択してね！",
-  "en": "",
-  "status": "todo",
+  "en": "Now, let's start the game. Choose a mode!",
+  "status": "done",
   "notes": "Title / setup / memory card prompt [18]"
  },
  {
@@ -315,8 +315,8 @@
   "speaker": "メーシャ",
   "max": 90,
   "jp": "何人でプレイする？　　　　　　みんなでプレイすると　　　　　全然違う楽しみかたがあるからネ",
-  "en": "",
-  "status": "todo",
+  "en": "How many are playing? With everyone together it's a whole different kind of fun!",
+  "status": "done",
   "notes": "Title / setup / memory card prompt [19]"
  },
  {
@@ -331,8 +331,8 @@
   "speaker": "メーシャ",
   "max": 90,
   "jp": "操作方法を決めましょう。　　　↑↓パーティー選択　　　　　　←→操作変更　○□終了　です。",
-  "en": "",
-  "status": "todo",
+  "en": "Let's set the controls.\\nUp/Down: party  Left/Right: change\\nCircle or Square: done",
+  "status": "done",
   "notes": "Title / setup / memory card prompt [20]"
  },
  {
@@ -347,8 +347,8 @@
   "speaker": "メーシャ",
   "max": 90,
   "jp": "最終決定です。　　　　　　　　今までの入力に　　　　　　　　問題は無いよね。",
-  "en": "",
-  "status": "todo",
+  "en": "Last check. Is everything you've entered so far all right?",
+  "status": "done",
   "notes": "Title / setup / memory card prompt [21]"
  },
  {
@@ -363,8 +363,8 @@
   "speaker": "メーシャ",
   "max": 90,
   "jp": "どのシナリオから始めようか？　これはウラ技だから　　　　　　他の人には内緒だよ♪",
-  "en": "",
-  "status": "todo",
+  "en": "Which scenario shall we start from? This is a secret trick, so don't tell anyone else.",
+  "status": "done",
   "notes": "Title / setup / memory card prompt [22]"
  },
  {
@@ -379,8 +379,8 @@
   "speaker": "メーシャ",
   "max": 90,
   "jp": "メモリーカードが壊れています！",
-  "en": "",
-  "status": "todo",
+  "en": "The Memory Card is damaged!",
+  "status": "done",
   "notes": "Title / setup / memory card prompt [23]"
  },
  {
@@ -395,8 +395,8 @@
   "speaker": "メーシャ",
   "max": 90,
   "jp": "メモリーカードが入ってないよ。",
-  "en": "",
-  "status": "todo",
+  "en": "There's no Memory Card inserted.",
+  "status": "done",
   "notes": "Title / setup / memory card prompt [24]"
  },
  {
@@ -411,8 +411,8 @@
   "speaker": "メーシャ",
   "max": 90,
   "jp": "新しいメモリーカードです。　　データはありません。",
-  "en": "",
-  "status": "todo",
+  "en": "This is a new Memory Card. There is no data on it.",
+  "status": "done",
   "notes": "Title / setup / memory card prompt [25]"
  },
  {
@@ -427,8 +427,8 @@
   "speaker": "メーシャ",
   "max": 90,
   "jp": "ロードは成功したよ。　　　　　がんばって！",
-  "en": "",
-  "status": "todo",
+  "en": "The game has loaded. Good luck!",
+  "status": "done",
   "notes": "Title / setup / memory card prompt [26]"
  },
  {
@@ -443,8 +443,8 @@
   "speaker": "メーシャ",
   "max": 90,
   "jp": "データが無ければ　　　　　　　ロードできないの！",
-  "en": "",
-  "status": "todo",
+  "en": "I can't load if there's no data!",
+  "status": "done",
   "notes": "Title / setup / memory card prompt [27]"
  },
  {
@@ -458,8 +458,8 @@
   "speaker": "メーシャ",
   "max": 90,
   "jp": "案内役のメーシャです。　　　　いまディスクを読んでるから　　ちょっと待っててね。　　　　　",
-  "en": "",
-  "status": "todo",
+  "en": "I'm Mesha, your guide. I'm reading the disc now, so wait just a moment, okay?",
+  "status": "done",
   "notes": "Disc loading message (direct ref at 0x800D2EEC)",
   "code_refs": [
    "0x800D2EEC"
@@ -476,8 +476,8 @@
   "speaker": "メーシャ",
   "max": 90,
   "jp": "　　　　　　♪♪♪　　　　　　　サウンドをお楽しみください　　　　　　　♪♪♪　　　　　　",
-  "en": "",
-  "status": "todo",
+  "en": "Please enjoy the music.",
+  "status": "done",
   "notes": "Sound test / CD player message (direct ref at 0x8011BA30; speaker 0x6B = Mesha)",
   "code_refs": [
    "0x8011BA30"

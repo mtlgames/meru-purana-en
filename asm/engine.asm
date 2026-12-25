@@ -3,6 +3,7 @@
 ;
 ; Memory map (PS-X EXE load 0x80010000 at file offset 0x800 => base 0x8000F800):
 ;   0x80061400..0x80061A5F : System A VWF font data (96B widths + 1536B 1bpp bitmaps)
+;   0x80061A60..0x80061B57 : two-letter codes 0x83..0xFE (tools/dte.py)
 ;   0x800A16D4..0x800A16DB : System A entry trampoline -> sysa_vwf_render
 ;   0x800A18A4..0x800A1C97 : System A VWF 4bpp row renderer (replaces Krom2RawAdd expander;
 ;                            leaves 0x800A182C..0x800A18A3 CLUT uploader untouched!)
@@ -16,6 +17,7 @@
 
 VWF_WIDTHS  equ (0x80061400)
 VWF_BITMAPS equ (0x80061460)
+DTE_PAIRS   equ (0x80061A60)
 LOAD_IMAGE  equ (0x8010084C)
 DRAW_SYNC   equ (0x80100624)
 FONT_CLUTS  equ (0x80124032)
@@ -88,8 +90,15 @@ sysa_vwf_render:
     nop
 
     move    $s0, $zero              ; cur_x = 0
+    move    $t9, $zero              ; no second letter pending
 
 @@char_loop:
+    beqz    $t9, @@fetch
+    move    $t0, $t9
+    j       @@have_ascii
+    move    $t9, $zero
+
+@@fetch:
     lbu     $t0, 0($s2)
     nop
     beqz    $t0, @@row_upload       ; NUL: keep $s2 on NUL so later rows stay blank
@@ -144,6 +153,20 @@ sysa_vwf_render:
     ori     $t0, $zero, 0x3F        ; '?'
 
 @@chk_ascii:
+    ; 0x83..0xFE: one byte for two letters (tools/dte.py); the second waits in $t9
+    sltiu   $v0, $t0, 0x83
+    bnez    $v0, @@plain
+    addiu   $t1, $t0, -0x83
+    sll     $t1, $t1, 1
+    lui     $at, (DTE_PAIRS >> 16)
+    ori     $at, $at, (DTE_PAIRS & 0xFFFF)
+    addu    $at, $at, $t1
+    lbu     $t0, 0($at)
+    lbu     $t9, 1($at)
+    j       @@have_ascii
+    nop
+
+@@plain:
     sltiu   $v0, $t0, 0x20
     bnez    $v0, @@char_loop
     nop

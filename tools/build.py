@@ -211,6 +211,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--out", type=Path, default=DEFAULT_OUT, help="output directory (default: build/)")
     ap.add_argument("--identity", action="store_true", help="unpack and repack with no edits")
     ap.add_argument("--marker", action="store_true", help="build Phase 5 [id] marker image")
+    ap.add_argument("--partial", action="store_true", help="the translation so far, markers for the rest")
     ap.add_argument("--qa", action="append", default=[], metavar="ID=TEXT", help="override single entry text")
     ap.add_argument("--keep-work", type=Path, default=None, help="keep unpacked tree/layout here for debugging")
     args = ap.parse_args(argv)
@@ -221,9 +222,15 @@ def main(argv: list[str] | None = None) -> int:
         if not sep:
             sys.exit(f"bad --qa {item!r}, expected ID=TEXT")
         qa[k] = v
+    if args.partial:
+        import insert  # noqa: E402
+
+        args.marker = True
+        qa = {e["id"]: e["en"] for _, es in insert.load_all_scripts() for e in es if e.get("en")} | qa
 
     patch_fn = None
     if not args.identity:
+        import gfx  # noqa: E402
         import insert as text_insert  # noqa: E402
 
         writes_path = Path(args.out).resolve() / "writes.txt"
@@ -242,6 +249,7 @@ def main(argv: list[str] | None = None) -> int:
                 f"(rdata {stats['rdata_used']:,}/{stats['rdata_total']:,} B, "
                 f"digraphs {stats['digraphs']}/{stats['digraph_max']})"
             )
+            print(f"redrew {len(gfx.patch_tree(tree_dir))} graphics files")
 
         patch_fn = _patch
 

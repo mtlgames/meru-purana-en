@@ -34,16 +34,15 @@ SYSA_LIMITS: dict[str, tuple[int, int]] = {
     "banner_6x2": (96, 2),
 }
 
-# Widest placeholder expansion for pixel linting (longest character name = 16 chars ~ 96px)
-_WIDEST_NAME = "W" * 12  # ~96px worst-case proportional name
+
+def _widest_name(banks: list[tuple[str, list[dict]]]) -> str:
+    """The widest character or item name the game can write into a line."""
+    names = [e.get("en", "") for _, es in banks for e in es if e["kind"] in ("char_name", "item_name")]
+    return max(names, key=fonts.vwf_line_px)
 
 
-def _expand_for_measure(text: str) -> str:
-    s = text.replace("{no}", "No. 527: ")
-    s = s.replace("{c1}", _WIDEST_NAME).replace("{c2}", _WIDEST_NAME)
-    for i in range(3):
-        s = s.replace(f"{{name{i}}}", _WIDEST_NAME)
-    return s
+def _expand_for_measure(text: str, name: str) -> str:
+    return text_insert.wrap.PLACE.sub(name, text.replace("{no}", "No. 527: "))
 
 
 def export_tsv(out_path: Path, *, marker: bool = False, script_dir: Path = SCRIPT_DIR) -> tuple[int, list[str]]:
@@ -51,6 +50,7 @@ def export_tsv(out_path: Path, *, marker: bool = False, script_dir: Path = SCRIP
     banks = text_insert.load_all_scripts(script_dir)
     rows: list[str] = []
     vwf_errs: list[str] = []
+    widest = _widest_name(banks)
     c_idx = 0
 
     for _, entries in banks:
@@ -62,13 +62,13 @@ def export_tsv(out_path: Path, *, marker: bool = False, script_dir: Path = SCRIP
             jp = e["jp"].replace("\t", " ").replace("\r", "").replace("\n", "\\n")
             if e["system"] == "C":
                 c_idx += 1
-            en_raw = text_insert.make_marker_text(e, c_idx) if marker else e.get("en", "")
+            en_raw = text_insert.make_marker_text(e, c_idx) if marker else text_insert.wrap.lay(e, e.get("en", ""))
             en_esc = en_raw.replace("\t", " ").replace("\r", "").replace("\n", "\\n")
             rows.append(f"{eid}\t{group}\t{jp}\t{en_esc}")
 
             if e["system"] == "A" and group in SYSA_LIMITS and en_raw:
                 max_px, max_rows = SYSA_LIMITS[group]
-                expanded = _expand_for_measure(en_raw.replace("\\n", "\n"))
+                expanded = _expand_for_measure(en_raw.replace("\\n", "\n"), widest)
                 lines = expanded.split("\n")
                 if len(lines) > max_rows:
                     vwf_errs.append(f"{eid} ({group}): {len(lines)} rows > {max_rows}")
