@@ -1,0 +1,2 @@
+# Cold boot to the mode menu (Continue / Start / No Scenario), which is up by frame 1800
+2400 -

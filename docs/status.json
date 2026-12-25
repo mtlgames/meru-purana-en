@@ -5,7 +5,7 @@
     {
       "phase": 0,
       "name": "Setup",
-      "check": "python -X utf8 \"$SKILL/scripts/doctor.py\" . --guard --smoke \"<smoke command>\"",
+      "check": "python -X utf8 tools/setup_check.py",
       "passes": false
     },
     {
