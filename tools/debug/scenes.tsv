@@ -1,0 +1,52 @@
+# Meru Purana (SLPS-00359) debug scene list for scene_states.py regen
+# Format: scene<TAB>addr=val<TAB>frames
+# Every addr=val is a single RAM byte set by the game itself once the scene is reached.
+
+# Boot & Title / Setup Flow
+boot_logo	80124224=88	1000
+disc_loading	801FFED0=42	1200
+title_mode	801FEC8A=00	1750
+title_players	801FEC8A=01	1850
+title_party	801FEC8A=02	1920
+title_controller	801FEC8A=03	2000
+title_confirm	801FEC8A=05	2080
+title_scenario	801FEC8A=06	2160
+
+# Opening Movie, Title Logo & Staff Credits (OPE0..7 + OPE8.TIM)
+opening_logo	80125804=2E	4000
+opening_credits	80125804=2E	5000
+
+# All Scenarios (Prologue, Scenarios 1..6, Ura 1 & 6, No Scenario)
+scenario_1_prologue	801FEC8A=01	1950
+scenario_1_card	80127D22=01	2150
+scenario_2	80127D24=01	2150
+scenario_3	80127D24=02	2150
+scenario_4	80127D24=03	2150
+scenario_5	80127D24=04	2150
+scenario_6	80127D24=05	2150
+ura_1	80127D24=06	2150
+ura_6	80127D24=0B	2150
+no_scenario_map	801FF888=04	2150
+
+# Map Actions & Pause / Management Submenus
+map_search	801FF88A=13	2200
+action_attack	801FF88A=02	2350
+pause_menu	801D2082=02	2200
+member_list	801D2082=04	2350
+item_menu	801D2082=0A	2400
+options_menu	801D2082=0E	2400
+manual_screen	801D2082=12	2750
+event_library	801D2082=13	2550
+save_load_menu	801D2082=14	2450
+
+# Battles & Battle Results
+battle_cmd	801BE03E=02	2250
+battle_boss	801BE026=06	2350
+battle_results	801BE02E=11	3300
+
+# Character-Pair Event, Conquest Victory (EV4.TIM), Game Over (OVER.TIM), Endings & Credits (ED00..12.TIM)
+pair_event	80127D20=87	3200
+conquest_victory	8012528C=88	2600
+game_over	80124350=87	3400
+ending_art	80127D2C=21	3600
+ending_credits	80124F08=17	5300
